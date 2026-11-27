@@ -1,0 +1,113 @@
+---
+/** "Engineered for Perfect Crunch" — Figma 4040:1842 (1920 x 1107). Horizontal product carousel. */
+import { fig } from '../../lib/figma';
+import Badge from '../Badge.astro';
+import Button from '../Button.astro';
+import ArrowButton from '../ArrowButton.astro';
+import WaveMask from '../WaveMask.astro';
+import { routes } from '../../data/nav';
+
+const cards = [
+  { id: '4119:2894', slug: 'uk-breadcrumbs', name: 'UK Breadcrumbs', text: 'Grainy, hard-textured breadcrumbs for frozen food and industrial coating applications.', imgs: ['/images/home/product-uk-breadcrumbs.png'], alt: 'Breaded chicken cutlet with salad' },
+  { id: '4119:2895', slug: 'harder-breadcrumbs', name: 'Harder Breadcrumbs', text: 'Firm breadcrumbs for frozen food, poultry and meat product applications.', imgs: ['/images/home/product-harder-breadcrumbs.png'], alt: 'Crumbed fish fillets with ketchup' },
+  { id: '4119:2896', slug: 'medium-hard-breadcrumbs', name: 'Medium Hard Breadcrumbs', text: 'Balanced breadcrumbs for fast food, Western food and marine product applications.', imgs: ['/images/home/product-medium-hard-breadcrumbs-1.png', '/images/home/product-medium-hard-breadcrumbs-2.png'], alt: 'Golden chicken nuggets' },
+  { id: '4119:2897', slug: 'japanese-medium-breadcrumbs', name: 'Japanese Medium Breadcrumbs', text: 'Medium Japanese-style breadcrumbs for fast food, Western food and marine products.', imgs: ['/images/home/product-japanese-medium-breadcrumbs.png'], alt: 'Breaded prawns with Japanese medium crumbs' },
+  { id: '4119:2898', slug: 'japanese-style-breadcrumbs', name: 'Japanese Style Breadcrumbs', text: 'Slim, long Japanese-style breadcrumbs for crisp, light and premium coatings.', imgs: ['/images/home/product-japanese-style-breadcrumbs.png'], alt: 'Panko-coated ebi fry' },
+];
+---
+<section class="highlights bg-noise-light" data-carousel {...fig('4040:1842')}>
+  <WaveMask src="/images/home/wave-products-top.svg" height={100} fill="noise-green" flip />
+
+  <div class="highlights__top" {...fig('4119:1710')}>
+    <div class="highlights__header" {...fig('4040:1897')}>
+      <Badge tone="yellow">Product Highlights</Badge>
+      <h2 class="highlights__title" {...fig('4040:1900')}>Engineered for Perfect Crunch</h2>
+      <p class="highlights__intro" {...fig('4040:1902')}>Explore our core breadcrumb styles designed for food manufacturers, Horeca operators and distributors.</p>
+    </div>
+    <div class="highlights__arrows" {...fig('4068:2240')}>
+      <ArrowButton direction="left" label="Previous products" data-carousel-prev />
+      <ArrowButton direction="right" label="Next products" data-carousel-next />
+    </div>
+  </div>
+
+  <ul class="highlights__track" data-carousel-track {...fig('4119:2893')}>
+    {cards.map((c) => (
+      <li class="pcard" {...fig(c.id)}>
+        <div class="pcard__img">
+          {c.imgs.map((src, i) => <img src={src} alt={i === 0 ? c.alt : ''} loading="lazy" />)}
+        </div>
+        <div class="pcard__content">
+          <h3 class="pcard__name">{c.name}</h3>
+          <p class="pcard__text">{c.text}</p>
+          <Button href={routes.product(c.slug)} variant="underlined-yellow" icon="arrow-right" aria-label={`${c.name} product details`}>Product Details</Button>
+        </div>
+      </li>
+    ))}
+    <li class="highlights__spacer" aria-hidden="true"></li>
+  </ul>
+</section>
+
+<script>
+  import { initCarousel } from '../../scripts/carousel';
+  document.querySelectorAll<HTMLElement>('.highlights[data-carousel]').forEach((el) => initCarousel(el));
+</script>
+
+<style>
+  .highlights { position: relative; height: 1107px; overflow: hidden; }
+
+  .highlights__top { position: absolute; left: 339px; top: 160px; display: flex; align-items: flex-end; gap: 204px; }
+  .highlights__header { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: 898px; }
+  .highlights__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 64px;
+    line-height: 72px;
+    letter-spacing: -0.5px;
+    text-transform: capitalize;
+    color: var(--color-title);
+  }
+  .highlights__title, .highlights__intro { align-self: stretch; }
+  .highlights__intro { font-size: 16px; line-height: 26px; color: var(--color-body); }
+  .highlights__arrows { display: flex; gap: 20px; align-items: center; }
+
+  .highlights__track {
+    position: absolute;
+    left: 339px;
+    top: 380px;
+    width: 1581px;
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .highlights__track::-webkit-scrollbar { display: none; }
+  .pcard {
+    flex: 0 0 600px;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-green-dark-hover);
+    border-radius: 16px;
+    overflow: clip;
+    scroll-snap-align: start;
+  }
+  .pcard__img { position: relative; width: 600px; height: 453px; border-radius: 16px; overflow: hidden; flex-shrink: 0; }
+  .pcard__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+  .pcard__content { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; padding: 30px; }
+  .pcard__name { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: 0.25px; color: var(--color-title-light); }
+  .pcard__text { font-size: 14px; line-height: 22px; color: var(--color-body-light); }
+  .highlights__spacer { flex: 0 0 50px; height: 200px; }
+
+  @media (max-width: 1023.98px) {
+    .highlights { height: auto; padding: 80px 0 60px; }
+    .highlights__top { position: relative; left: auto; top: auto; flex-direction: column; align-items: flex-start; gap: 24px; padding: 0 20px; }
+    .highlights__header { width: 100%; }
+    .highlights__title { font-size: 36px; }
+    .highlights__track { position: relative; left: auto; top: auto; width: 100%; margin-top: 32px; padding: 0 20px; scroll-padding: 0 20px; }
+    .pcard { flex-basis: 300px; }
+    .pcard__img { width: 300px; height: 226px; }
+    .highlights__spacer { flex-basis: 1px; }
+  }
+</style>

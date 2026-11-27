@@ -1,0 +1,88 @@
+---
+/**
+ * Homepage hero — Figma 2019:742 (1920 x 950).
+ * Annotations: badge 4102:2061 "fade in slightly delayed"; H1 2019:746 fold-text
+ * animation (reactbits); buttons 2019:749 "appear one by one".
+ */
+import { fig } from '../../lib/figma';
+import Badge from '../Badge.astro';
+import Button from '../Button.astro';
+import { routes } from '../../data/nav';
+import WaveMask from '../WaveMask.astro';
+---
+<section class="hero" {...fig('2019:742')}>
+  <img class="hero__bg" src="/images/home/hero-bg.png" alt="" fetchpriority="high" />
+
+  <div class="hero__content" {...fig('2019:743')}>
+    <div class="hero__head" {...fig('2019:744')}>
+      <Badge tone="green" figma="4102:2061" data-reveal="fade" data-reveal-delay="600">Trusted Breadcrumb Specialist</Badge>
+      <h1 class="hero__title" data-fold-text data-fold-delay="150" data-fold-step="28" {...fig('2019:746')}>Malaysia’s First Breadcrumbs Manufacturer Since 1989</h1>
+    </div>
+    <div class="hero__actions" data-reveal="stagger" data-reveal-delay="1500" data-reveal-step="250" data-reveal-from="fade" {...fig('2019:749')}>
+      <Button href={routes.products} variant="primary" icon="arrow-right" figma="2043:285">View Products</Button>
+      <Button href={routes.oem} variant="secondary" icon="arrow-right" figma="2043:282">OEM Service</Button>
+    </div>
+  </div>
+
+  <WaveMask src="/images/home/wave-hero-bottom.svg" height={184} top={766} fill="noise-light" class="hero__wave" />
+  <div class="hero__pile" aria-hidden="true">
+    <img src="/images/home/hero-breadcrumb-pile.png" alt="" />
+  </div>
+  <img class="hero__object hero__object--1" src="/images/home/hero-food-object-1.png" alt="" />
+  <img class="hero__object hero__object--2" src="/images/home/hero-food-object-2.png" alt="" />
+</section>
+
+<style>
+  .hero { position: relative; height: 950px; overflow: hidden; }
+  .hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .hero__content {
+    position: absolute;
+    top: 285px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1362px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .hero__head { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+  .hero__title {
+    width: 100%;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 110px;
+    line-height: 121px;
+    letter-spacing: -1.5px;
+    text-transform: capitalize;
+    text-align: center;
+    color: var(--color-title-light);
+  }
+  .hero__actions { display: flex; gap: 16px; align-items: flex-start; }
+
+  .hero__pile {
+    position: absolute;
+    left: 1628px;
+    top: 741px;
+    width: 301px;
+    height: 152px;
+    overflow: hidden;
+    transform: scaleX(-1);
+  }
+  .hero__pile img { position: absolute; height: 165.11%; left: -18.43%; top: -35.74%; width: 135.06%; max-width: none; }
+  .hero__object { position: absolute; max-width: none; }
+  .hero__object--1 { left: 1658px; top: 840px; width: 501px; height: 87px; }
+  .hero__object--2 { left: 1352px; top: 769.5px; width: 551px; height: 163.5px; }
+
+  @media (max-width: 1023.98px) {
+    .hero { height: auto; min-height: 640px; padding: 140px 20px 140px; }
+    .hero__content { position: relative; top: auto; left: auto; transform: none; width: 100%; }
+    .hero__title { font-size: 48px; letter-spacing: -0.5px; }
+    .hero__actions { flex-wrap: wrap; justify-content: center; }
+    .hero :global(.hero__wave) { top: auto; bottom: 0; }
+    .hero__pile { left: auto; right: -40px; top: auto; bottom: 10px; width: 150px; height: 76px; }
+    .hero__object--1 { left: auto; right: -120px; top: auto; bottom: 0; width: 250px; height: 43px; }
+    .hero__object--2 { left: auto; right: -20px; top: auto; bottom: 0; width: 275px; height: 82px; }
+  }
+</style>

@@ -9,7 +9,7 @@ import { fig } from '../lib/figma';
 
 interface Props {
   href?: string;
-  variant?: 'primary' | 'secondary' | 'outline' | 'underlined' | 'underlined-yellow';
+  variant?: 'primary' | 'brand' | 'secondary' | 'outline' | 'underlined' | 'underlined-yellow';
   icon?: string; // Font Awesome solid icon name, e.g. 'arrow-right'
   disabled?: boolean;
   type?: 'button' | 'submit';
@@ -47,7 +47,7 @@ const classes = ['btn', `btn--${variant}`, block && 'btn--block', cls].filter(Bo
     font-family: var(--font-body);
     font-weight: 500;
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 26px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     white-space: nowrap;
@@ -56,13 +56,21 @@ const classes = ['btn', `btn--${variant}`, block && 'btn--block', cls].filter(Bo
     border: 0;
   }
   .btn--block { display: flex; width: 100%; }
-  .btn__icon { font-size: 18px; line-height: 1.3; letter-spacing: 0.15px; }
+  /* Browsers add letter-spacing after the last glyph; Figma does not. */
+  .btn__label { margin-right: -1.5px; }
+  .btn--underlined .btn__label, .btn--underlined-yellow .btn__label { margin-right: -0.5px; }
+  .btn__icon { font-size: 18px; line-height: 23px; letter-spacing: 0.15px; }
 
   /* Primary */
   .btn--primary { background: var(--color-action-hover); color: #fff; filter: drop-shadow(4px 4px 0 var(--color-orange-accent)); }
   .btn--primary:hover { background: var(--color-action-hover); }
   .btn--primary:active { background: var(--color-dark-green); }
   .btn--primary:disabled, .btn--primary[aria-disabled='true'] { background: var(--color-primary-green); opacity: 0.4; cursor: not-allowed; }
+
+  /* Brand: Button/Primary/Default instance used in content (brand/primary fill, yellow shadow) */
+  .btn--brand { background: var(--color-primary-green); color: #fff; filter: drop-shadow(4px 4px 0 var(--color-orange-normal)); }
+  .btn--brand:hover { background: var(--color-action-hover); }
+  .btn--brand:active { background: var(--color-dark-green); }
 
   /* Secondary */
   .btn--secondary { background: var(--color-orange-normal); color: #fff; filter: drop-shadow(4px 4px 0 var(--color-dark-green)); }

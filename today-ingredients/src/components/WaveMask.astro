@@ -1,0 +1,44 @@
+---
+/**
+ * A Figma wave divider drawn with its exported SVG as a mask, so the shape is
+ * exact while the fill can carry the same noise texture as the section it
+ * belongs to (Figma applies the NOISE effect to the wave too).
+ */
+interface Props {
+  src: string;          // exported wave SVG
+  height: number;       // Figma px
+  fill: 'noise-light' | 'noise-green' | string; // noise class or a CSS colour
+  flip?: boolean;       // Figma -scale-y-100
+  class?: string;
+  top?: number;         // Figma px offset inside the section (default 0)
+}
+const { src, height, fill, flip = false, class: cls, top = 0 } = Astro.props;
+const isNoise = fill === 'noise-light' || fill === 'noise-green';
+const style = [
+  `--wave-h:${height / 16}rem`,
+  `--wave-top:${top / 16}rem`,
+  `-webkit-mask-image:url('${src}')`,
+  `mask-image:url('${src}')`,
+  isNoise ? '' : `background:${fill}`,
+].filter(Boolean).join(';');
+---
+<div class:list={['wave-mask', isNoise && `bg-${fill}`, flip && 'wave-mask--flip', cls]} style={style} aria-hidden="true"></div>
+
+<style>
+  .wave-mask {
+    position: absolute;
+    left: 0;
+    top: var(--wave-top);
+    width: 100%;
+    height: var(--wave-h);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    pointer-events: none;
+  }
+  .wave-mask--flip { transform: scaleY(-1); }
+  @media (max-width: 1023.98px) {
+    .wave-mask { height: calc(var(--wave-h) * 0.4); }
+  }
+</style>

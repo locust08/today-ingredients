@@ -36,8 +36,13 @@ if (process.argv[1] && process.argv[1].endsWith('pixel-diff.ts')) {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   await page.goto(`http://localhost:4321${route}`);
-  await page.evaluate(() => document.fonts.ready);
-  await page.addStyleTag({ content: '*{animation:none!important;transition:none!important} [data-reveal]{opacity:1!important;transform:none!important}' });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    const imgs = Array.from(document.images);
+    imgs.forEach((i) => (i.loading = 'eager'));
+    await Promise.all(imgs.map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
+  });
+  await page.addStyleTag({ content: '*{animation:none!important;transition:none!important} [data-reveal],[data-reveal]>*,.is-scrub{opacity:1!important;transform:none!important}' });
   await page.screenshot({ path: path.join(dir, 'actual.png'), fullPage: true });
   await browser.close();
   const r = pixelDiff(path.join(dir, 'actual.png'), path.join(dir, 'figma.png'), path.join(dir, 'diff.png'));

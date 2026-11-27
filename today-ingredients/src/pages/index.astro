@@ -1,6 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import AboutIntro from '../components/home/AboutIntro.astro';
+import WhyChooseUs from '../components/home/WhyChooseUs.astro';
+import ProductHighlights from '../components/home/ProductHighlights.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import EnquirySection from '../components/EnquirySection.astro';
 ---
-<BaseLayout title="Today Ingredients — Malaysia’s First Breadcrumbs Manufacturer Since 1989" headerVariant="transparent" headerFigmaId="2010:962" footerFigmaId="2010:722">
-  <div style="height: 950px; background: #333"></div>
+<BaseLayout
+  title="Today Ingredients — Malaysia’s First Breadcrumbs Manufacturer Since 1989"
+  headerVariant="transparent"
+  headerFigmaId="2010:962"
+  footerFigmaId="2010:722"
+>
+  <Hero />
+  <AboutIntro />
+  <WhyChooseUs />
+  <ProductHighlights />
+  <Testimonials />
+  <EnquirySection figmaId="4119:2075" waveColor="#F2A901" />
 </BaseLayout>

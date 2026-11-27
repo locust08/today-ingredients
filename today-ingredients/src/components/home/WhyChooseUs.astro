@@ -1,0 +1,186 @@
+---
+/**
+ * "Why Food Processors Choose Today Ingredients" — Figma 4007:512 (1920 x 1281).
+ * Annotation 4065:2055: "make the images inside here have circular animation".
+ * Card 4040:1838: the photo fill could not be exported on its own, so the card is
+ * the Figma render (text included); the HTML text is kept for screen readers.
+ */
+import { fig } from '../../lib/figma';
+import Badge from '../Badge.astro';
+import WaveMask from '../WaveMask.astro';
+
+// Food objects in the green card (4065:2055), positions relative to the 505 x 235 box.
+// box = rotated bounding box; inner = unrotated layer size; transform from Figma.
+const foods = [
+  { id: '4065:2060', left: -63, top: 75, bw: 164.808, bh: 163.16, w: 122.94, h: 118.814, rot: -151.41, flip: false, src: '/images/home/why-food-object-1.png', spin: 'cw', crop: null },
+  { id: '4065:2059', left: 253, top: 3, bw: 171.402, bh: 171.931, w: 130.301, h: 129.243, rot: 65.71, flip: false, src: '/images/home/why-food-object-2.png', spin: 'ccw', crop: null },
+  { id: '4087:1857', left: 397, top: 70, bw: 154.379, bh: 171.999, w: 148.323, h: 87.454, rot: -56.81, flip: false, src: '/images/home/why-crispy-cutlet.png', spin: 'cw', crop: { h: 144.84, l: -17.66, t: -25.58, w: 128.1 } },
+  { id: '4065:2057', left: 123.37, top: 49.74, bw: 124.435, bh: 122.688, w: 111.694, h: 113.65, rot: 84.15, flip: true, src: '/images/home/why-breadcrumb-object.png', spin: 'ccw', crop: null },
+  { id: '4065:2058', left: 70.68, top: 21.66, bw: 153.984, bh: 153.247, w: 111.694, h: 113.65, rot: 60.41, flip: true, src: '/images/home/why-breadcrumb-object.png', spin: 'cw', crop: null },
+  { id: '4065:2065', left: 31.27, top: 30.81, bw: 154.375, bh: 155.035, w: 111.694, h: 113.65, rot: 31.14, flip: true, src: '/images/home/why-breadcrumb-object.png', spin: 'ccw', crop: null },
+];
+const rem = (px: number) => `${px / 16}rem`;
+---
+<section class="why bg-noise-green" {...fig('4007:512')}>
+  <WaveMask src="/images/home/wave-why-top.svg" height={100} fill="noise-light" />
+
+  <div class="why__header" {...fig('4007:513')}>
+    <Badge tone="yellow-light">Market Leaders</Badge>
+    <h2 class="why__title" {...fig('4007:516')}>Why Food Processors Choose Today Ingredients</h2>
+    <p class="why__intro" {...fig('4007:517')}>Since establishing Malaysia's pioneering crumb line, we've remained the trusted partner for regional fast-food chains, frozen food factories, and major retail packaging houses.</p>
+  </div>
+
+  <div class="why__grid">
+    <article class="card card--first" {...fig('4040:1812')}>
+      <div class="card--first__img"><img src="/images/home/why-card-first-manufacturer.png" alt="Hand holding a golden breaded nugget above a plate" loading="lazy" /></div>
+      <div class="card__text" {...fig('4040:1818')}>
+        <h3 class="card__title card__title--dark">Malaysia’s first breadcrumbs manufacturer</h3>
+        <p class="card__body card__body--dark">We set the standard in 1989 and continue to lead the local market with proven expertise.</p>
+      </div>
+    </article>
+
+    <article class="card card--range" {...fig('4040:1826')}>
+      <div class="foods" {...fig('4065:2055')}>
+        {foods.map((f) => (
+          <div class="foods__item" style={`left:${rem(f.left)};top:${rem(f.top)};width:${rem(f.bw)};height:${rem(f.bh)}`}>
+            <div class={`foods__spin foods__spin--${f.spin}`}>
+              <div class="foods__layer" style={`width:${rem(f.w)};height:${rem(f.h)};rotate:${f.rot}deg;${f.flip ? 'scale:1 -1;' : ''}`}>
+                {f.crop
+                  ? <img src={f.src} alt="" loading="lazy" style={`position:absolute;height:${f.crop.h}%;left:${f.crop.l}%;top:${f.crop.t}%;width:${f.crop.w}%;max-width:none`} />
+                  : <img src={f.src} alt="" loading="lazy" style="width:100%;height:100%" />}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="card__text" {...fig('4040:1827')}>
+        <h3 class="card__title">Full range of breadcrumb styles</h3>
+        <p class="card__body">From UK style to Japanese panko, we produce every texture your products and menus need.</p>
+      </div>
+    </article>
+
+    <article class="card card--cert" {...fig('4040:1830')}>
+      <div class="card--cert__text" {...fig('4040:1831')}>
+        <h3 class="card__title card__title--dark">Halal and ISO certified quality</h3>
+        <p class="card__body card__body--dark">Our processes follow strict food safety and quality requirements that give buyers peace of mind.</p>
+      </div>
+      <div class="card--cert__logos" {...fig('4062:1956')}>
+        <div class="card--cert__row">
+          <img class="cert" src="/images/home/why-cert-badge-1.png" alt="Halal certification logo" loading="lazy" />
+          <div class="cert cert--crop"><img src="/images/home/why-cert-badge-2.png" alt="ISO 22000 certification logo" loading="lazy" /></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card card--export" {...fig('4040:1834')}>
+      <div class="card--export__icon"><img src="/images/home/why-export-icon.png" alt="" loading="lazy" /></div>
+      <div class="card__text card__text--flush" {...fig('4040:1835')}>
+        <h3 class="card__title card__title--dark">Trusted by local and export partners</h3>
+        <p class="card__body card__body--dark">Recognised for dependable supply and long-term product quality across the region.</p>
+      </div>
+    </article>
+
+    <article class="card card--perf" {...fig('4040:1838')}>
+      <img src="/images/home/why-card-consistent-performance.png" alt="" loading="lazy" />
+      <div class="visually-hidden">
+        <h3>Consistent performance in production</h3>
+        <p>Stable texture, colour and coating results that support high volume manufacturing.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .why { position: relative; height: 1281px; overflow: hidden; }
+
+  .why__header {
+    position: absolute;
+    top: 170px;
+    left: calc(50% + 0.5px);
+    transform: translateX(-50%);
+    width: 715px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .why__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 64px;
+    line-height: 72px;
+    letter-spacing: -0.5px;
+    text-transform: capitalize;
+    text-align: center;
+    color: var(--color-title-light);
+  }
+  .why__intro { max-width: 720px; font-size: 16px; line-height: 26px; color: #fff; text-align: center; }
+
+  .why__grid { position: absolute; left: 340px; top: 488px; width: 1240px; height: 713px; }
+  .card { position: absolute; border-radius: 12px; overflow: hidden; }
+  .card__text { display: flex; flex-direction: column; gap: 8px; padding: 30px; width: 100%; }
+  .card__text--flush { padding: 0; }
+  .card__title { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: 0.25px; color: var(--color-title-light); }
+  .card__title--dark { color: var(--color-title); }
+  .card__body { font-size: 16px; line-height: 26px; color: var(--color-body-light); }
+  .card__body--dark { color: var(--color-body); }
+
+  .card--first {
+    left: 0; top: 0; width: 400px; height: 713px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: var(--color-green-light);
+    border: 1px solid #000;
+  }
+  .card--first__img { position: relative; flex: 1 0 0; min-height: 1px; border-radius: 8px; overflow: hidden; }
+  .card--first__img img { position: absolute; height: 100%; left: -31.05%; top: 0; width: 196.85%; max-width: none; }
+
+  .card--range {
+    left: 420px; top: 0; width: 505px; height: 386px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: var(--color-primary-green);
+  }
+  .foods { position: relative; height: 235px; margin-bottom: -3px; overflow: clip; flex-shrink: 0; width: 100%; }
+  .foods__item { position: absolute; display: flex; align-items: center; justify-content: center; }
+  .foods__spin { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+  .foods__layer { position: relative; flex: none; overflow: hidden; }
+  .foods__layer img { display: block; }
+  :global(.js) .foods__spin--cw { animation: foods-spin 24s linear infinite; }
+  :global(.js) .foods__spin--ccw { animation: foods-spin 30s linear infinite reverse; }
+  @keyframes foods-spin { to { transform: rotate(360deg); } }
+
+  .card--cert {
+    left: 945px; top: 0; width: 295px; height: 382px;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 20px;
+    padding: 30px;
+    background: var(--color-title-light);
+  }
+  .card--cert__text { display: flex; flex-direction: column; gap: 20px; }
+  .card--cert__logos { display: flex; align-items: center; justify-content: center; height: 110px; padding: 10px; background: #fff; border-radius: 12px; }
+  .card--cert__row { display: flex; gap: 20px; width: 200px; }
+  .cert { flex: 1 0 0; min-width: 1px; aspect-ratio: 1; border-radius: 100px; object-fit: cover; }
+  .cert--crop { position: relative; overflow: hidden; }
+  .cert--crop img { position: absolute; left: -12.67%; top: -12.94%; width: 124.34%; height: 124.34%; max-width: none; }
+
+  .card--export {
+    left: 421px; top: 406px; width: 295px; height: 307px;
+    display: flex; flex-direction: column; gap: 20px;
+    padding: 30px;
+    background: var(--color-orange-normal);
+  }
+  .card--export__icon { display: flex; align-self: flex-start; padding: 10px; background: var(--color-orange-light-hover); border-radius: 12px; }
+  .card--export__icon img { width: 60px; height: 60px; object-fit: cover; }
+
+  .card--perf { left: 735px; top: 406px; width: 505px; height: 307px; }
+  .card--perf > img { width: 100%; height: 100%; object-fit: cover; }
+
+  @media (max-width: 1023.98px) {
+    .why { height: auto; padding: 100px 20px 60px; }
+    .why__header { position: relative; top: auto; left: auto; transform: none; width: 100%; }
+    .why__title { font-size: 36px; }
+    .why__grid { position: relative; left: auto; top: auto; width: 100%; height: auto; margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .card { position: relative; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; }
+    .card--first__img { height: 300px; flex: none; }
+    .card--perf { aspect-ratio: 505 / 307; }
+    .foods { transform-origin: left top; }
+  }
+</style>

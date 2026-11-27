@@ -1,0 +1,126 @@
+---
+/**
+ * "What Our Partners Say" — Figma 4007:612 (1920 x 742).
+ * Annotations: 4007:619 "autoplay the testimonials slider";
+ * 4131:2997 "slide in from right as user scroll"; 4131:3011 "slide in from left as user scroll".
+ * Only one testimonial exists in the design.
+ */
+import { fig } from '../../lib/figma';
+import Badge from '../Badge.astro';
+import ArrowButton from '../ArrowButton.astro';
+import WaveMask from '../WaveMask.astro';
+
+const testimonials = [
+  {
+    quote: '"We swapped our imported Japanese panko to Today Ingredients three years ago. The crispness holds up much longer in the delivery container, and we\'ve reduced oil absorption costs significantly."',
+    name: 'Chef Kenji Wong',
+    role: 'Culinary Director, Katsu-Ya Restaurant Group',
+    avatar: '/images/home/testimonial-avatar.png',
+  },
+];
+---
+<section class="testimonials" data-slider data-autoplay="6000" {...fig('4007:612')}>
+  <WaveMask src="/images/home/wave-testimonials-top.svg" height={100} fill="noise-light" flip />
+
+  <div class="testimonials__crumbs testimonials__crumbs--right" data-reveal="right" data-reveal-scrub {...fig('4131:2997')}>
+    <img src="/images/home/testimonial-fresh-breadcrumbs.png" alt="" loading="lazy" />
+  </div>
+  <div class="testimonials__crumbs testimonials__crumbs--left" data-reveal="left" data-reveal-scrub>
+    <img src="/images/home/testimonial-fresh-breadcrumbs.png" alt="" loading="lazy" />
+  </div>
+
+  <div class="testimonials__header" {...fig('4007:613')}>
+    <Badge tone="green">Industry Voices</Badge>
+    <h2 class="testimonials__title" {...fig('4007:616')}>What Our Partners Say</h2>
+  </div>
+
+  <div class="testimonials__arrows" {...fig('4077:1551')}>
+    <ArrowButton direction="left" label="Previous testimonial" data-slider-prev />
+    <ArrowButton direction="right" label="Next testimonial" data-slider-next />
+  </div>
+
+  <div class="testimonials__viewport" aria-roledescription="carousel" aria-label="Partner testimonials">
+    {testimonials.map((t, i) => (
+      <figure class="tcard" data-slide hidden={i !== 0} aria-roledescription="slide" aria-label={`${i + 1} of ${testimonials.length}`} {...(i === 0 ? fig('4007:619') : {})}>
+        <blockquote class="tcard__quote" {...(i === 0 ? fig('4007:622') : {})}>{t.quote}</blockquote>
+        <figcaption class="tcard__person" {...(i === 0 ? fig('4007:623') : {})}>
+          <img class="tcard__avatar" src={t.avatar} alt="" width="100" height="100" loading="lazy" />
+          <span class="tcard__who">
+            <span class="tcard__name">{t.name}</span>
+            <span class="tcard__role">{t.role}</span>
+          </span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { initSlider } from '../../scripts/slider';
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach((el) => initSlider(el));
+</script>
+
+<style>
+  .testimonials { position: relative; height: 742px; background: var(--color-orange-normal); overflow-x: clip; }
+
+  .testimonials__crumbs { position: absolute; }
+  .testimonials__crumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .testimonials__crumbs--right { left: 1765px; top: 36px; width: 189px; height: 126px; }
+  .testimonials__crumbs--left { left: -115px; top: 542px; width: 315px; height: 210px; }
+
+  .testimonials__header {
+    position: absolute;
+    left: 340px;
+    right: 340px;
+    top: 206px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .testimonials__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 64px;
+    line-height: 72px;
+    letter-spacing: -0.5px;
+    text-transform: capitalize;
+    text-align: center;
+    color: var(--color-title);
+    align-self: stretch;
+  }
+  .testimonials__arrows {
+    position: absolute;
+    left: 340px;
+    top: 434px;
+    width: 1240px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+  }
+  .testimonials__arrows :global(button) { pointer-events: auto; }
+
+  .testimonials__viewport { position: absolute; top: 385px; left: 50%; transform: translateX(-50%); width: 900px; }
+  .tcard { display: flex; flex-direction: column; align-items: center; gap: 30px; margin: 0; border-radius: 16px; }
+  .tcard[hidden] { display: none; }
+  :global(.js) .tcard.is-entering { animation: tcard-in 0.5s ease both; }
+  @keyframes tcard-in { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+  .tcard__quote { margin: 0; font-weight: 600; font-size: 30px; line-height: 33px; text-align: center; color: var(--color-body); }
+  .tcard__person { display: flex; align-items: center; justify-content: center; gap: 15px; width: 100%; }
+  .tcard__avatar { width: 100px; height: 100px; border-radius: 50%; }
+  .tcard__who { display: flex; flex-direction: column; gap: 4px; }
+  .tcard__name { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: 0.25px; color: var(--color-green-dark-active); }
+  .tcard__role { font-size: 18px; line-height: 29px; color: var(--color-primary-green); }
+
+  @media (max-width: 1023.98px) {
+    .testimonials { height: auto; padding: 80px 20px 100px; display: flex; flex-direction: column; gap: 32px; overflow: hidden; }
+    .testimonials__header, .testimonials__viewport { position: relative; left: auto; right: auto; top: auto; transform: none; width: 100%; }
+    .testimonials__title { font-size: 36px; }
+    .testimonials__arrows { position: relative; left: auto; top: auto; width: 100%; order: 3; justify-content: center; gap: 20px; }
+    .tcard__quote { font-size: 20px; }
+    .tcard__person { flex-direction: column; text-align: center; }
+    .testimonials__crumbs--right { left: auto; right: -40px; top: 10px; width: 120px; height: 80px; }
+    .testimonials__crumbs--left { left: -60px; top: auto; bottom: -10px; width: 160px; height: 107px; }
+  }
+</style>

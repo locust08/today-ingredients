@@ -1,0 +1,95 @@
+---
+/**
+ * Homepage "Our Heritage" — Figma group 4035:1795 (y 950, bg 4035:1786 1920 x 799).
+ * Annotation 4035:1786: "for all text and titles make them appear slide in one
+ * by one; make these images slide in".
+ */
+import { fig } from '../../lib/figma';
+import Badge from '../Badge.astro';
+import Button from '../Button.astro';
+import { routes } from '../../data/nav';
+---
+<section class="about-intro bg-noise-light">
+  <div class="about-intro__bg bg-noise-light" aria-hidden="true" {...fig('4035:1786')}></div>
+  <div class="about-intro__header" data-reveal="stagger" data-reveal-from="left" {...fig('4007:492')}>
+    <Badge tone="yellow">Our Heritage</Badge>
+    <h2 class="about-intro__title" {...fig('4007:495')}>Industrial, foodservice, OEM and Japanese-style panko breadcrumbs made for consistent coating, crunch and colour.</h2>
+  </div>
+
+  <div class="about-intro__photo about-intro__photo--1" data-reveal="left">
+    <div class="about-intro__photo-inner">
+      <img src="/images/home/about-photo-1.png" alt="Golden breaded corn dogs on skewers" loading="lazy" />
+    </div>
+  </div>
+  <div class="about-intro__photo about-intro__photo--2" data-reveal="left" data-reveal-delay="200">
+    <div class="about-intro__photo-inner">
+      <img src="/images/home/about-photo-2.png" alt="Chef preparing a breadcrumb coating station" loading="lazy" />
+    </div>
+  </div>
+
+  <div class="about-intro__body" data-reveal="stagger" data-reveal-from="right" {...fig('4035:1790')}>
+    <p {...fig('4007:496')}>Today Ingredients is Malaysia’s first breadcrumbs manufacturer, producing Halal certified UK style crumbs, harder crumbs, medium crumbs and Japanese panko for the food industry. We support Horeca operators, OEM food manufacturers, processors, importers and distributors who need reliable, consistent coating performance. Our products are designed to meet the demands of both large production lines and fast-moving kitchens. With more than forty years of experience, we continue to supply quality you can trust.</p>
+    <div><Button href={routes.about} variant="brand" icon="arrow-right" figma="4035:1787">Learn About Us</Button></div>
+  </div>
+</section>
+
+<style>
+  .about-intro {
+    position: relative;
+    height: 796px;
+  }
+  /* bg rectangle is 799px tall: 3px runs under the next section */
+  .about-intro__bg { position: absolute; left: 0; top: 0; width: 100%; height: 799px; }
+  .about-intro__header {
+    position: absolute;
+    left: 339px;
+    top: 80px;
+    width: 1055px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .about-intro__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 64px;
+    line-height: 72px;
+    letter-spacing: -0.5px;
+    text-transform: capitalize;
+    color: var(--color-title);
+    align-self: stretch;
+  }
+  .about-intro__photo { position: absolute; display: flex; align-items: center; justify-content: center; }
+  .about-intro__photo-inner { position: relative; overflow: hidden; border-radius: 8px; flex: none; }
+  .about-intro__photo--1 { left: 332.95px; top: 400px; width: 514.32px; height: 374.58px; }
+  .about-intro__photo--1 .about-intro__photo-inner { width: 502.16px; height: 357.27px; rotate: -2deg; }
+  .about-intro__photo--1 img { position: absolute; height: 123.01%; left: -31.19%; top: -21.24%; width: 131.21%; max-width: none; }
+  .about-intro__photo--2 { left: 562px; top: 586px; width: 409.67px; height: 297.79px; }
+  .about-intro__photo--2 .about-intro__photo-inner { width: 400px; height: 284px; rotate: 2deg; box-shadow: var(--shadow-box); overflow: visible; }
+  .about-intro__photo--2 img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+
+  .about-intro__body {
+    position: absolute;
+    left: 1019px;
+    top: 397px;
+    width: 560px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--color-title);
+  }
+
+  @media (max-width: 1023.98px) {
+    .about-intro { height: auto; padding: 60px 20px; display: flex; flex-direction: column; gap: 32px; }
+    .about-intro__bg { height: 100%; }
+    .about-intro__header, .about-intro__body, .about-intro__photo { position: relative; left: auto; top: auto; width: 100%; }
+    .about-intro__title { font-size: 34px; }
+    .about-intro__photo--1, .about-intro__photo--2 { height: auto; }
+    .about-intro__photo--1 .about-intro__photo-inner, .about-intro__photo--2 .about-intro__photo-inner { width: 90%; height: auto; aspect-ratio: 400 / 284; }
+    .about-intro__photo--2 { margin-top: -60px; justify-content: flex-end; }
+  }
+</style>

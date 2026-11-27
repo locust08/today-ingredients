@@ -9,6 +9,7 @@ html { font-size: 16px; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+html { overflow-x: clip; }
 body {
   font-family: var(--font-body);
   color: #1a1a1a;
@@ -52,6 +53,8 @@ ul, ol { list-style: none; }
 /* ---- Fold text (see src/scripts/fold-text.ts) ---- */
 .fold { perspective: 1000px; }
 .fold__word { display: inline-block; white-space: nowrap; }
+/* Source text is already cased; per-letter spans would turn capitalize into all caps. */
+.fold__word, .fold__char { text-transform: none; }
 .fold__char {
   display: inline-block;
   transform-origin: 50% 0%;
@@ -62,3 +65,7 @@ ul, ol { list-style: none; }
   from { transform: rotateX(-90deg); opacity: 0; }
   to { transform: rotateX(0); opacity: 1; }
 }
+
+/* ---- Figma NOISE effect backgrounds (tiles from scripts/make-noise.ts) ---- */
+.bg-noise-light { background: #feefcd url('/images/shared/noise-light.png') repeat; background-size: 160px 160px; }
+.bg-noise-green { background: #003408 url('/images/shared/noise-green.png') repeat; background-size: 160px 160px; }

@@ -14,6 +14,12 @@ export async function checkGeometry(page: Page, pageKey: string, opts: { toleran
   const fixturePath = path.join('verification', 'figma-boxes', `${pageKey}.json`);
   const fixture = JSON.parse(fs.readFileSync(fixturePath, 'utf8')) as { frameId: string; boxes: Record<string, Box> };
   const viewportWidth = page.viewportSize()!.width;
+  // Measure the settled layout: no reveal offsets, no running animations.
+  await page.addStyleTag({
+    content:
+      '[data-reveal],[data-reveal]>*,.is-scrub{opacity:1!important;transform:none!important;transition:none!important}' +
+      '.fold__char,.foods__spin{animation:none!important}',
+  });
   const actuals = await page.$$eval('[data-figma]', (els) =>
     els.map((el) => {
       const r = el.getBoundingClientRect();
