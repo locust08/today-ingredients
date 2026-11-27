@@ -60,9 +60,13 @@ export function initEnquiryForm(form: HTMLFormElement): void {
   // Enter inside a step-1 field moves to step 2 (with validation) instead of submitting.
   form.addEventListener('keydown', (e) => {
     const t = e.target as HTMLElement;
-    if (e.key === 'Enter' && t.tagName === 'INPUT' && !step1.hidden) {
+    if (e.key !== 'Enter' || t.tagName !== 'INPUT') return;
+    if (!step1.hidden) {
       e.preventDefault();
       if (validate(step1)) show(2);
+    } else if (!step2.hidden) {
+      // Step 2 is only sent with the Submit button, never by Enter in a field.
+      e.preventDefault();
     }
   });
 

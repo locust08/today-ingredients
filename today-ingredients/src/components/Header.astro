@@ -87,9 +87,19 @@ const logo = '/images/shared/logo-today-ingredients.png';
       toggle.setAttribute('aria-expanded', String(v));
       menu.hidden = !v;
     };
-    toggle.addEventListener('click', () => open(menu.hidden));
-    dd.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) open(true); });
-    dd.addEventListener('mouseleave', () => { if (matchMedia('(hover: hover)').matches) open(false); });
+    // A menu opened by hover stays open on the click that usually follows.
+    let openedByHover = false;
+    toggle.addEventListener('click', () => {
+      if (openedByHover && !menu.hidden) { openedByHover = false; return; }
+      openedByHover = false;
+      open(menu.hidden);
+    });
+    dd.addEventListener('mouseenter', () => {
+      if (matchMedia('(hover: hover)').matches && menu.hidden) { openedByHover = true; open(true); }
+    });
+    dd.addEventListener('mouseleave', () => {
+      if (matchMedia('(hover: hover)').matches) { openedByHover = false; open(false); }
+    });
     dd.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !menu.hidden) {
         open(false);

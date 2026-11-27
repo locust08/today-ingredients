@@ -15,7 +15,8 @@ const productOrder = ['uk-breadcrumbs', 'japanese-medium-breadcrumbs', 'harder-b
 const productList = productOrder.map((slug) => products.find((p) => p.slug === slug)!);
 const uid = 'enq';
 ---
-<form class="enquiry-form" novalidate data-enquiry-form>
+<!-- method="post": without JS a native submit must not put personal data in the URL -->
+<form class="enquiry-form" method="post" novalidate data-enquiry-form>
   <div class="enquiry-form__inner">
     <div class="steps" aria-hidden="true">
       <div class="steps__item"><span class="steps__dot is-active" data-dot="1">1</span><span class="steps__label">Step 1</span></div>
