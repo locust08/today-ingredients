@@ -1,0 +1,106 @@
+---
+/** "Our Milestones" — Figma 4014:884 (1920 x 1421). Left column is sticky ("side", 4119:2140). */
+import { fig } from '../../lib/figma';
+import Badge from '../Badge.astro';
+
+const rows = [
+  { id: '4014:890', year: '1989', title: 'Company Founded', text: 'Founded as the first breadcrumbs manufacturer in Malaysia.', tight: true },
+  { id: '4014:898', year: '1990s', title: 'Capacity Expansion', text: 'Expanded production capacity substantially to serve the rapidly growing domestic Horeca and OEM food manufacturing sectors.' },
+  { id: '4014:906', year: '2000s', title: 'Launch of Tastie', text: 'Introduced our signature Tastie-branded breadcrumbs to capture both local retail demand and strategic export markets.' },
+  { id: '4014:914', year: '2010s', title: 'Full Range Portfolio', text: 'Launched a complete range of breadcrumbs including UK style fine, harder crumbs, medium hard blends, and authentic Japanese panko.' },
+  { id: '4014:922', year: 'ISO 22000', title: 'Food Safety System', text: 'Achieved international food safety management certification to strengthen our global quality assurance and factory standardization.' },
+  { id: '4014:930', year: 'Halal JAKIM', title: 'JAKIM Certified', text: 'Obtained official Halal Certification from JAKIM, ensuring all products and processes meet the highest requirements of global Muslim markets.' },
+  { id: '4014:938', year: 'Today', title: 'Industry Leader', text: "Recognised as Malaysia's trusted breadcrumbs specialist with over 40 years of aggregate family and industrial expertise." },
+];
+---
+<section class="ms" {...fig('4014:884')}>
+  <img class="ms__wave" src="/images/about/milestones-top-wave.svg" alt="" width="1920" height="100" />
+
+  <div class="ms__side-track">
+    <div class="ms__side" {...fig('4119:2140')}>
+      <div class="ms__head" {...fig('4014:885')}>
+        <Badge tone="yellow-light">Chronology</Badge>
+        <h2 class="ms__title" {...fig('4014:888')}>Our Milestones</h2>
+      </div>
+      <div class="ms__photo ms__photo--1"><div class="ms__photo-inner"><img src="/images/about/milestones-photo-1.png" alt="Close-up of fine golden breadcrumbs" loading="lazy" /></div></div>
+      <div class="ms__photo ms__photo--2"><div class="ms__photo-inner"><img src="/images/about/milestones-photo-2.png" alt="Hand dipping a dumpling into breadcrumbs" loading="lazy" /></div></div>
+    </div>
+  </div>
+
+  <ol class="ms__list" {...fig('4014:889')}>
+    {rows.map((r, i) => (
+      <li class:list={['ms-row', i === rows.length - 1 && 'ms-row--last']} {...fig(r.id)}>
+        <span class="ms-row__year">{r.year}</span>
+        <img class="ms-row__dot" src="/images/about/milestone-dot.svg" alt="" width="12" height="12" />
+        <span class="ms-row__text">
+          <span class="ms-row__title">{r.title}</span>
+          <span class:list={['ms-row__desc', r.tight && 'ms-row__desc--tight']}>{r.text}</span>
+        </span>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .ms { position: relative; height: 1421px; background: var(--color-green-dark); }
+  .ms__wave { position: absolute; left: 0; top: 0; width: 100%; height: 100px; transform: scaleY(-1); }
+
+  /* Sticky side column: the track spans the section (minus 48px, as in Figma: 1373 of 1421). */
+  .ms__side-track { position: absolute; left: 340px; top: 0; height: 1373px; pointer-events: none; }
+  .ms__side { position: sticky; top: 0; width: 504px; height: 842px; overflow: clip; pointer-events: auto; }
+  .ms__head { position: absolute; left: 0; right: 0; top: 120px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .ms__title {
+    align-self: stretch;
+    font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 72px; letter-spacing: -0.5px;
+    text-transform: capitalize; color: var(--color-title-light);
+  }
+  .ms__photo { position: absolute; display: flex; align-items: center; justify-content: center; }
+  .ms__photo-inner { flex: none; border-radius: 16px; overflow: hidden; }
+  .ms__photo-inner img { width: 100%; height: 100%; object-fit: cover; }
+  .ms__photo--1 { left: 3.03px; top: 294.06px; width: 372.245px; height: 393.713px; }
+  .ms__photo--1 .ms__photo-inner { width: 336.403px; height: 360.524px; rotate: -6deg; }
+  .ms__photo--2 { left: 118.97px; top: 568.73px; width: 356.472px; height: 273.342px; }
+  .ms__photo--2 .ms__photo-inner { width: 336.403px; height: 244.954px; rotate: 5deg; }
+
+  .ms__list { position: absolute; left: 868px; top: 120px; width: 712px; display: flex; flex-direction: column; }
+  .ms-row {
+    display: flex; align-items: center; gap: 48px;
+    padding: 32px 24px; margin-bottom: -1px;
+    /* Figma strokes are inside the box: draw the divider without adding height */
+    box-shadow: inset 0 -1px 0 var(--color-green-light);
+  }
+  .ms-row--last { box-shadow: none; margin-bottom: 0; }
+  .ms-row__year {
+    flex-shrink: 0; width: 200px;
+    font-family: var(--font-milestone); font-weight: 700; font-size: 28px; line-height: 35px;
+    color: var(--color-orange-normal); white-space: nowrap;
+    font-variation-settings: 'GRAD' 0, 'ROND' 0, 'wdth' 100;
+  }
+  .ms-row__dot { width: 12px; height: 12px; flex-shrink: 0; }
+  .ms-row__text { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 8px; }
+  .ms-row__title {
+    font-family: var(--font-milestone); font-weight: 600; font-size: 18px; line-height: 23px;
+    color: var(--color-title-light); white-space: nowrap;
+    font-variation-settings: 'GRAD' 0, 'ROND' 0, 'wdth' 100;
+  }
+  .ms-row__desc { font-size: 16px; line-height: 26px; color: var(--color-body-light); }
+  .ms-row__desc--tight { line-height: 24px; }
+
+  @media (max-width: 1023.98px) {
+    .ms { height: auto; padding: 80px 20px 60px; }
+    .ms__wave { height: 40px; }
+    .ms__side-track { position: relative; left: auto; height: auto; }
+    .ms__side { position: relative; width: 100%; height: auto; display: flex; flex-direction: column; gap: 24px; }
+    .ms__head { position: relative; top: auto; }
+    .ms__title { font-size: 36px; line-height: 40px; }
+    .ms__photo { position: relative; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; }
+    .ms__photo-inner { width: 80% !important; height: auto !important; aspect-ratio: 336 / 245; }
+    .ms__photo--2 { margin-top: -40px; justify-content: flex-end; }
+    .ms__list { position: relative; left: auto; top: auto; width: 100%; margin-top: 32px; }
+    .ms-row { flex-wrap: wrap; gap: 8px 16px; padding: 24px 0; }
+    .ms-row__year { width: auto; }
+    .ms-row__dot { display: none; }
+    .ms-row__text { flex-basis: 100%; }
+    .ms-row__title { white-space: normal; }
+  }
+</style>

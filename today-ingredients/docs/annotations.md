@@ -15,8 +15,8 @@ Status values: `implemented`, `partial`, `not implemented` (with reason), `pendi
 | 7 | Homepage | Testimonials | 4131:2997 | Breadcrumbs image, right | make it slide in from right as user scroll | implemented | Offset tied to scroll position: slides in from the right as the section scrolls into view. |
 | 8 | Homepage | Testimonials | 4131:3011 | Breadcrumbs image, left | make it slide in from left as user scroll | implemented | Offset tied to scroll position: slides in from the left as the section scrolls into view. |
 | 9 | Shared | Enquiry form (step 2) | 4172:2435 | "Enquiry Type" field | I people click "Product Enquiry" the Interested product list will appear. They can select multiple products. If click "Export / Distribution", text field "Destination Address" will appear. If click "OEM/ Custom Formulation" and "General Enquiry" will just display the message field | implemented | Product Enquiry (default) shows Interested Products (multi-select); Export / Distribution shows Destination Address; the other two show only the message field. |
-| 10 | About Us | Who We Are | 4133:3033 | Rotated brown sugar pile | make it slide in from right as user scroll | pending | |
-| 11 | About Us | Vision & Mission | 4014:871 | Vision/Mission cards row | make the boxes slide in one by one. when hover image will zoom a bit | pending | |
-| 12 | About Us | Recognition | 4014:952 | Halal / ISO cards row | make the boxes slide in one by one | pending | |
+| 10 | About Us | Who We Are | 4133:3033 | Rotated brown sugar pile | make it slide in from right as user scroll | implemented | Offset tied to scroll position: the pile slides in from the right as the section scrolls into view. |
+| 11 | About Us | Vision & Mission | 4014:871 | Vision/Mission cards row | make the boxes slide in one by one. when hover image will zoom a bit | implemented | Cards fade/slide up one after another (200 ms apart); card photo scales to 106% on hover. |
+| 12 | About Us | Recognition | 4014:952 | Halal / ISO cards row | make the boxes slide in one by one | implemented | Cards fade/slide up one after another (200 ms apart). |
 | 13 | Product detail | Detail showcase | 4015:1525 | "Contact Us" button | Link button to contact form below | pending | |
 | 14 | OEM | Texture Scale | 4089:1955 | Filter tab row | Scroll Tabs for mobile View | pending | |

@@ -1,0 +1,50 @@
+---
+/**
+ * "Who We Are" — Figma 4014:856 (1920 x 626, Noise green bg).
+ * Annotation 4133:3033: rotated brown sugar pile "slide in from right as user scroll".
+ */
+import { fig } from '../../lib/figma';
+import Badge from '../Badge.astro';
+---
+<section class="who bg-noise-green" {...fig('4014:856')}>
+  <div class="who__inner" {...fig('4081:1673')}>
+    <div class="who__head" {...fig('4077:1546')}>
+      <Badge tone="yellow-light">Pioneering Heritage</Badge>
+      <h2 class="who__title" {...fig('4014:860')}>Who We Are</h2>
+    </div>
+    <div class="who__body" {...fig('4014:864')}>
+      <p>Today Ingredients Sdn Bhd is Malaysia’s first breadcrumbs manufacturer, established in 1989 and trusted by both local and international food producers. We specialise in industrial breadcrumbs and Japanese-style panko under the Tastie brand, supplying Horeca operators, OEM manufacturers, food processors, importers and distributors.</p>
+      <p>From our early days as a pioneer in the market to our current role as a leading Halal certified producer, we have always focused on consistent quality, safe manufacturing practices and reliable supply. Our team understands production needs, coating performance and the demands of large-scale kitchens, which allows us to deliver breadcrumbs that work well across different applications and environments.</p>
+      <p>Today, our products are used across Malaysia and exported to various regions, supported by strong brand recognition, stable texture control and competitive pricing that helps businesses run efficiently.</p>
+    </div>
+  </div>
+  <div class="who__pile" data-reveal="right" data-reveal-scrub aria-hidden="true">
+    <div class="who__pile-rot">
+      <img src="/images/about/brown-sugar-pile.png" alt="" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .who { position: relative; z-index: 1; height: 626px; }
+  .who__inner { position: absolute; left: 445px; top: 80px; width: 1030px; display: flex; flex-direction: column; align-items: flex-end; gap: 32px; }
+  .who__head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; }
+  .who__title {
+    align-self: stretch;
+    font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 72px; letter-spacing: -0.5px;
+    text-transform: capitalize; color: var(--color-title-light);
+  }
+  .who__body { width: 799px; display: flex; flex-direction: column; gap: 26px; font-size: 16px; line-height: 26px; color: var(--color-body-light); }
+  .who__pile { position: absolute; left: 1728px; top: -120px; width: 413.485px; height: 413.706px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .who__pile-rot { position: relative; flex: none; width: 288px; height: 297px; overflow: hidden; rotate: -44.01deg; }
+  .who__pile-rot img { position: absolute; height: 119.61%; left: -18.61%; top: -13.66%; width: 134.24%; max-width: none; }
+
+  @media (max-width: 1023.98px) {
+    .who { height: auto; padding: 60px 20px; overflow: hidden; }
+    .who__inner { position: relative; left: auto; top: auto; width: 100%; align-items: stretch; }
+    .who__title { font-size: 36px; line-height: 40px; }
+    .who__body { width: 100%; }
+    .who__pile { left: auto; right: -120px; top: -60px; width: 200px; height: 200px; }
+    .who__pile-rot { width: 140px; height: 144px; }
+  }
+</style>

@@ -1,0 +1,84 @@
+---
+/**
+ * "Vision and Mission" — Figma 4014:866 (1920 x 905).
+ * Annotation 4014:871: "make the boxes slide in one by one. when hover image will zoom a bit".
+ */
+import { fig } from '../../lib/figma';
+import Badge from '../Badge.astro';
+import WaveMask from '../WaveMask.astro';
+
+const cards = [
+  { id: '4014:872', titleId: '4014:876', title: 'Our Vision', img: '/images/about/vision-card.png', alt: 'Assorted breaded fried foods on a wooden board', icon: '/images/about/vision-icon-mask.png', text: 'To supply the highest quality products to consumers at the most reasonable price and to be the leading brand in the breadcrumbs industry in Malaysia.', fixed: false },
+  { id: '4014:878', titleId: '4014:882', title: 'our Mission', img: '/images/about/mission-card.png', alt: 'Bowl of fine breadcrumbs beside sliced bread', icon: '/images/about/mission-icon-mask.png', text: 'To produce safe, consistent and reliable breadcrumbs that meet industry standards and customer needs.', fixed: true },
+];
+---
+<section class="vm" {...fig('4014:866')}>
+  <WaveMask src="/images/about/vision-top-wave.svg" height={100} fill="noise-green" />
+  <div class="vm__inner" {...fig('4081:1708')}>
+    <div class="vm__head" {...fig('4014:867')}>
+      <Badge tone="green">Corporate Values</Badge>
+      <h2 class="vm__title" {...fig('4014:870')}>Vision and Mission</h2>
+    </div>
+    <div class="vm__cards" data-reveal="stagger" data-reveal-step="200" {...fig('4014:871')}>
+      {cards.map((c) => (
+        <article class:list={['vm-card', c.fixed && 'vm-card--fixed']} {...fig(c.id)}>
+          <div class="vm-card__img"><img src={c.img} alt={c.alt} loading="lazy" /></div>
+          <div class="vm-card__head">
+            <span class="vm-card__icon" aria-hidden="true">
+              <img src="/images/about/icon-circle-bg.svg" alt="" width="80" height="80" />
+              <span class="vm-card__glyph" style={`-webkit-mask-image:url('${c.icon}');mask-image:url('${c.icon}')`}></span>
+            </span>
+            <h3 class="vm-card__title" {...fig(c.titleId)}>{c.title}</h3>
+          </div>
+          <p class="vm-card__text">{c.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .vm { position: relative; height: 905px; background: var(--color-orange-normal); }
+  .vm__inner { position: absolute; left: 340px; top: 80px; width: 1240px; display: flex; flex-direction: column; gap: 50px; }
+  .vm__head { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .vm__title {
+    align-self: stretch; text-align: center;
+    font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 72px; letter-spacing: -0.5px;
+    text-transform: capitalize; color: var(--color-green-darker);
+  }
+  .vm__cards { display: flex; gap: 32px; align-items: flex-start; }
+  .vm-card {
+    flex: 1 0 0; min-width: 1px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 30px;
+    padding: 20px; background: #fff; border: 1px solid var(--color-green-light); border-radius: 16px;
+  }
+  .vm-card--fixed { height: 567px; }
+  .vm-card__img { position: relative; width: 100%; height: 300px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+  .vm-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .vm-card:hover .vm-card__img img { transform: scale(1.06); }
+  .vm-card__head { display: flex; align-items: center; gap: 16px; }
+  .vm-card__icon { position: relative; width: 80px; height: 80px; flex-shrink: 0; }
+  .vm-card__icon img { width: 80px; height: 80px; }
+  .vm-card__glyph {
+    position: absolute; left: 13.33px; top: 13.33px; width: 53.333px; height: 53.333px;
+    background: var(--color-title-light);
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  }
+  .vm-card__title {
+    font-family: var(--font-display); font-weight: 700; font-size: 36px; line-height: 41px;
+    text-transform: capitalize; white-space: nowrap; color: var(--color-green-darker);
+  }
+  .vm-card__text { align-self: stretch; font-size: 18px; line-height: 29px; color: var(--color-body); }
+
+  @media (max-width: 1023.98px) {
+    .vm { height: auto; padding: 80px 20px 60px; }
+    .vm__inner { position: relative; left: auto; top: auto; width: 100%; gap: 32px; }
+    .vm__title { font-size: 36px; line-height: 40px; }
+    .vm__cards { flex-direction: column; gap: 20px; }
+    .vm-card { width: 100%; flex: none; }
+    .vm-card--fixed { height: auto; }
+    .vm-card__img { height: 200px; }
+    .vm-card__title { font-size: 28px; line-height: 32px; }
+  }
+</style>

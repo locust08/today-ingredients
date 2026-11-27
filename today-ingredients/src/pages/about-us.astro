@@ -1,7 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EnquirySection from '../components/EnquirySection.astro';
+import PageHero from '../components/PageHero.astro';
+import WhoWeAre from '../components/about/WhoWeAre.astro';
+import VisionMission from '../components/about/VisionMission.astro';
+import Milestones from '../components/about/Milestones.astro';
+import Recognition from '../components/about/Recognition.astro';
+import FooterCta from '../components/FooterCta.astro';
 ---
 <BaseLayout title="About Us — Today Ingredients" headerVariant="dark" headerFigmaId="4014:835" footerFigmaId="4014:969">
-  <EnquirySection figmaId="4119:2075" waveColor="#FEF6E6" />
+  <PageHero
+    title="About Today Ingredients"
+    image="/images/about/hero-bg.png"
+    figmaId="4014:850"
+    waveSrc="/images/about/hero-bottom-wave.svg"
+    waveFill="noise-green"
+  />
+  <WhoWeAre />
+  <!-- Brown sugar pile over the Who We Are / Vision boundary (Figma 4133:3030, x -115, y 1279). -->
+  <div class="about-pile" aria-hidden="true">
+    <img src="/images/about/brown-sugar-pile.png" alt="" loading="lazy" />
+  </div>
+  <VisionMission />
+  <Milestones />
+  <Recognition />
+  <FooterCta />
 </BaseLayout>
+
+<style>
+  .about-pile { position: absolute; left: -115px; top: 1279px; width: 288px; height: 297px; overflow: hidden; z-index: 2; pointer-events: none; }
+  .about-pile img { position: absolute; height: 119.61%; left: -18.61%; top: -13.66%; width: 134.24%; max-width: none; }
+  @media (max-width: 1023.98px) { .about-pile { display: none; } }
+</style>
