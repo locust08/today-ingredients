@@ -1,0 +1,149 @@
+---
+/** Site footer — Figma symbol 93:56 (component 4011:2096). */
+import { fig } from '../lib/figma';
+import { products, resources, routes } from '../data/nav';
+
+interface Props { figmaId?: string }
+const { figmaId } = Astro.props;
+
+const quickLinks = [
+  { href: routes.about, label: 'About Us', id: '93:76' },
+  { href: routes.products, label: 'Products', id: '93:77' },
+  { href: routes.oem, label: 'OEM Breadcrumbs Solutions', id: '93:78' },
+  { ...resources[0], id: '4111:1625' },
+  { ...resources[1], id: '4011:2169' },
+  { ...resources[2], id: '4011:2180' },
+  { ...resources[3], id: '4011:2191' },
+  { href: routes.contact, label: 'Contact Us', id: '93:79' },
+];
+const productIds = ['4031:1504', '4031:1505', '4031:1506', '4031:1507', '4031:1508'];
+// Social profile URLs are not in the design.
+const socials = [
+  { icon: 'facebook', label: 'Facebook', id: '4011:1699' },
+  { icon: 'instagram', label: 'Instagram', id: '4011:1701' },
+  { icon: 'youtube', label: 'YouTube', id: '4011:1703' },
+];
+---
+<footer class="site-footer" {...(figmaId ? fig(figmaId) : {})}>
+  <div class="site-footer__columns" {...fig('93:57')}>
+    <div class="site-footer__about" {...fig('93:58')}>
+      <a class="site-footer__logo" href={routes.home} {...fig('4006:698')}>
+        <img src="/images/shared/logo-today-ingredients.png" alt="Today Ingredients" width="200" height="123" loading="lazy" />
+      </a>
+      <p class="site-footer__blurb" {...fig('93:63')}>Today Ingredients is Malaysia’s first breadcrumbs manufacturer, supplying Halal-certified industrial and Japanese-style breadcrumbs for local and export markets.</p>
+      <ul class="site-footer__socials" {...fig('4011:1698')}>
+        {socials.map((s) => (
+          <li {...fig(s.id)}><a href="#" aria-label={s.label}><i class={`fa-brands fa-${s.icon}`} aria-hidden="true"></i></a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="site-footer__col" {...fig('93:73')}>
+      <h2 class="site-footer__heading" {...fig('93:74')}>Quick Links</h2>
+      <ul class="site-footer__links" {...fig('4011:1951')}>
+        {quickLinks.map((l) => <li {...fig(l.id)}><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="site-footer__col" {...fig('4011:2007')}>
+      <h2 class="site-footer__heading" {...fig('4011:2008')}>Products</h2>
+      <ul class="site-footer__links" {...fig('4031:1503')}>
+        {products.map((p, i) => <li {...fig(productIds[i])}><a href={routes.product(p.slug)}>{p.name}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="site-footer__col site-footer__contact" {...fig('93:80')}>
+      <h2 class="site-footer__heading" {...fig('93:81')}>Contacts</h2>
+      <ul class="site-footer__contact-items" {...fig('93:82')}>
+        <li class="contact-row contact-row--top">
+          <img src="/images/shared/footer-icon-location.svg" alt="" width="16" height="16" />
+          <span {...fig('93:83')}>110-120, Jalan Sungai Keramat 3, Taman Klang Utama, Batu 5, Off Jalan Kapar, 42100 Klang, Selangor Darul Ehsan, Malaysia.</span>
+        </li>
+        <li class="contact-row">
+          <img src="/images/shared/footer-icon-email.svg" alt="" width="16" height="16" />
+          <a href="mailto:today@today.com.my" {...fig('93:84')}>today@today.com.my</a>
+        </li>
+        <li class="contact-row">
+          <img src="/images/shared/footer-icon-phone.svg" alt="" width="16" height="16" />
+          <a href="tel:+60332914843" {...fig('93:85')}>+603-3291 4843</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <img class="site-footer__line" src="/images/shared/footer-divider-line.svg" alt="" width="1820" height="1" />
+
+  <div class="site-footer__bottom" {...fig('93:95')}>
+    <div class="site-footer__legal" {...fig('4011:1917')}>
+      <p class="site-footer__copy" {...fig('93:96')}>Copyright © 2026 Today Ingredients Sdn. Bhd. (0180913K / 198901003606)</p>
+      <p class="site-footer__disclaimer" {...fig('93:97')}>Disclaimer: Some images on this website are sourced from Freepik, Unsplash &amp; Flaticon. We strive to adhere to mentioned resource's terms of use and provide proper attribution. If there are any concerns about the usage of these images, please contact us directly. We appreciate the contributions of mentioned resources.</p>
+    </div>
+    <div class="site-footer__terms" {...fig('4011:1868')}>
+      <a href="#">Terms &amp; Conditions</a>
+      <span class="site-footer__sep" aria-hidden="true"><img src="/images/shared/footer-vertical-separator.svg" alt="" width="22" height="1" /></span>
+      <a href="#">Services</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    width: 100%;
+    padding: 0 50px 40px;
+    background: var(--color-green-dark-active);
+    color: #fff;
+  }
+  .site-footer__columns { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; }
+  .site-footer__about { display: flex; flex-direction: column; gap: 20px; width: 300px; }
+  .site-footer__logo { display: block; width: 200px; height: 123px; }
+  .site-footer__logo img { width: 100%; height: 100%; object-fit: cover; }
+  .site-footer__blurb { font-size: 14px; line-height: 1.55; }
+  .site-footer__socials { display: flex; gap: 10px; }
+  .site-footer__socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border: 0.5px solid var(--color-orange-light-hover);
+    border-radius: 50px;
+    color: var(--color-orange-normal);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .site-footer__socials a:hover { background: rgba(255, 255, 255, 0.06); }
+
+  .site-footer__col { display: flex; flex-direction: column; gap: 20px; width: 300px; padding-top: 50px; }
+  .site-footer__contact { width: 272px; }
+  .site-footer__heading { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.25; }
+  .site-footer__links { display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.6; }
+  .site-footer__links a:hover, .site-footer__terms a:hover, .contact-row a:hover { text-decoration: underline; }
+
+  .site-footer__contact-items { display: flex; flex-direction: column; gap: 10px; }
+  .contact-row { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.55; }
+  .contact-row--top { align-items: flex-start; }
+  .contact-row img { width: 16px; height: 16px; flex-shrink: 0; }
+  .contact-row span, .contact-row a { flex: 1 0 0; min-width: 1px; }
+
+  .site-footer__line { width: 100%; height: 1px; margin-top: -1px; }
+
+  .site-footer__bottom { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; padding-top: 16px; }
+  .site-footer__legal { display: flex; flex-direction: column; gap: 8px; width: 638px; }
+  .site-footer__copy { font-size: 16px; line-height: 1.6; }
+  .site-footer__disclaimer { font-size: 12px; line-height: 1.5; letter-spacing: 0.1px; }
+  .site-footer__terms { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 1.6; white-space: nowrap; }
+  .site-footer__sep { position: relative; display: block; width: 0; height: 22px; }
+  .site-footer__sep img { position: absolute; top: 50%; left: 0; width: 22px; height: 1px; max-width: none; transform: translate(-50%, -50%) rotate(90deg); }
+
+  @media (max-width: 1023.98px) {
+    .site-footer { padding: 40px 20px 32px; gap: 32px; }
+    .site-footer__columns { flex-direction: column; gap: 32px; }
+    .site-footer__about, .site-footer__col, .site-footer__contact { width: 100%; padding-top: 0; }
+    .site-footer__bottom { flex-direction: column; gap: 16px; }
+    .site-footer__legal { width: 100%; }
+    .site-footer__terms { white-space: normal; }
+  }
+</style>

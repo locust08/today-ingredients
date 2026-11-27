@@ -1,0 +1,35 @@
+---
+/** Arrow Button 4068:2211 — 60px green circle, Default / Hover / Active states. */
+interface Props {
+  direction: 'left' | 'right';
+  label: string;
+  class?: string;
+  [key: string]: unknown;
+}
+const { direction, label, class: cls, ...rest } = Astro.props;
+---
+<button type="button" class:list={['arrow-btn', cls]} aria-label={label} {...rest}>
+  <i class={`fa-solid fa-arrow-${direction}`} aria-hidden="true"></i>
+</button>
+
+<style>
+  .arrow-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    padding: 10px;
+    border-radius: 60px;
+    background: var(--color-primary-green);
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+  }
+  .arrow-btn:hover { background: var(--color-action-hover); opacity: 0.85; }
+  .arrow-btn:active { background: var(--color-dark-green); opacity: 0.7; }
+  .arrow-btn:disabled { opacity: 0.4; cursor: default; }
+  .arrow-btn:focus-visible { outline: 2px solid var(--color-orange-normal); outline-offset: 3px; }
+</style>

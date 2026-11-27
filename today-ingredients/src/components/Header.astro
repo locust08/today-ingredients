@@ -1,0 +1,233 @@
+---
+/**
+ * Site header — Figma 2095:899: Background=Dark (112:236, fill #002205) and
+ * Background=Transparent (2095:892, over the homepage hero).
+ * Dropdowns: Products 4119:2060, Resources 4259:1499. Menu item hover: 101:66.
+ * Mobile (< 1024px) hamburger panel is not in the design (builder's layout).
+ */
+import { fig } from '../lib/figma';
+import Button from './Button.astro';
+import { products, resources, routes } from '../data/nav';
+
+interface Props {
+  variant: 'dark' | 'transparent';
+  figmaId?: string;
+}
+const { variant, figmaId } = Astro.props;
+const logo = '/images/shared/logo-today-ingredients.png';
+---
+<header class:list={['site-header', `site-header--${variant}`]} {...(figmaId ? fig(figmaId) : {})}>
+  <a class="site-header__logo" href={routes.home} aria-label="Today Ingredients home" {...fig('4006:692')}>
+    <img src={logo} alt="Today Ingredients" width="200" height="123" />
+  </a>
+
+  <nav class="site-nav" aria-label="Main" {...fig('86:367')}>
+    <a class="menu-item" style="width:5.875rem" href={routes.about} {...fig('86:369')}>About Us</a>
+
+    <div class="menu-item menu-item--dropdown" style="width:8.3125rem" data-dropdown {...fig('86:370')}>
+      <a class="menu-item__link" href={routes.products}>Products</a>
+      <button type="button" class="menu-item__toggle" aria-expanded="false" aria-controls="nav-products" aria-label="Products menu">
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <ul class="dropdown" id="nav-products" hidden>
+        {products.map((p) => <li><a href={routes.product(p.slug)}>{p.name}</a></li>)}
+      </ul>
+    </div>
+
+    <a class="menu-item" style="width:17.75rem" href={routes.oem} {...fig('4017:7691')}>OEM Breadcrumbs Solution</a>
+
+    <div class="menu-item menu-item--dropdown" style="width:8.875rem" data-dropdown {...fig('2007:698')}>
+      <button type="button" class="menu-item__toggle menu-item__toggle--text" aria-expanded="false" aria-controls="nav-resources" aria-label="Resources menu">
+        <span>Resources</span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <ul class="dropdown dropdown--resources" id="nav-resources" hidden>
+        {resources.map((r) => <li><a href={r.href}>{r.label}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+
+  <Button href={routes.contact} variant="primary" icon="file-pen" figma="86:372" class="site-header__cta">Contact Us</Button>
+
+  <button type="button" class="site-header__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href={routes.about}>About Us</a>
+    <details>
+      <summary>Products</summary>
+      <a href={routes.products}>All Products</a>
+      {products.map((p) => <a href={routes.product(p.slug)}>{p.name}</a>)}
+    </details>
+    <a href={routes.oem}>OEM Breadcrumbs Solution</a>
+    <details>
+      <summary>Resources</summary>
+      {resources.map((r) => <a href={r.href}>{r.label}</a>)}
+    </details>
+    <a href={routes.contact}>Contact Us</a>
+  </div>
+</header>
+
+<script>
+  const closeAll = (except?: Element) => {
+    document.querySelectorAll<HTMLElement>('[data-dropdown]').forEach((dd) => {
+      if (dd === except) return;
+      const t = dd.querySelector<HTMLButtonElement>('.menu-item__toggle')!;
+      t.setAttribute('aria-expanded', 'false');
+      dd.querySelector<HTMLElement>('.dropdown')!.hidden = true;
+    });
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-dropdown]').forEach((dd) => {
+    const toggle = dd.querySelector<HTMLButtonElement>('.menu-item__toggle')!;
+    const menu = dd.querySelector<HTMLElement>('.dropdown')!;
+    const open = (v: boolean) => {
+      if (v) closeAll(dd);
+      toggle.setAttribute('aria-expanded', String(v));
+      menu.hidden = !v;
+    };
+    toggle.addEventListener('click', () => open(menu.hidden));
+    dd.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) open(true); });
+    dd.addEventListener('mouseleave', () => { if (matchMedia('(hover: hover)').matches) open(false); });
+    dd.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        open(false);
+        toggle.focus();
+      }
+    });
+    dd.addEventListener('focusout', (e) => {
+      if (!dd.contains(e.relatedTarget as Node)) open(false);
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('[data-dropdown]')) closeAll();
+  });
+
+  const burger = document.querySelector<HTMLButtonElement>('.site-header__burger');
+  const panel = document.getElementById('mobile-menu');
+  burger?.addEventListener('click', () => {
+    const isOpen = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-expanded', String(!isOpen));
+    burger.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+    burger.innerHTML = `<i class="fa-solid fa-${isOpen ? 'bars' : 'xmark'}" aria-hidden="true"></i>`;
+    if (panel) panel.hidden = isOpen;
+  });
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 133px;
+    padding: 0 50px 10px;
+  }
+  .site-header--dark { background: var(--color-green-darker); }
+  .site-header--transparent { position: absolute; top: 0; left: 0; background: transparent; }
+
+  .site-header__logo { display: block; width: 200px; height: 123px; flex-shrink: 0; align-self: flex-start; }
+  .site-header__logo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .site-nav { display: flex; align-items: center; gap: 40px; }
+  /* Item widths are fixed to the Figma boxes (94 / 133 / 284 / 142) so text
+     rendering differences cannot shift the nav. */
+  .menu-item {
+    position: relative;
+    flex-shrink: 0;
+    justify-content: space-between;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    height: 26px;
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .menu-item__link, .menu-item__toggle { color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+  .menu-item__toggle { display: inline-flex; align-items: center; gap: 15px; }
+  .menu-item__toggle i, .menu-item--dropdown i { color: var(--color-orange-normal); font-size: 18px; line-height: 1.3; letter-spacing: 0.15px; }
+  .menu-item__toggle[aria-expanded='true'] i { transform: rotate(180deg); }
+
+  /* Hover state 101:66: green text, underlined */
+  a.menu-item:hover, .menu-item__link:hover, .menu-item__toggle--text:hover span {
+    color: var(--color-primary-green);
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+  }
+  .menu-item:focus-visible, .menu-item__link:focus-visible, .menu-item__toggle:focus-visible { outline: 2px solid var(--color-orange-normal); outline-offset: 4px; }
+
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 20px);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 30px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: var(--shadow-box);
+    z-index: 60;
+  }
+  .dropdown[hidden] { display: none; }
+  .dropdown::before { content: ''; position: absolute; left: 0; right: 0; top: -20px; height: 20px; }
+  .dropdown a {
+    display: block;
+    color: var(--color-title);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .dropdown a:hover, .dropdown a:focus-visible { color: var(--color-primary-green); text-decoration: underline; }
+
+  .site-header__burger, .mobile-menu { display: none; }
+
+  @media (max-width: 1023.98px) {
+    .site-header { height: 80px; padding: 0 20px; }
+    .site-header__logo { width: 104px; height: 64px; align-self: center; }
+    .site-nav, .site-header :global(.site-header__cta) { display: none; }
+    .site-header__burger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      color: #fff;
+      font-size: 24px;
+    }
+    .mobile-menu:not([hidden]) {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 16px 20px 24px;
+      background: var(--color-green-darker);
+      gap: 4px;
+    }
+    .mobile-menu a, .mobile-menu summary {
+      display: block;
+      padding: 12px 0;
+      color: #fff;
+      font-weight: 500;
+      font-size: 16px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .mobile-menu details a { padding-left: 16px; color: var(--color-title-light); }
+  }
+</style>

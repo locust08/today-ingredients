@@ -28,6 +28,7 @@
     "fast-xml-parser": "^5.12.1",
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
+    "postcss-pxtorem": "^6.1.0",
     "tsx": "^4.23.15",
     "vitest": "^5.1.2"
   }

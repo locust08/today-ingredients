@@ -1,0 +1,100 @@
+---
+/**
+ * Button set from Figma 104:109 (Primary / Secondary / Outline × Default/Hover/Pressed/Disabled)
+ * plus the underlined text link 4119:2054.
+ * Note: in Figma the Primary "Default" look used on every page is the
+ * `action/hover` fill (#00580E); hover/pressed follow the component states.
+ */
+import { fig } from '../lib/figma';
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'outline' | 'underlined' | 'underlined-yellow';
+  icon?: string; // Font Awesome solid icon name, e.g. 'arrow-right'
+  disabled?: boolean;
+  type?: 'button' | 'submit';
+  figma?: string;
+  class?: string;
+  block?: boolean;
+  [key: string]: unknown;
+}
+
+const { href, variant = 'primary', icon, disabled = false, type = 'button', figma, class: cls, block = false, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const classes = ['btn', `btn--${variant}`, block && 'btn--block', cls].filter(Boolean).join(' ');
+---
+<Tag
+  class={classes}
+  href={href}
+  type={href ? undefined : type}
+  disabled={!href && disabled ? true : undefined}
+  aria-disabled={href && disabled ? 'true' : undefined}
+  {...(figma ? fig(figma) : {})}
+  {...rest}
+>
+  <span class="btn__label"><slot /></span>
+  {icon && <i class={`fa-solid fa-${icon} btn__icon`} aria-hidden="true"></i>}
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px 20px;
+    border-radius: 60px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, filter 0.15s ease, transform 0.1s ease;
+    border: 0;
+  }
+  .btn--block { display: flex; width: 100%; }
+  .btn__icon { font-size: 18px; line-height: 1.3; letter-spacing: 0.15px; }
+
+  /* Primary */
+  .btn--primary { background: var(--color-action-hover); color: #fff; filter: drop-shadow(4px 4px 0 var(--color-orange-accent)); }
+  .btn--primary:hover { background: var(--color-action-hover); }
+  .btn--primary:active { background: var(--color-dark-green); }
+  .btn--primary:disabled, .btn--primary[aria-disabled='true'] { background: var(--color-primary-green); opacity: 0.4; cursor: not-allowed; }
+
+  /* Secondary */
+  .btn--secondary { background: var(--color-orange-normal); color: #fff; filter: drop-shadow(4px 4px 0 var(--color-dark-green)); }
+  .btn--secondary:hover { background: var(--color-orange-normal-hover); }
+  .btn--secondary:active { background: var(--color-orange-normal-active); }
+  .btn--secondary:disabled, .btn--secondary[aria-disabled='true'] { background: var(--color-yellow-dark); color: var(--color-title-light); opacity: 0.4; cursor: not-allowed; }
+
+  /* Outline */
+  .btn--outline {
+    background: var(--color-green-light-active);
+    color: var(--color-primary-green);
+    border: 1.5px solid var(--color-primary-green);
+    border-radius: 50px;
+    filter: drop-shadow(4px 4px 0 var(--color-outline-shadow));
+  }
+  .btn--outline:hover { border-color: var(--color-green-light-active); color: var(--color-body); }
+  .btn--outline:active { background: var(--color-primary-green); border-color: #000; color: #000; }
+  .btn--outline:disabled { background: transparent; border-color: var(--color-green-light-active); color: var(--color-body); opacity: 0.5; cursor: not-allowed; }
+
+  /* Underlined text link (4119:2054) */
+  .btn--underlined, .btn--underlined-yellow {
+    padding: 0;
+    gap: 10px;
+    border-radius: 0;
+    background: none;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .btn--underlined { color: var(--color-primary-green); }
+  .btn--underlined-yellow { color: var(--color-orange-normal); }
+  .btn--underlined .btn__icon, .btn--underlined-yellow .btn__icon { color: #fff; } /* white arrow per 4119:2054 */
+  .btn--underlined:hover .btn__label, .btn--underlined-yellow:hover .btn__label { text-decoration: underline; }
+
+  .btn:focus-visible { outline: 2px solid var(--color-orange-normal); outline-offset: 4px; }
+</style>
