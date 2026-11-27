@@ -1,0 +1,91 @@
+---
+/**
+ * "R&D and Product Development Support" — Figma 4030:1469 (1920 x 628).
+ * The four step cards sit in a horizontally scrollable row that runs off the
+ * right edge (Figma 4030:1476: overflow-x auto, 994 wide from x 926).
+ */
+import { fig } from '../../lib/figma';
+import Badge from '../Badge.astro';
+import WaveMask from '../WaveMask.astro';
+
+const steps = [
+  { id: '4030:1477', n: '01', title: 'Consultation', icon: '/images/oem/rd-icon-consultation.png', text: 'We begin by understanding your food product, target market, coating process, preferred texture, colour profile, cooking method and volume requirement.', pad: 30 },
+  { id: '4030:1484', n: '02', title: 'Sample Formulation', icon: '/images/oem/rd-icon-sample-formulation.png', text: 'Based on your requirements, we recommend a suitable breadcrumb type or discuss a custom formulation for testing.', pad: 32 },
+  { id: '4030:1491', n: '03', title: 'Pilot Testing', icon: '/images/oem/rd-icon-pilot-testing.png', text: 'Your team can test the breadcrumb in your production environment, including battering, breading, freezing, frying, baking, air-frying or reheating.', pad: 32 },
+  { id: '4030:1498', n: '04', title: 'Commercial Scaling', icon: '/images/oem/rd-icon-commercial-scaling.png', text: 'Once the product meets your requirements, we support regular supply for commercial production with a focus on consistency and stable quality.', pad: 32 },
+];
+---
+<section class="rd" {...fig('4030:1469')}>
+  <WaveMask src="/images/oem/rd-top-wave.svg" height={100} fill="noise-light" />
+  <div class="rd__head" {...fig('4030:1470')}>
+    <Badge tone="green">From Application Brief to Commercial Production</Badge>
+    <h2 class="rd__title" {...fig('4030:1473')}>R&amp;D and Product Development Support</h2>
+    <p class="rd__text" {...fig('4089:1957')}>Our R&amp;D process helps customers move from product idea to practical production. We work with your team to understand the final product, cooking method, coating expectations, and production requirements before recommending or developing a suitable breadcrumb.</p>
+  </div>
+  <ol class="rd__steps" tabindex="0" aria-label="R&D process steps" {...fig('4030:1476')}>
+    {steps.map((s, i) => (
+      <>
+        <li class:list={['rd-card', s.pad === 30 && 'rd-card--first']} {...fig(s.id)}>
+          <div class="rd-card__top">
+            <span class="rd-card__num">{s.n}</span>
+            <span class="rd-card__icon" aria-hidden="true">
+              <img src="/images/oem/rd-icon-circle-bg.svg" alt="" width="120" height="120" />
+              <span class="rd-card__glyph" style={`-webkit-mask-image:url('${s.icon}');mask-image:url('${s.icon}')`}></span>
+            </span>
+          </div>
+          <div class="rd-card__text">
+            <h3 class="rd-card__title">{s.title}</h3>
+            <p class="rd-card__body">{s.text}</p>
+          </div>
+        </li>
+        <li class:list={['rd-arrow', i === steps.length - 1 && 'rd-arrow--ghost']} aria-hidden="true"><img src="/images/oem/rd-arrow.png" alt="" /></li>
+      </>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .rd { position: relative; height: 628px; background: var(--color-orange-normal); }
+  .rd__head { position: absolute; left: 340px; top: 194px; width: 536px; display: flex; flex-direction: column; align-items: flex-start; gap: 15px; }
+  .rd__title { align-self: stretch; font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 72px; letter-spacing: -0.5px; text-transform: capitalize; color: var(--color-title); }
+  .rd__text { align-self: stretch; font-size: 16px; line-height: 26px; color: var(--color-body); }
+
+  .rd__steps {
+    position: absolute; left: 926px; top: 194px; width: 994px;
+    display: flex; align-items: center; gap: 10px;
+    overflow-x: auto; overflow-y: clip; scrollbar-width: none;
+  }
+  .rd__steps::-webkit-scrollbar { display: none; }
+  .rd-card {
+    flex: 0 0 400px; height: 354px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
+    padding: 32px; background: #fff; border-radius: 12px;
+    box-shadow: inset 0 0 0 1px var(--color-green-light-hover); /* Figma stroke is inside */
+  }
+  .rd-card--first { height: 350px; padding: 30px; }
+  .rd-card__top { position: relative; width: 336px; height: 124px; }
+  .rd-card__num {
+    position: absolute; left: 0; top: 0;
+    display: flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 24px; background: var(--color-title-light);
+    font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 23px; letter-spacing: 0.15px; color: var(--color-title);
+  }
+  .rd-card__icon { position: absolute; left: 23px; top: 4px; width: 120px; height: 120px; }
+  .rd-card__icon img { width: 120px; height: 120px; }
+  .rd-card__glyph { position: absolute; left: 20px; top: 20px; width: 80px; height: 80px; background: var(--color-title-light); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+  .rd-card__text { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .rd-card__title { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: 0.25px; color: var(--color-title); }
+  .rd-card__body { font-size: 16px; line-height: 26px; color: var(--color-body); }
+  .rd-arrow { position: relative; flex: 0 0 50px; height: 50px; overflow: hidden; }
+  .rd-arrow img { position: absolute; left: 7.43%; top: -51.16%; width: 142.42%; height: 142.42%; max-width: none; }
+  .rd-arrow--ghost { opacity: 0; }
+
+  @media (max-width: 1023.98px) {
+    .rd { height: auto; padding: 80px 0 60px; }
+    .rd__head { position: relative; left: auto; top: auto; width: auto; padding: 0 20px; }
+    .rd__title { font-size: 36px; line-height: 40px; }
+    .rd__steps { position: relative; left: auto; top: auto; width: 100%; margin-top: 32px; padding: 0 20px; scroll-snap-type: x mandatory; }
+    .rd-card { flex-basis: 300px; height: auto !important; padding: 24px !important; scroll-snap-align: start; }
+    .rd-card__top { width: 100%; }
+  }
+</style>

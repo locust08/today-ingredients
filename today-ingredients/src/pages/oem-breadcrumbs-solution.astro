@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OemHero from '../components/oem/OemHero.astro';
+import OemManufacturing from '../components/oem/OemManufacturing.astro';
+import RdSupport from '../components/oem/RdSupport.astro';
+import TextureScale from '../components/oem/TextureScale.astro';
+import ComparisonGuide from '../components/oem/ComparisonGuide.astro';
+import BulkLogistics from '../components/oem/BulkLogistics.astro';
+import EnquirySection from '../components/EnquirySection.astro';
+---
+<BaseLayout title="OEM & Custom Breadcrumb Solutions — Today Ingredients" headerVariant="dark" headerFigmaId="4030:1411" footerFigmaId="4030:1632">
+  <OemHero />
+  <OemManufacturing />
+  <div class="oem-gap" aria-hidden="true"></div>
+  <RdSupport />
+  <TextureScale />
+  <ComparisonGuide />
+  <BulkLogistics />
+  <EnquirySection figmaId="4172:2677" waveColor="#00620F" />
+</BaseLayout>
+
+<style>
+  /* Figma: OEM_Manufacturing ends at 1899, R&D starts at 1929; the manufacturing bg (921 tall) fills the gap. */
+  .oem-gap { height: 30px; }
+  @media (max-width: 1023.98px) { .oem-gap { display: none; } }
+</style>

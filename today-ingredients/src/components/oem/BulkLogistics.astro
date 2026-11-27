@@ -1,0 +1,47 @@
+---
+/** "Bulk Supply and Logistics" — Figma 4030:1573 (1920 x 599). */
+import { fig } from '../../lib/figma';
+import Badge from '../Badge.astro';
+import WaveMask from '../WaveMask.astro';
+---
+<section class="bulk" {...fig('4030:1573')}>
+  <WaveMask src="/images/oem/bulk-top-wave.svg" height={100} fill="noise-light" flip />
+  <div class="bulk__photos" aria-hidden="true">
+    <div class="bulk__photo bulk__photo--1"><div class="bulk__photo-inner"><img src="/images/oem/bulk-logistics-photo-1.png" alt="" loading="lazy" /></div></div>
+    <div class="bulk__photo bulk__photo--2"><div class="bulk__photo-inner"><img src="/images/oem/bulk-logistics-photo-2.png" alt="" loading="lazy" /></div></div>
+  </div>
+  <div class="bulk__content" {...fig('4030:1576')}>
+    <div class="bulk__head" {...fig('4030:1577')}>
+      <Badge tone="green">OEM &amp; Export Services</Badge>
+      <h2 class="bulk__title" {...fig('4030:1580')}>Bulk Supply and Logistics</h2>
+    </div>
+    <div class="bulk__body" {...fig('4030:1581')}>
+      <p>We support B2B customers that need stable breadcrumb supply for monthly or recurring production. Our team can discuss volume requirements, product specifications, packaging formats and delivery arrangements based on your business needs.</p>
+      <p>For importers and distributors, we can also discuss product range, export supply requirements and suitable breadcrumb categories for your market.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bulk { position: relative; z-index: 1; height: 599px; background: var(--color-primary-green); }
+  .bulk__photo { position: absolute; display: flex; align-items: center; justify-content: center; }
+  .bulk__photo-inner { flex: none; width: 400.594px; border-radius: 16px; overflow: hidden; }
+  .bulk__photo-inner img { width: 100%; height: 100%; object-fit: cover; }
+  .bulk__photo--1 { left: 340px; top: 86px; width: 433.712px; height: 377.85px; }
+  .bulk__photo--1 .bulk__photo-inner { height: 337.827px; rotate: -6deg; }
+  .bulk__photo--2 { left: 468.51px; top: 322.09px; width: 424.493px; height: 325.499px; }
+  .bulk__photo--2 .bulk__photo-inner { height: 291.695px; rotate: 5deg; }
+  .bulk__content { position: absolute; left: 950px; top: 180px; width: 630px; display: flex; flex-direction: column; gap: 30px; }
+  .bulk__head { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; }
+  .bulk__title { align-self: stretch; font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 72px; letter-spacing: -0.5px; text-transform: capitalize; color: var(--color-title-light); }
+  .bulk__body { display: flex; flex-direction: column; gap: 26px; font-size: 16px; line-height: 26px; color: var(--color-body-light); }
+  @media (max-width: 1023.98px) {
+    .bulk { height: auto; padding: 80px 20px 60px; display: flex; flex-direction: column-reverse; gap: 24px; }
+    .bulk__content { position: relative; left: auto; top: auto; width: 100%; }
+    .bulk__title { font-size: 36px; line-height: 40px; }
+    .bulk__photos { position: relative; height: 280px; }
+    .bulk__photo { left: 0 !important; top: 0 !important; width: 70% !important; height: auto !important; }
+    .bulk__photo--2 { left: auto !important; right: 0; top: 80px !important; }
+    .bulk__photo-inner { width: 100%; height: auto !important; aspect-ratio: 400 / 300; }
+  }
+</style>

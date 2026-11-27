@@ -19,4 +19,4 @@ Status values: `implemented`, `partial`, `not implemented` (with reason), `pendi
 | 11 | About Us | Vision & Mission | 4014:871 | Vision/Mission cards row | make the boxes slide in one by one. when hover image will zoom a bit | implemented | Cards fade/slide up one after another (200 ms apart); card photo scales to 106% on hover. |
 | 12 | About Us | Recognition | 4014:952 | Halal / ISO cards row | make the boxes slide in one by one | implemented | Cards fade/slide up one after another (200 ms apart). |
 | 13 | Product detail | Detail showcase | 4015:1525 | "Contact Us" button | Link button to contact form below | pending | |
-| 14 | OEM | Texture Scale | 4089:1955 | Filter tab row | Scroll Tabs for mobile View | pending | |
+| 14 | OEM | Texture Scale | 4089:1955 | Filter tab row | Scroll Tabs for mobile View | implemented | Below 1024px the tab row scrolls sideways (no wrapping, hidden scrollbar). |

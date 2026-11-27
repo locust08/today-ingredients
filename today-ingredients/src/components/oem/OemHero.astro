@@ -1,0 +1,40 @@
+---
+/** OEM hero — Figma 4030:1431 (1920 x 880). Text on the right over a right-to-left gradient. */
+import { fig } from '../../lib/figma';
+import WaveMask from '../WaveMask.astro';
+---
+<section class="oem-hero" {...fig('4030:1431')}>
+  <img class="oem-hero__bg" src="/images/oem/hero-bg.png" alt="" fetchpriority="high" />
+  <div class="oem-hero__shade" aria-hidden="true"></div>
+  <div class="oem-hero__content" {...fig('4030:1434')}>
+    <div class="oem-hero__head" {...fig('4030:1435')}>
+      <h1 class="oem-hero__title" {...fig('4030:1438')}>OEM &amp; Custom Breadcrumb Solutions</h1>
+      <p class="oem-hero__lead" {...fig('4030:1439')}>Custom breadcrumb formulations, R&amp;D support and bulk supply for food manufacturers, central kitchens and export-ready brands.</p>
+    </div>
+    <div class="oem-hero__body" {...fig('4030:1441')}>
+      <p>Today Ingredients Sdn. Bhd. supports B2B customers that need more than standard breadcrumb supply. Through our OEM and R&amp;D support, we work with food manufacturers, central kitchens, importers and distributors to develop breadcrumb solutions based on product type, coating system, texture, colour, cooking method and production volume.</p>
+      <p>Whether you are producing frozen foods, seafood products, meat and poultry items, fast food products or Japanese-style coated foods, we can help you identify the right breadcrumb style or develop a more suitable formulation.</p>
+    </div>
+  </div>
+  <WaveMask src="/images/oem/hero-bottom-wave.svg" height={100} fill="noise-light" class="oem-hero__wave" />
+</section>
+
+<style>
+  .oem-hero { position: relative; height: 880px; overflow: hidden; }
+  .oem-hero__bg, .oem-hero__shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .oem-hero__bg { object-fit: cover; }
+  .oem-hero__shade { background-image: linear-gradient(270deg, rgba(0,0,0,0.8) 50.325%, rgba(0,0,0,0.796) 51.33%, rgba(0,0,0,0.783) 52.26%, rgba(0,0,0,0.761) 53.127%, rgba(0,0,0,0.732) 53.942%, rgba(0,0,0,0.696) 54.717%, rgba(0,0,0,0.652) 55.463%, rgba(0,0,0,0.602) 56.191%, rgba(0,0,0,0.545) 56.914%, rgba(0,0,0,0.482) 57.643%, rgba(0,0,0,0.414) 58.389%, rgba(0,0,0,0.34) 59.164%, rgba(0,0,0,0.261) 59.979%, rgba(0,0,0,0.178) 60.845%, rgba(0,0,0,0.091) 61.776%, rgba(0,0,0,0) 62.781%); }
+  .oem-hero :global(.oem-hero__wave) { top: auto; bottom: 0; }
+  .oem-hero__content { position: absolute; left: 970px; top: 100px; width: 610px; display: flex; flex-direction: column; gap: 32px; }
+  .oem-hero__head { display: flex; flex-direction: column; gap: 16px; }
+  .oem-hero__title { font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 72px; letter-spacing: -0.5px; text-transform: capitalize; color: #fff; }
+  .oem-hero__lead { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 28px; color: var(--color-title-light); }
+  .oem-hero__body { display: flex; flex-direction: column; gap: 29px; font-size: 18px; line-height: 29px; color: #fff; }
+  @media (max-width: 1023.98px) {
+    .oem-hero { height: auto; padding: 120px 20px 100px; }
+    .oem-hero__shade { background: rgba(0, 0, 0, 0.7); }
+    .oem-hero__content { position: relative; left: auto; top: auto; width: 100%; gap: 20px; }
+    .oem-hero__title { font-size: 36px; line-height: 40px; }
+    .oem-hero__body { font-size: 16px; line-height: 26px; gap: 16px; }
+  }
+</style>
