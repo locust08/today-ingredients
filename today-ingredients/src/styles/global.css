@@ -69,3 +69,6 @@ ul, ol { list-style: none; }
 /* ---- Figma NOISE effect backgrounds (tiles from scripts/make-noise.ts) ---- */
 .bg-noise-light { background: #feefcd url('/images/shared/noise-light.png') repeat; background-size: 160px 160px; }
 .bg-noise-green { background: #003408 url('/images/shared/noise-green.png') repeat; background-size: 160px 160px; }
+
+/* ---- Mobile banner (Figma 4259:1396 / 4259:1455, 600px wide) ---- */
+:root { --mobile-hero-shade: linear-gradient(180deg, rgba(0, 0, 0, 0) 39.987%, rgba(0, 0, 0, 0.017) 40.783%, rgba(0, 0, 0, 0.035) 41.496%, rgba(0, 0, 0, 0.056) 42.156%, rgba(0, 0, 0, 0.081) 42.794%, rgba(0, 0, 0, 0.11) 43.439%, rgba(0, 0, 0, 0.143) 44.122%, rgba(0, 0, 0, 0.183) 44.872%, rgba(0, 0, 0, 0.229) 45.721%, rgba(0, 0, 0, 0.282) 46.697%, rgba(0, 0, 0, 0.344) 47.832%, rgba(0, 0, 0, 0.414) 49.155%, rgba(0, 0, 0, 0.494) 50.696%, rgba(0, 0, 0, 0.585) 52.486%, rgba(0, 0, 0, 0.686) 54.554%, rgba(0, 0, 0, 0.8) 71.689%); }

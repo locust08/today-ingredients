@@ -29,4 +29,7 @@ const { tone = 'green', size = 'h5', figma, class: cls, ...rest } = Astro.props;
   .badge--green { background: var(--color-green-light); }
   .badge--yellow-light { background: var(--color-orange-light-hover); }
   .badge--yellow { background: var(--color-orange-normal); color: var(--color-title); }
+  @media (max-width: 1023.98px) {
+    .badge { white-space: normal; max-width: 100%; }
+  }
 </style>

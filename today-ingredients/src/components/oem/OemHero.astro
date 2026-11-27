@@ -31,10 +31,11 @@ import WaveMask from '../WaveMask.astro';
   .oem-hero__lead { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 28px; color: var(--color-title-light); }
   .oem-hero__body { display: flex; flex-direction: column; gap: 29px; font-size: 18px; line-height: 29px; color: #fff; }
   @media (max-width: 1023.98px) {
-    .oem-hero { height: auto; padding: 120px 20px 100px; }
-    .oem-hero__shade { background: rgba(0, 0, 0, 0.7); }
-    .oem-hero__content { position: relative; left: auto; top: auto; width: 100%; gap: 20px; }
-    .oem-hero__title { font-size: 36px; line-height: 40px; }
-    .oem-hero__body { font-size: 16px; line-height: 26px; gap: 16px; }
+    /* Figma mobile banner 4259:1455 */
+    .oem-hero { height: auto; padding: calc(100vw * 400 / 600) 20px calc(100vw * 31 / 600 + 20px); }
+    .oem-hero__bg { object-position: 27% 100%; }
+    .oem-hero__shade { background-image: var(--mobile-hero-shade); }
+    .oem-hero__content { position: relative; left: auto; top: auto; width: 100%; gap: 32px; }
+    .oem-hero__title { font-size: 32px; line-height: 36px; }
   }
 </style>

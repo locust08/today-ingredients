@@ -18,6 +18,7 @@ const isNoise = fill === 'noise-light' || fill === 'noise-green';
 const style = [
   `--wave-h:${height / 16}rem`,
   `--wave-top:${top / 16}rem`,
+  `--wave-r:${height / 100}`,
   `-webkit-mask-image:url('${src}')`,
   `mask-image:url('${src}')`,
   isNoise ? '' : `background:${fill}`,
@@ -41,6 +42,7 @@ const style = [
   .wave-mask--flip { transform: scaleY(-1); }
   .wave-mask--rotate { transform: rotate(180deg); }
   @media (max-width: 1023.98px) {
-    .wave-mask { height: calc(var(--wave-h) * 0.4); }
+    /* Mobile banner waves: 31px tall at 600px wide per 100px of desktop wave */
+    .wave-mask { height: calc(var(--wave-r) * 100vw * 31 / 600); }
   }
 </style>

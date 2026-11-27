@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test';
 const [,, url, out, w = '1920', clipY = '0', clipH = '0', scale = '0.5'] = process.argv;
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: +w, height: 1080 }, deviceScaleFactor: +scale });
-await p.goto(url); await p.evaluate(() => document.fonts.ready);
+await p.goto(url); await p.evaluate(async () => { await document.fonts.ready; const im = Array.from(document.images); im.forEach(i => i.loading = 'eager'); await Promise.all(im.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))); });
 await p.addStyleTag({ content: '[data-reveal],[data-reveal]>*{opacity:1!important;transform:none!important;transition:none!important} .fold__char{animation:none!important}' });
 await p.waitForTimeout(300);
 const opts = { path: out, fullPage: true };
