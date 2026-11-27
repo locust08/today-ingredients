@@ -1,0 +1,39 @@
+---
+/**
+ * Layout for pages that only have a hero in Figma (Articles 4263:2888,
+ * News & Activity 4263:2895, Gallery 4263:2916, Career 4263:2902).
+ * No body content exists in the design; a short empty band in the page
+ * background colour closes the hero wave before the footer.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import { fig } from '../lib/figma';
+
+interface Props {
+  pageTitle: string;
+  heading: string;
+  lead: string;
+  image: string;
+  wave: string;
+  figmaId: string;
+  contentTop: number;
+  titleFigmaId: string;
+  leadFigmaId: string;
+  contentFigmaId: string;
+}
+const p = Astro.props;
+---
+<BaseLayout title={p.pageTitle} headerVariant="dark">
+  <PageHero title={p.heading} image={p.image} figmaId={p.figmaId} waveSrc={p.wave} waveFill="noise-light" contentLeft={160} contentTop={p.contentTop} contentWidth={800} contentGap={30} titleFigmaId={p.titleFigmaId}>
+    <p class="hero-lead" {...fig(p.leadFigmaId)}>{p.lead}</p>
+  </PageHero>
+  <slot>
+    <div class="hero-only__band bg-noise-light" aria-hidden="true"></div>
+  </slot>
+</BaseLayout>
+
+<style>
+  .hero-lead { align-self: stretch; font-size: 18px; line-height: 29px; color: var(--color-body-light); }
+  .hero-only__band { height: 80px; }
+  @media (max-width: 1023.98px) { .hero-lead { font-size: 16px; line-height: 26px; } }
+</style>

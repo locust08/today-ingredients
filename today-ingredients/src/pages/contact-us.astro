@@ -1,0 +1,19 @@
+---
+import HeroOnlyPage from '../components/HeroOnlyPage.astro';
+import EnquirySection from '../components/EnquirySection.astro';
+---
+<HeroOnlyPage
+  pageTitle="Contact Us — Today Ingredients"
+  heading="Get in Touch"
+  lead="We are here to support your product enquiries, OEM requirements and export needs. Reach out to our team for quotations, samples or technical information."
+  image="/images/contact-us/hero-bg.png"
+  wave="/images/contact-us/hero-bottom-wave.svg"
+  figmaId="4263:2909"
+  contentTop={360}
+  titleFigmaId="4263:2913"
+  leadFigmaId="4263:2914"
+  contentFigmaId="4263:2910"
+>
+  <!-- Contact Us has only a hero in Figma; the shared enquiry section is its body (builder's call). -->
+  <EnquirySection figmaId="4119:2075" waveColor="noise-light" />
+</HeroOnlyPage>
