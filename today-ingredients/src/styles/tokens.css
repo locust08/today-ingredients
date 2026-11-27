@@ -1,0 +1,28 @@
+/* Design tokens from Figma file "Today Ingredients" (V1 - New). */
+:root {
+  /* Colours */
+  --color-primary-green: #00620f;   /* Colors/Primary/Green */
+  --color-action-hover: #00580e;    /* action/hover */
+  --color-dark-green: #004e0c;
+  --color-orange-normal: #f2a901;   /* Foundation/Orange/Normal */
+  --color-orange-accent: #f28e01;
+  --color-orange-light: #fef6e6;    /* Foundation/Orange/Light */
+  --color-green-light: #e6efe7;     /* Foundation/Green/Light */
+  --color-title-light: #fae18f;     /* Colors/Neutral/Title - Light */
+  --color-white: #ffffff;           /* Colors/Neutral/White */
+
+  /* Type families */
+  --font-display: 'Big Shoulders Display', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-icon: 'Font Awesome 6 Free';
+  --font-icon-brands: 'Font Awesome 6 Brands';
+
+  /* Type scale (rem = px / 16) */
+  --fs-h1: 6.875rem;      /* 110px */
+  --ls-h1: -0.09375rem;   /* -1.5px */
+  --fs-h5: 1.375rem;      /* 22px */
+  --fs-h6: 1.125rem;      /* 18px */
+  --ls-h6: 0.009375rem;   /* 0.15px */
+  --fs-button: 1rem;      /* 16px */
+  --ls-button: 0.09375rem;/* 1.5px */
+}

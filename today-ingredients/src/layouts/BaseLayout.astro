@@ -1,0 +1,33 @@
+---
+import '../styles/fonts';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  headerVariant: 'dark' | 'transparent';
+}
+
+const { title, description = 'Today Ingredients Sdn Bhd — Malaysia’s first breadcrumbs manufacturer since 1989.' } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <script is:inline>
+      (function () {
+        var r = document.documentElement;
+        function set() { r.style.setProperty('--vw', r.clientWidth / 100 + 'px'); }
+        set();
+        addEventListener('resize', set);
+        addEventListener('DOMContentLoaded', set);
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

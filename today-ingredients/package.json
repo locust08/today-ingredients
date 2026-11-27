@@ -1,0 +1,33 @@
+{
+  "name": "today-ingredients",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "verify:page": "playwright test scripts/verify/page-geometry.spec.ts",
+    "verify:diff": "tsx scripts/verify/pixel-diff.ts"
+  },
+  "dependencies": {
+    "@fontsource/big-shoulders-display": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/pngjs": "^6.0.5",
+    "fast-xml-parser": "^5.12.1",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.2"
+  }
+}
