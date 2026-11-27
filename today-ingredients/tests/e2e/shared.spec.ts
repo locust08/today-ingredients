@@ -45,7 +45,7 @@ test('dropdown opens on focus/enter and closes on escape', async ({ page }) => {
 });
 
 test('next blocked when required empty', async ({ page }) => {
-  await page.goto('/about-us');
+  await page.goto('/');
   const form = page.locator('form.enquiry-form');
   await form.getByRole('button', { name: 'Next' }).click();
   await expect(form.locator('[data-step="1"]')).toBeVisible();
@@ -53,7 +53,7 @@ test('next blocked when required empty', async ({ page }) => {
 });
 
 test('enter does not reload', async ({ page }) => {
-  await page.goto('/about-us');
+  await page.goto('/');
   let navigations = 0;
   page.on('framenavigated', (f) => { if (f === page.mainFrame()) navigations++; });
   await page.locator('form.enquiry-form').getByLabel('Full Name').fill('Test');
@@ -63,7 +63,7 @@ test('enter does not reload', async ({ page }) => {
 });
 
 test('form completes without network', async ({ page }) => {
-  await page.goto('/about-us');
+  await page.goto('/');
   const nonGet: string[] = [];
   page.on('request', (r) => { if (r.method() !== 'GET') nonGet.push(r.url()); });
   const form = page.locator('form.enquiry-form');
