@@ -17,15 +17,16 @@ interface Props {
   contentTop?: number;    // Figma px, default 428
   contentWidth?: number;  // Figma px, default 592
   contentLeft?: number;   // Figma px, default 84
+  contentGap?: number;    // Figma px, default 16
   titleFigmaId?: string;
   gradient?: string;      // CSS gradient over the photo
 }
 const {
   title, image, figmaId, waveSrc, waveFill,
-  contentTop = 428, contentWidth = 592, contentLeft = 84, titleFigmaId,
+  contentTop = 428, contentWidth = 592, contentLeft = 84, contentGap = 16, titleFigmaId,
   gradient = 'linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.796) 36.628%, rgba(0,0,0,0.783) 39.651%, rgba(0,0,0,0.761) 43.189%, rgba(0,0,0,0.732) 46.629%, rgba(0,0,0,0.696) 50.409%, rgba(0,0,0,0.652) 52.347%, rgba(0,0,0,0.602) 54.625%, rgba(0,0,0,0.545) 56.999%, rgba(0,0,0,0.482) 58.938%, rgba(0,0,0,0.414) 61.7%, rgba(0,0,0,0.34) 63.59%, rgba(0,0,0,0.261) 65.383%, rgba(0,0,0,0.178) 67.321%, rgba(0,0,0,0.091) 68.727%, rgba(0,0,0,0) 70.132%)',
 } = Astro.props;
-const style = `--hero-top:${contentTop / 16}rem;--hero-left:${contentLeft / 16}rem;--hero-w:${contentWidth / 16}rem`;
+const style = `--hero-top:${contentTop / 16}rem;--hero-left:${contentLeft / 16}rem;--hero-w:${contentWidth / 16}rem;--hero-gap:${contentGap / 16}rem`;
 ---
 <section class="page-hero" style={style} {...fig(figmaId)}>
   <img class="page-hero__bg" src={image} alt="" fetchpriority="high" />
@@ -50,7 +51,7 @@ const style = `--hero-top:${contentTop / 16}rem;--hero-left:${contentLeft / 16}r
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: var(--hero-gap);
     color: #fff;
   }
   .page-hero__title {

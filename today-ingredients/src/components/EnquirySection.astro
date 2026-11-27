@@ -8,11 +8,11 @@
 import { fig } from '../lib/figma';
 import Badge from './Badge.astro';
 import EnquiryForm from './EnquiryForm.astro';
-import Wave from './Wave.astro';
+import WaveMask from './WaveMask.astro';
 
 interface Props {
   figmaId: string;
-  waveColor: string;
+  waveColor: string; // CSS colour, or 'noise-light' / 'noise-green'
   id?: string;
 }
 const { figmaId, waveColor, id = 'enquiry' } = Astro.props;
@@ -20,7 +20,7 @@ const { figmaId, waveColor, id = 'enquiry' } = Astro.props;
 <section class="enquiry" id={id} {...fig(figmaId)}>
   <img class="enquiry__bg" src="/images/home/enquiry-bg.png" alt="" loading="lazy" />
   <div class="enquiry__overlay" aria-hidden="true"></div>
-  <Wave color={waveColor} class="enquiry__wave" />
+  <WaveMask src="/images/home/wave-enquiry-top.svg" height={100} fill={waveColor} class="enquiry__wave" />
   <div class="enquiry__content">
     <div class="enquiry__header" {...fig('4119:2076')}>
       <Badge tone="yellow-light">Contact Us</Badge>
@@ -42,7 +42,6 @@ const { figmaId, waveColor, id = 'enquiry' } = Astro.props;
   }
   .enquiry__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .enquiry__overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.7); }
-  .enquiry :global(.enquiry__wave) { position: absolute; top: 0; left: 0; }
   .enquiry__content {
     position: relative;
     display: flex;

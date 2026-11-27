@@ -9,7 +9,7 @@ import { fig } from '../lib/figma';
 
 interface Props {
   href?: string;
-  variant?: 'primary' | 'brand' | 'secondary' | 'outline' | 'underlined' | 'underlined-yellow';
+  variant?: 'primary' | 'brand' | 'green' | 'secondary' | 'outline' | 'underlined' | 'underlined-yellow';
   icon?: string; // Font Awesome solid icon name, e.g. 'arrow-right'
   disabled?: boolean;
   type?: 'button' | 'submit';
@@ -71,6 +71,11 @@ const classes = ['btn', `btn--${variant}`, block && 'btn--block', cls].filter(Bo
   .btn--brand { background: var(--color-primary-green); color: #fff; filter: drop-shadow(4px 4px 0 var(--color-orange-normal)); }
   .btn--brand:hover { background: var(--color-action-hover); }
   .btn--brand:active { background: var(--color-dark-green); }
+
+  /* Green: brand/primary fill with orange shadow (product detail Contact Us 4015:1525) */
+  .btn--green { background: var(--color-primary-green); color: #fff; filter: drop-shadow(4px 4px 0 var(--color-orange-accent)); }
+  .btn--green:hover { background: var(--color-action-hover); }
+  .btn--green:active { background: var(--color-dark-green); }
 
   /* Secondary */
   .btn--secondary { background: var(--color-orange-normal); color: #fff; filter: drop-shadow(4px 4px 0 var(--color-dark-green)); }

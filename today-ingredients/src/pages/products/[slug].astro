@@ -1,0 +1,23 @@
+---
+/** Product detail — Figma product-detail 4015:1469 (one template, five products). */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Showcase from '../../components/products/Showcase.astro';
+import SpecsTabs from '../../components/products/SpecsTabs.astro';
+import Related from '../../components/products/Related.astro';
+import EnquirySection from '../../components/EnquirySection.astro';
+import { products, type Product } from '../../data/products';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+interface Props { product: Product }
+const { product } = Astro.props;
+const specs = product.detail?.specs ?? [];
+---
+<BaseLayout title={`${product.name} — Today Ingredients`} description={product.tagline} headerVariant="dark" headerFigmaId="4015:1470" footerFigmaId="4015:1587">
+  <Showcase product={product} />
+  {specs.length > 0 && <SpecsTabs specs={specs} />}
+  <Related currentSlug={product.slug} />
+  <EnquirySection figmaId="4172:2691" waveColor="#F2A901" />
+</BaseLayout>

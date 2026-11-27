@@ -1,0 +1,110 @@
+---
+/**
+ * Product detail top — Figma "Detail Showcase Grid" 4015:1491 (1920 x 884, noise light).
+ * Annotation 4015:1525 ("Contact Us"): "Link button to contact form below".
+ */
+import { fig } from '../../lib/figma';
+import Button from '../Button.astro';
+import type { Product } from '../../data/products';
+import { routes } from '../../data/nav';
+
+interface Props { product: Product }
+const { product } = Astro.props;
+const d = product.detail;
+const main = d?.mainImages ?? product.archiveImages;
+---
+<section class="show bg-noise-light" {...fig('4015:1491')}>
+  <a class="show__back" href={routes.products} {...fig('4081:1659')}>
+    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Back</span>
+  </a>
+
+  <div class="show__gallery" data-gallery {...fig('4015:1492')}>
+    <div class="show__main" data-gallery-main {...fig('4015:1493')}>
+      {main.map((src, i) => <img src={src} alt={i === 0 ? product.name : ''} />)}
+    </div>
+    {d && d.thumbs.length > 0 && (
+      <ul class="show__thumbs" {...fig('4015:1494')}>
+        {d.thumbs.map((t, i) => (
+          <li>
+            <button type="button" class:list={['show__thumb', t.contain && 'show__thumb--contain']} data-gallery-thumb={JSON.stringify(t.images)} data-contain={t.contain ? '1' : undefined} aria-label={`Show image ${i + 1}: ${t.alt}`}>
+              {t.images.map((src) => <img src={src} alt="" loading="lazy" />)}
+            </button>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+
+  <div class="show__info" {...fig('4015:1498')}>
+    <h1 class="show__title" {...fig('4015:1503')}>{product.name}</h1>
+    <p class="show__tagline" {...fig('4049:1626')}>{product.tagline}</p>
+    <div class="show__intro" {...fig('4015:1504')}>
+      {(d?.intro ?? [product.archiveText]).map((p) => <p>{p}</p>)}
+    </div>
+    <Button href="#enquiry" variant="green" icon="envelope" figma="4015:1525">Contact Us</Button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((g) => {
+    const main = g.querySelector<HTMLElement>('[data-gallery-main]')!;
+    const original = main.innerHTML;
+    g.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const imgs: string[] = JSON.parse(btn.dataset.galleryThumb ?? '[]');
+        const contain = btn.dataset.contain === '1';
+        main.classList.toggle('is-contain', contain);
+        main.innerHTML = imgs.map((s) => `<img src="${s}" alt="">`).join('');
+        g.querySelectorAll('[data-gallery-thumb]').forEach((b) => b.removeAttribute('aria-current'));
+        btn.setAttribute('aria-current', 'true');
+      });
+    });
+    main.addEventListener('dblclick', () => { main.innerHTML = original; main.classList.remove('is-contain'); });
+  });
+  // Smooth scroll to the enquiry form (annotation on the Contact Us button)
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#enquiry"]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      const target = document.getElementById('enquiry');
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      history.replaceState(null, '', '#enquiry');
+      target.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
+    }),
+  );
+</script>
+
+<style>
+  .show { position: relative; height: 884px; }
+  .show__back { position: absolute; left: 340px; top: 39px; display: flex; align-items: center; gap: 8px; text-transform: uppercase; white-space: nowrap; }
+  .show__back i { font-size: 18px; line-height: 23px; color: var(--color-primary-green); }
+  .show__back span { font-weight: 500; font-size: 16px; line-height: 26px; letter-spacing: 0.5px; color: var(--color-title); margin-right: -0.5px; }
+  .show__back:hover span { text-decoration: underline; }
+
+  .show__gallery { position: absolute; left: 340px; top: 80px; width: 580px; height: 724px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .show__main { position: relative; width: 100%; height: 600px; border-radius: 24px; overflow: hidden; flex-shrink: 0; }
+  .show__main :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 24px; }
+  .show__main.is-contain { background: #fff; }
+  .show__main.is-contain :global(img) { object-fit: contain; }
+  .show__thumbs { display: flex; justify-content: center; gap: 16px; width: 100%; }
+  .show__thumb { position: relative; display: block; width: 140px; height: 100px; border-radius: 12px; overflow: hidden; }
+  .show__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+  .show__thumb--contain { background: #fff; }
+  .show__thumb--contain img { object-fit: contain; }
+  .show__thumb[aria-current='true'] { outline: 2px solid var(--color-primary-green); outline-offset: 2px; }
+  .show__thumb:focus-visible { outline: 2px solid var(--color-orange-normal); outline-offset: 2px; }
+
+  .show__info { position: absolute; left: 1000px; top: 102px; width: 580px; display: flex; flex-direction: column; align-items: flex-start; gap: 30px; }
+  .show__title { align-self: stretch; font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 72px; letter-spacing: -0.5px; text-transform: capitalize; color: var(--color-detail-title); }
+  .show__tagline { align-self: stretch; font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: 0.25px; color: var(--color-orange-normal-hover); }
+  .show__intro { align-self: stretch; display: flex; flex-direction: column; gap: 26px; font-size: 16px; line-height: 26px; color: var(--color-body); }
+
+  @media (max-width: 1023.98px) {
+    .show { height: auto; padding: 24px 20px 60px; display: flex; flex-direction: column; gap: 24px; }
+    .show__back, .show__gallery, .show__info { position: relative; left: auto; top: auto; width: 100%; height: auto; }
+    .show__main { height: auto; aspect-ratio: 1; }
+    .show__thumb { width: 30%; height: auto; aspect-ratio: 1.4; }
+    .show__title { font-size: 40px; line-height: 44px; }
+    .show__tagline { font-size: 22px; line-height: 28px; }
+  }
+</style>

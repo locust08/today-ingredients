@@ -1,0 +1,70 @@
+---
+/** Products archive — Figma 4015:1286. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Button from '../../components/Button.astro';
+import EnquirySection from '../../components/EnquirySection.astro';
+import { fig } from '../../lib/figma';
+import { products } from '../../data/products';
+import { routes } from '../../data/nav';
+---
+<BaseLayout title="Our Breadcrumbs Range — Today Ingredients" headerVariant="dark" headerFigmaId="4015:1287" footerFigmaId="4015:1414">
+  <PageHero
+    title="Explore Our Breadcrumbs Range"
+    image="/images/products/archive-hero-bg.png"
+    figmaId="4015:1302"
+    waveSrc="/images/products/archive-hero-bottom-wave.svg"
+    waveFill="noise-light"
+    contentLeft={160}
+    contentTop={253}
+    contentWidth={800}
+    contentGap={30}
+    titleFigmaId="4015:1304"
+  >
+    <p class="archive-lead" {...fig('4015:1305')}>We produce a complete range of breadcrumbs for Horeca, OEM manufacturers, food processors and distributors. Each style is crafted for consistent coating performance, stable colour, reliable texture and smooth production handling. Whether you need UK style crumbs for frozen processing lines or long Japanese panko for crisp frying results, we offer solutions that fit different menus and manufacturing needs</p>
+  </PageHero>
+
+  <section class="archive bg-noise-light" {...fig('4015:1315')}>
+    <ul class="archive__grid" {...fig('4015:1316')}>
+      {products.map((p) => (
+        <li class="acard" {...fig(p.archiveFigma)}>
+          <div class="acard__img">
+            {p.archiveImages.map((src, i) => <img src={src} alt={i === 0 ? `${p.name}` : ''} loading="lazy" />)}
+          </div>
+          <div class="acard__body">
+            <h2 class="acard__name">{p.archiveName}</h2>
+            <p class="acard__text">{p.archiveText}</p>
+            <img class="acard__line" src="/images/products/card-divider-line.svg" alt="" />
+            <Button href={routes.product(p.slug)} variant="underlined-yellow" icon="arrow-right" aria-label={`${p.name} product details`}>Product Details</Button>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <EnquirySection figmaId="4172:2684" waveColor="noise-light" />
+</BaseLayout>
+
+<style>
+  .archive-lead { align-self: stretch; font-size: 18px; line-height: 29px; color: var(--color-body-light); }
+  .archive { position: relative; height: 2366px; }
+  .archive__grid { position: absolute; left: 340px; right: 340px; top: 80px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .acard {
+    display: flex; flex-direction: column; overflow: clip;
+    background: var(--color-green-dark-hover); border-radius: 16px;
+    box-shadow: inset 0 0 0 1px var(--color-green-light); /* Figma stroke is inside */
+  }
+  .acard__img { position: relative; height: 400px; border-radius: 16px; overflow: hidden; flex-shrink: 0; }
+  .acard__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+  .acard__body { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px; }
+  .acard__name { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: 0.25px; color: var(--color-title-light); }
+  .acard__text { font-size: 16px; line-height: 26px; color: var(--color-body-light); }
+  .acard__line { width: 100%; height: 1px; margin-top: -1px; }
+  @media (max-width: 1023.98px) {
+    .archive-lead { font-size: 16px; line-height: 26px; }
+    .archive { height: auto; padding: 40px 20px 60px; }
+    .archive__grid { position: relative; left: auto; right: auto; top: auto; grid-template-columns: 1fr; gap: 20px; }
+    .acard__img { height: 240px; }
+    .acard__body { padding: 24px; }
+  }
+</style>
