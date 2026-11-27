@@ -1,28 +1,53 @@
-/* Design tokens from Figma file "Today Ingredients" (V1 - New). */
+/* Design tokens from Figma file "Today Ingredients" (V1 - New), via get_variable_defs.
+   rem = Figma px / 16 (1rem = 16px at a 1920px viewport). */
 :root {
   /* Colours */
-  --color-primary-green: #00620f;   /* Colors/Primary/Green */
-  --color-action-hover: #00580e;    /* action/hover */
-  --color-dark-green: #004e0c;
-  --color-orange-normal: #f2a901;   /* Foundation/Orange/Normal */
-  --color-orange-accent: #f28e01;
-  --color-orange-light: #fef6e6;    /* Foundation/Orange/Light */
-  --color-green-light: #e6efe7;     /* Foundation/Green/Light */
-  --color-title-light: #fae18f;     /* Colors/Neutral/Title - Light */
-  --color-white: #ffffff;           /* Colors/Neutral/White */
+  --color-primary-green: #00620f;        /* Colors/Primary/Green, Foundation/Green/Normal, brand/primary */
+  --color-action-hover: #00580e;         /* action/hover */
+  --color-dark-green: #004e0c;           /* button shadow */
+  --color-green-dark-hover: #003b09;     /* Foundation/Green/Dark :hover */
+  --color-green-dark-active: #002c07;    /* Foundation/Green/Dark :active */
+  --color-green-darker: #002205;         /* Foundation/Green/Darker */
+  --color-green-dark: #004a0b;           /* Foundation/Green/Dark */
+  --color-orange-normal-hover: #da9801;  /* Foundation/Orange/Normal :hover */
+  --color-orange-normal-active: #c28701; /* Foundation/Orange/Normal :active */
+  --color-yellow-dark: #bca96b;          /* Foundation/Yellow/Dark */
+  --color-outline-shadow: #0b260f;       /* outline button shadow */
+  --color-detail-title: #111827;         /* raw value, product detail title */
+  --color-green-light: #e6efe7;          /* Foundation/Green/Light */
+  --color-green-light-hover: #d9e7db;    /* Foundation/Green/Light :hover */
+  --color-green-light-active: #b0ceb5;   /* Foundation/Green/Light :active */
+  --color-orange-normal: #f2a901;        /* Foundation/Orange/Normal, Colors/Primary/Yellow */
+  --color-orange-accent: #f28e01;        /* button shadow */
+  --color-orange-light: #fef6e6;         /* Foundation/Orange/Light */
+  --color-orange-light-hover: #fdf2d9;   /* Foundation/Orange/Light :hover */
+  --color-title-light: #fae18f;          /* Colors/Neutral/Title - Light, Colors/Primary/Light Yellow */
+  --color-title: #032b06;                /* Colors/Neutral/Title */
+  --color-body: #2b2b2b;                 /* Colors/Neutral/Body */
+  --color-body-light: #f5f5f5;           /* Colors/Neutral/Body - Light */
+  --color-text-secondary: #666666;       /* text/secondary, border/default */
+  --color-white: #ffffff;                /* Colors/Neutral/White, text/inverse */
 
-  /* Type families */
+  /* Effects */
+  --shadow-box: 0 0.3125rem 1.875rem 0 #00000040; /* Box Shadow: 0 5 30 #00000040 */
+
+  /* Families */
   --font-display: 'Big Shoulders Display', sans-serif;
   --font-body: 'Inter', sans-serif;
-  --font-icon: 'Font Awesome 6 Free';
-  --font-icon-brands: 'Font Awesome 6 Brands';
+  --font-milestone: 'Google Sans Flex', sans-serif; /* milestones year/title */
 
-  /* Type scale (rem = px / 16) */
-  --fs-h1: 6.875rem;      /* 110px */
-  --ls-h1: -0.09375rem;   /* -1.5px */
-  --fs-h5: 1.375rem;      /* 22px */
-  --fs-h6: 1.125rem;      /* 18px */
-  --ls-h6: 0.009375rem;   /* 0.15px */
-  --fs-button: 1rem;      /* 16px */
-  --ls-button: 0.09375rem;/* 1.5px */
+  /* Type scale */
+  --fs-h1: 6.875rem;  --lh-h1: 1.1;  --ls-h1: -0.09375rem;    /* H1 Black 900 110 / 1.1 / -1.5 */
+  --fs-h2: 4rem;      --lh-h2: 1.12; --ls-h2: -0.03125rem;    /* H2 Black 900 64 / 1.12 / -0.5 */
+  --fs-h3: 2.25rem;   --lh-h3: 1.15;                          /* H3 Bold 700 36 / 1.15 */
+  --fs-h4: 1.75rem;   --lh-h4: 1.2;  --ls-h4: 0.015625rem;    /* H4 Bold 700 28 / 1.2 / 0.25 */
+  --fs-h5: 1.375rem;  --lh-h5: 1.25;                          /* H5 Bold 700 22 / 1.25 */
+  --fs-h6: 1.125rem;  --lh-h6: 1.3;  --ls-h6: 0.009375rem;    /* H6 Bold 700 18 / 1.3 / 0.15 */
+  --fs-body-large: 1.125rem; --lh-body: 1.6;                  /* Body Large 18 / 1.6 */
+  --fs-body: 1rem;                                            /* Body 16 / 1.6 */
+  --fs-body-small: 0.875rem; --lh-body-small: 1.55;           /* Body Small 14 / 1.55 */
+  --fs-caption: 0.75rem; --lh-caption: 1.5; --ls-caption: 0.00625rem; /* Caption 12 / 1.5 / 0.1 */
+  --fs-overline: 0.75rem; --ls-overline: 0.03125rem;          /* Overline Medium 12 / 1.5 / 0.5 */
+  --fs-button: 1rem;  --lh-button: 1.6; --ls-button: 0.09375rem; /* Button Medium 16 / 1.6 / 1.5 */
+  --fs-link: 1rem;    --ls-link: 0.03125rem;                  /* Link Medium 16 / 1.6 / 0.5 */
 }

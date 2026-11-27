@@ -8,3 +8,5 @@ import '@fontsource/inter/700';
 import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
 import '@fortawesome/fontawesome-free/css/solid.min.css';
 import '@fortawesome/fontawesome-free/css/brands.min.css';
+import '@fontsource/google-sans-flex/600';
+import '@fontsource/google-sans-flex/700';

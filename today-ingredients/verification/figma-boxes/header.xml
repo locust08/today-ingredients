@@ -1,0 +1,10 @@
+<symbol id="112:236" name="Background=Dark" x="0" y="0" width="1920" height="133">
+  <rounded-rectangle id="4006:692" name="image 21" x="50" y="0" width="200" height="123" />
+  <frame id="86:367" name="Frame" x="576.5" y="48.5" width="773" height="26">
+    <instance id="86:369" name="Menu Item" x="0" y="0" width="94" height="26" />
+    <instance id="86:370" name="Menu Item" x="134" y="0" width="133" height="26" />
+    <instance id="4017:7691" name="Menu Item" x="307" y="0" width="284" height="26" />
+    <instance id="2007:698" name="Menu Item" x="631" y="0" width="142" height="26" />
+  </frame>
+  <instance id="86:372" name="Button" x="1676" y="38.5" width="194" height="46" />
+</symbol>
