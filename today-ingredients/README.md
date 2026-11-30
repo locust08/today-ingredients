@@ -36,16 +36,19 @@ Reset the local database: stop the server, delete `.wrangler/state`, repeat the 
 
 ## Deploy (Cloudflare, account "Eason CF Main")
 
-Not deployed yet. One-time setup, then deploy:
+- Worker `today-ingredients`: https://today-ingredients.easondev.workers.dev and https://todayingredients.sites.locus-t.com
+- D1 `today-ingredients`, R2 `today-ingredients-media`, secret `EMDASH_ENCRYPTION_KEY` (same value as local `.dev.vars`; keep it in the password manager).
+- Custom domain, same setup as `chemlab.sites.locus-t.com`: a Cloudflare for SaaS custom hostname on the `digitalbee.ai` zone (TXT validation), plus DNS-only records in the `locus-t.com` zone (Shanjie's account): CNAME `todayingredients.sites` -> `fallback.digitalbee.ai` and the hostname's validation TXT records. Leave the TXT records in place for certificate renewal.
 
 ```sh
-npx wrangler d1 create today-ingredients
-npx wrangler r2 bucket create today-ingredients-media
-npx wrangler secret put EMDASH_ENCRYPTION_KEY
 npm run deploy
 ```
 
-Then sign in to `/_emdash/admin`, and run `EMDASH_TOKEN=... npm run cms:sync -- --base https://<site>` to upload the seed images.
+After the first deploy, on https://todayingredients.sites.locus-t.com (passkeys are bound to the hostname):
+
+1. Open `/_emdash/admin`, complete setup and register passkeys.
+2. Create an API token in the admin, then upload the seed images: `EMDASH_TOKEN=ec_pat_... npm run cms:sync -- --base https://todayingredients.sites.locus-t.com`. Until then, empty image fields fall back to the design images.
+3. Click **Go live** in the admin when the client approves (new sites start as staging with `noindex`).
 
 ## Pages
 
