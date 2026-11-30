@@ -74,7 +74,7 @@ Figma file `CbkGfN36fc65J7AP7kwVAk`, page "V1 - New". This lists everything the 
 
 | What Figma shows | What the build does | Reason |
 |---|---|---|
-| Only Japanese Medium Breadcrumbs is designed. | All 5 products use its full structure (meeting 24 Nov): gallery, intro and 4 spec tabs. The other four use **placeholder** copy reworded from their archive text and design images reused as placeholders, editable in the CMS. | No design (content) |
+| Only Japanese Medium Breadcrumbs is designed. | All 5 products use its full structure (meeting 24 Nov): gallery, intro and 4 spec tabs. The other four use copy from the client copywriting doc and photos from the client's product photo shoot (crumb close-ups, coloured-prawn shot, Tastie pack). Which close-up goes with which product is the builder's best match by texture; confirm with the client. The doc's per-product CTA blocks ("Ready to Source…? / Add to Enquiry") are not built: the design has the enquiry form there instead. | No design (content) |
 | "Explore Other Coatings" has no card image for Japanese Medium (it is the current product in Figma). | On other products' pages, the Japanese Medium card uses the homepage highlight image. | No design |
 | Thumbnails under the main image. | Clicking a thumbnail swaps the main image; double-click restores it. Not specified in Figma. | Builder's call |
 | Spec tabs: 4 variants (4159:1780). | Built as accessible tabs with arrow-key support. | — |
@@ -84,7 +84,7 @@ Figma file `CbkGfN36fc65J7AP7kwVAk`, page "V1 - New". This lists everything the 
 
 | What Figma shows | What the build does | Reason |
 |---|---|---|
-| Texture Scale tabs: only "By Texture Scale" has content. | All four tabs work and come from the CMS (`oem_guides`). The other three reuse the designed panel layout with **placeholder** copy and reused images until the client content and generated images are added. Cards lift on hover. | No design (content) |
+| Texture Scale tabs: only "By Texture Scale" has content. | All four tabs work and come from the CMS (`oem_guides`). The other three reuse the designed panel layout with copy from the client copywriting doc and photos from the product photo shoot. Cards lift on hover. | No design (content) |
 | Badge text "Referrence Table" (typo). | Kept verbatim. | Followed the design |
 | R&D steps row extends past the right edge (4 cards, 994px window). | Client meeting: a mouse-draggable slider that snaps per card (no autoplay), with four clickable position dots below the row (top 572px). The row has 534px of end padding so the last card can also snap to the start. Keyboard: the row is focusable and scrolls with the arrow keys; the dots are buttons. | Client request |
 | Image cards have no hover state. | Client meeting: the four "Suitable for" cards (with their labels) and the two Bulk Supply photos lift 6px with a soft shadow on hover (250 ms ease). No lift under reduced motion. The R&D step cards do not lift: their scroll row clips them. Texture Scale was not changed (owned by another developer). | Client request |

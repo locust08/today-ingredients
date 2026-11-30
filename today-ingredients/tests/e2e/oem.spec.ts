@@ -19,10 +19,10 @@ test('texture scale tabs', async ({ page }) => {
   await expect(tabs).toHaveText(['By Texture Scale', 'By Color Profile', 'By Cooking Application', 'By Client Scale']);
   await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('tabpanel')).toContainText('Choose by Texture Scale:');
-  // All four tabs have content (meeting 24 Nov; three are CMS placeholders).
+  // All four tabs have content (meeting 24 Nov; copy from the client doc).
   await tabs.nth(1).click();
   await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByRole('tabpanel')).toContainText('Choose by Color Profile:');
+  await expect(page.getByRole('tabpanel')).toContainText('Choose by Colour Profile:');
   await tabs.nth(3).click();
   await expect(page.getByRole('tabpanel')).toContainText('Choose by Client Scale:');
   await expect(page.getByRole('tabpanel').locator('.tex-card')).toHaveCount(2);

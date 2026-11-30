@@ -31,7 +31,7 @@ Reset the local database: stop the server, delete `.wrangler/state`, repeat the 
 | `posts` | `/articles`, `/news-activity` and their `/<slug>` pages | `kind` = article or news. Drafts are not shown |
 
 - **Defaults:** `src/data/*.ts` hold the design content. They generate the seed (`npm run seed:build`) and fill any CMS field left empty, so layered Figma images stay until an editor uploads a replacement (`src/lib/cms.ts`).
-- **Placeholders:** detail copy and images for the four undesigned products, and three OEM tabs, are placeholders marked in `src/data/`. Replace them in the CMS.
+- **Content sources:** copy from the client copywriting doc ("CC - Today Ingredients Sdn Bhd"), photos from the Drive "PRODUCT PHOTO" folder, resized into `public/images/photos/`.
 - **Images:** use the media library at `/_emdash/admin`. Uploaded images are served from R2 at `/_emdash/api/media/file/...`.
 
 ## Deploy (Cloudflare, account "Eason CF Main")

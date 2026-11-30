@@ -120,10 +120,22 @@ for (const [collection, entries] of Object.entries(seed.content ?? {})) {
 		const data = structuredClone(item.data ?? {});
 		// Top-level fields that hold media were left out on create: start them from the seed (media stripped)
 		// so repeater rows keep their text sub-fields when the uploaded images are written in.
+		// With --update, rebuild them from the seed too (rows may have been added or changed), keeping
+		// already-uploaded images unless --force-media.
 		for (const top of new Set(refs.map(([p]) => p[0]))) {
-			if (data[top] == null || (Array.isArray(data[top]) && data[top].length === 0)) data[top] = stripMedia(entry.data[top]);
+			const old = data[top];
+			if (update || old == null || (Array.isArray(old) && old.length === 0)) {
+				data[top] = stripMedia(entry.data[top]);
+				if (!force && old != null) {
+					for (const [path] of refs.filter(([p]) => p[0] === top)) {
+						const prev = path.slice(1).reduce((o, k) => o?.[k], old);
+						if (prev?.id) setIn(data, path, prev);
+					}
+				}
+			}
 		}
-		const patch = {};
+		// --update: always write the rebuilt media-holding fields (their text may have changed)
+		const patch = update ? Object.fromEntries([...new Set(refs.map(([p]) => p[0]))].map((t) => [t, data[t]])) : {};
 		for (const [path, ref] of refs) {
 			const top = path[0];
 			const current = path.reduce((o, k) => o?.[k], data);

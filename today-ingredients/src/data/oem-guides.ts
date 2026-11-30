@@ -1,9 +1,8 @@
 /**
  * OEM "Find the Right Breadcrumb for Your Application" tabs (Figma 4030:1505, tab row 4089:1955).
- * Only "By Texture Scale" is designed. Per the 24 Nov meeting all four tabs have content;
- * the other three hold PLACEHOLDER copy (built from wording already on the site) and reuse
- * design images as placeholders until the client content and generated images are added
- * in the CMS ("oem_guides" collection), which is the source of truth at runtime.
+ * Only "By Texture Scale" is designed; the other three reuse its panel layout. Copy from the
+ * client copywriting doc, photos from the client's product photo shoot. The CMS ("oem_guides"
+ * collection) is the source of truth at runtime.
  */
 export type GuideCard = { title: string; text: string; image: string; alt: string; figma?: string };
 export type Guide = { slug: string; order: number; tab: string; panelTitle: string; figma: string; width: number; cards: GuideCard[] };
@@ -17,24 +16,25 @@ export const guides: Guide[] = [
     ],
   },
   {
-    slug: 'color-profile', order: 2, tab: 'By Color Profile', panelTitle: 'Choose by Color Profile:', figma: '4089:1947', width: 153,
+    slug: 'color-profile', order: 2, tab: 'By Color Profile', panelTitle: 'Choose by Colour Profile:', figma: '4089:1947', width: 153,
     cards: [
-      { title: 'White or Pale Breadcrumbs', image: '/images/product-detail/specs-colour-profile.png', alt: 'Pale breadcrumbs', text: 'White or pale tones are suitable for a cleaner, more natural Japanese-style appearance after cooking. (Placeholder: replace with client content.)' },
-      { title: 'Golden or Warm-Toned Breadcrumbs', image: '/images/home/product-japanese-style-breadcrumbs.png', alt: 'Golden fried coating', text: 'Golden or warmer tones help the finished product look more cooked, crisp and appetising with shorter preparation time, useful for fast food, frozen seafood and central kitchens. (Placeholder: replace with client content.)' },
+      { title: 'Pure White Breadcrumbs', image: '/images/photos/crumbs-white-panko.jpg', alt: 'Spoon of white panko breadcrumbs', text: 'White breadcrumbs are suitable for products that need a clean, natural coating appearance. They are often used for seafood, katsu-style items and products where the final colour should develop naturally during cooking.' },
+      { title: 'Golden, Orange or Red Breadcrumbs', image: '/images/photos/crumbs-golden-orange-mix.jpg', alt: 'Spoon of golden and orange breadcrumbs', text: 'Pre-coloured breadcrumbs help manufacturers create a more consistent golden or appetising finish. This is useful for industrial frozen foods such as nuggets, fish fingers, croquettes and other processed foods that need to look appealing after frying, air-frying, baking or reheating.' },
     ],
   },
   {
     slug: 'cooking-application', order: 3, tab: 'By Cooking Application', panelTitle: 'Choose by Cooking Application:', figma: '4089:1949', width: 211,
     cards: [
-      { title: 'Deep Frying', image: '/images/product-detail/specs-cooking-application.png', alt: 'Fried breaded food', text: 'Breadcrumbs for deep-fried products such as cutlets, prawns, nuggets and katsu-style items that need a crisp, even coating. (Placeholder: replace with client content.)' },
-      { title: 'Baking & Air Frying', image: '/images/home/product-uk-breadcrumbs.png', alt: 'Breaded cutlet', text: 'Breadcrumbs for oven-baked, air-fried and reheated frozen products where the coating must hold its structure. (Placeholder: replace with client content.)' },
+      { title: 'Deep-Fry Applications', image: '/images/product-detail/specs-cooking-application.png', alt: 'Deep-fried breaded food', text: 'For deep-fried foods, breadcrumbs must create a crisp outer layer while supporting a juicy interior. The right crumb selection can help the finished product achieve a satisfying crunch without feeling too heavy.' },
+      { title: 'Air-Fry and Oven-Baked Applications', image: '/images/home/product-uk-breadcrumbs.png', alt: 'Breaded cutlet', text: 'Some products need breadcrumbs that can brown well and stay crisp even when not fully submerged in oil. This is especially important for modern frozen food products designed for air-fryers, ovens and reheating.' },
+      { title: 'Frozen-to-Fry Stability', image: '/images/photos/coated-prawns-colour-range.jpg', alt: 'Prawns coated in different breadcrumbs', text: 'For mass commercial production, breadcrumbs need to maintain coating integrity through freezing, packing, transport and cooking. This is important for frozen snacks, coated seafood, poultry products and export-ready food items.' },
     ],
   },
   {
     slug: 'client-scale', order: 4, tab: 'By Client Scale', panelTitle: 'Choose by Client Scale:', figma: '4089:1951', width: 149,
     cards: [
-      { title: 'Food Manufacturers & Central Kitchens', image: '/images/oem/suitable-food-manufacturers.png', alt: 'Food production line', text: 'Bulk supply and consistent batches for food manufacturers, frozen food producers and central kitchens running high-volume lines. (Placeholder: replace with client content.)' },
-      { title: 'Importers & Distributors', image: '/images/oem/suitable-importers-distributors.png', alt: 'Warehouse distribution', text: 'Export-ready packing and documentation support for importers and distributors. (Placeholder: replace with client content.)' },
+      { title: 'Foodservice and Central Kitchens', image: '/images/photos/tastie-1kg-panko-pack.png', alt: 'Tastie Panko breadcrumbs 1kg pack', text: 'For hotels, restaurants, cafés, caterers and central kitchens, breadcrumbs should be convenient to store, easy to use and consistent across daily preparation. Smaller pack formats can support freshness and operational control.' },
+      { title: 'Industrial and OEM Bulk Supply', image: '/images/oem/suitable-food-manufacturers.png', alt: 'Food production line', text: 'For large-scale manufacturers, breadcrumbs must support recurring production volume, batch consistency and cost control. Bulk formats such as 10kg or 25kg bags can be used for industrial production and automated food processing environments, depending on availability and requirement.' },
     ],
   },
 ];
