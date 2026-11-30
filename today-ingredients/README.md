@@ -71,7 +71,7 @@ Then sign in to `/_emdash/admin`, and run `EMDASH_TOKEN=... npm run cms:sync -- 
 - `src/data/`: navigation and default content (products, testimonials, OEM tabs).
 - `src/lib/cms.ts`: EmDash queries, merged over the defaults.
 - `seed/seed.json`: generated EmDash schema + content (`scripts/cms/build-seed.ts`).
-- `src/scripts/`: reveal and fold-text animations, carousel, slider, tabs, and the enquiry form logic. All plain TypeScript, no framework.
+- `src/scripts/`: reveal and fold-text animations, the product carousel and shared mouse drag-to-scroll helper (`drag-scroll.ts`, also used by the OEM R&D steps), the testimonial marquee, tabs, and the enquiry form logic. All plain TypeScript, no framework.
 - `src/styles/`: design tokens from the Figma variables, global styles and fonts.
 - `public/images/`: assets exported from Figma.
 - `figma-ref/`: raw Figma reference code, one file per section. Used for reference only; it is not imported.

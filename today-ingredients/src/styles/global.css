@@ -10,6 +10,10 @@ html { font-size: 16px; }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 html { overflow-x: clip; }
+/* Anchor targets clear the sticky header (133 design px; 80px below 1024).
+   Written in rem by hand: the html selector is excluded from pxtorem. */
+html { scroll-padding-top: 8.3125rem; }
+@media (max-width: 1023.98px) { html { scroll-padding-top: 5rem; } }
 body {
   font-family: var(--font-body);
   color: #1a1a1a;

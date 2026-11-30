@@ -4,6 +4,9 @@
  * Background=Transparent (2095:892, over the homepage hero).
  * Dropdowns: Products 4119:2060, Resources 4259:1499. Menu item hover: 101:66.
  * Mobile (< 1024px) hamburger panel is not in the design (builder's layout).
+ * Sticky on every page (client meeting). Dark pages use the footer colour
+ * (--color-green-dark-active); the homepage's transparent header turns that
+ * colour once the page scrolls past the hero banner.
  */
 import { fig } from '../lib/figma';
 import Button from './Button.astro';
@@ -116,6 +119,21 @@ const logo = '/images/shared/logo-today-ingredients.png';
 
   const burger = document.querySelector<HTMLButtonElement>('.site-header__burger');
   const panel = document.getElementById('mobile-menu');
+  // Transparent header (homepage): solid footer colour once the hero banner has scrolled away.
+  const header = document.querySelector<HTMLElement>('.site-header--transparent');
+  const banner = document.querySelector<HTMLElement>('main > :first-child');
+  if (header && banner) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      header.classList.toggle('is-solid', banner.getBoundingClientRect().bottom <= header.offsetHeight);
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    update();
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+  }
+
   burger?.addEventListener('click', () => {
     const isOpen = burger.getAttribute('aria-expanded') === 'true';
     burger.setAttribute('aria-expanded', String(!isOpen));
@@ -127,7 +145,8 @@ const logo = '/images/shared/logo-today-ingredients.png';
 
 <style>
   .site-header {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 50;
     display: flex;
     align-items: center;
@@ -135,9 +154,15 @@ const logo = '/images/shared/logo-today-ingredients.png';
     width: 100%;
     height: 133px;
     padding: 0 50px 10px;
+    transition: background-color 0.35s ease, box-shadow 0.35s ease;
   }
-  .site-header--dark { background: var(--color-green-darker); }
-  .site-header--transparent { position: absolute; top: 0; left: 0; background: transparent; }
+  /* Footer colour (Footer.astro background). */
+  .site-header--dark { background: var(--color-green-dark-active); }
+  /* Over the hero: fixed, so it stays stuck without taking up layout space. */
+  .site-header--transparent { position: fixed; top: 0; left: 0; background: transparent; }
+  .site-header--transparent.is-solid,
+  .site-header--transparent:has(.mobile-menu:not([hidden])) { background: var(--color-green-dark-active); }
+  .site-header--transparent.is-solid { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18); }
 
   .site-header__logo { display: block; width: 200px; height: 123px; flex-shrink: 0; align-self: flex-start; }
   .site-header__logo img { width: 100%; height: 100%; object-fit: cover; }
@@ -224,8 +249,11 @@ const logo = '/images/shared/logo-today-ingredients.png';
       top: 100%;
       left: 0;
       right: 0;
+      max-height: calc(100vh - 80px);
+      max-height: calc(100dvh - 80px);
+      overflow-y: auto;
       padding: 16px 20px 24px;
-      background: var(--color-green-darker);
+      background: var(--color-green-dark-active);
       gap: 4px;
     }
     .mobile-menu a, .mobile-menu summary {

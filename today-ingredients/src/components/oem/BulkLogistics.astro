@@ -7,10 +7,10 @@ import WaveMask from '../WaveMask.astro';
 <section class="bulk" {...fig('4030:1573')}>
   <WaveMask src="/images/oem/bulk-top-wave.svg" height={100} fill="noise-light" flip />
   <div class="bulk__photos" aria-hidden="true">
-    <div class="bulk__photo bulk__photo--1"><div class="bulk__photo-inner"><img src="/images/oem/bulk-logistics-photo-1.png" alt="" loading="lazy" /></div></div>
-    <div class="bulk__photo bulk__photo--2"><div class="bulk__photo-inner"><img src="/images/oem/bulk-logistics-photo-2.png" alt="" loading="lazy" /></div></div>
+    <div class="bulk__photo bulk__photo--1" data-reveal="left"><div class="bulk__photo-inner"><img src="/images/oem/bulk-logistics-photo-1.png" alt="" loading="lazy" /></div></div>
+    <div class="bulk__photo bulk__photo--2" data-reveal="left" data-reveal-delay="200"><div class="bulk__photo-inner"><img src="/images/oem/bulk-logistics-photo-2.png" alt="" loading="lazy" /></div></div>
   </div>
-  <div class="bulk__content" {...fig('4030:1576')}>
+  <div class="bulk__content" data-reveal="stagger" data-reveal-from="right" {...fig('4030:1576')}>
     <div class="bulk__head" {...fig('4030:1577')}>
       <Badge tone="green">OEM &amp; Export Services</Badge>
       <h2 class="bulk__title" {...fig('4030:1580')}>Bulk Supply and Logistics</h2>
@@ -25,7 +25,10 @@ import WaveMask from '../WaveMask.astro';
 <style>
   .bulk { position: relative; z-index: 1; height: 599px; background: var(--color-primary-green); }
   .bulk__photo { position: absolute; display: flex; align-items: center; justify-content: center; }
-  .bulk__photo-inner { flex: none; width: 400.594px; border-radius: 16px; overflow: hidden; }
+  .bulk__photo-inner { flex: none; width: 400.594px; border-radius: 16px; overflow: hidden; transition: translate 0.25s ease, box-shadow 0.25s ease; }
+  /* Hover lift (client meeting). */
+  .bulk__photo-inner:hover { translate: 0 -6px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25); }
+  @media (prefers-reduced-motion: reduce) { .bulk__photo-inner:hover { translate: none; } }
   .bulk__photo-inner img { width: 100%; height: 100%; object-fit: cover; }
   .bulk__photo--1 { left: 340px; top: 86px; width: 433.712px; height: 377.85px; }
   .bulk__photo--1 .bulk__photo-inner { height: 337.827px; rotate: -6deg; }
