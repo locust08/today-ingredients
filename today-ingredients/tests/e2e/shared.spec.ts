@@ -8,13 +8,14 @@ const alpha = (c: string) => {
   return parts.length === 4 ? Number(parts[3]) : 1;
 };
 
-test('header is transparent on home and dark on about', async ({ page }) => {
+test('header is transparent on home and footer-coloured on about', async ({ page }) => {
   await page.goto('/');
   const homeBg = await page.locator('header.site-header').evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(alpha(homeBg)).toBe(0);
   await page.goto('/about-us');
   const aboutBg = await page.locator('header.site-header').evaluate((el) => getComputedStyle(el).backgroundColor);
-  expect(aboutBg).toBe('rgb(0, 34, 5)');
+  // Client meeting: dark header uses the footer colour (--color-green-dark-active).
+  expect(aboutBg).toBe('rgb(0, 44, 7)');
 });
 
 test('header geometry within 2px of Figma', async ({ page }) => {
