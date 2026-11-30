@@ -1,37 +1,20 @@
 ---
-const testimonials = [
-  {
-    quote: 'We swapped our imported Japanese panko to Today Ingredients three years ago. The crispness holds up much longer in the delivery container, and we\'ve reduced oil absorption costs significantly.',
-    name: 'Chef Kenji Wong',
-    role: 'Culinary Director',
-    company: 'Katsu-Ya Restaurant Group, KL',
-  },
-  {
-    quote: 'For high-volume chicken nugget processing, batch uniformity is critical. Today Ingredients consistently hits the exact moisture and particle size specs we require. Zero line blockages in 18 months.',
-    name: 'Hj. Ahmad Ridzuan',
-    role: 'Plant Manager',
-    company: 'Dinar Food Processing Sdn Bhd',
-  },
-  {
-    quote: 'Their export logistics support is fantastic. Navigating customs with Halal compliance documentation is complex, but their regulatory team manages everything seamlessly for our Southeast Asian distribution.',
-    name: 'Linus Sterling',
-    role: 'Supply Chain Director',
-    company: 'Indo-Asean Food Import Ltd',
-  },
-];
 
 /**
  * "What Our Partners Say" — Figma 4007:612 (1920 x 742).
  * Annotations: 4007:619 "autoplay the testimonials slider" (client meeting: now a
  * continuous marquee); 4131:2997 "slide in from right as user scroll";
  * 4131:3011 "slide in from left as user scroll".
- * `testimonials` above (quote, name, role, company) is the swap point for CMS data.
+ * Testimonials come from the EmDash "testimonials" collection (defaults: src/data/testimonials.ts).
  * The card set is rendered twice so the marquee loops seamlessly; the copy is
  * aria-hidden and inert. Reduced motion: a static, scrollable row of one set.
  */
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 import WaveMask from '../WaveMask.astro';
+import { getTestimonials } from '../../lib/cms';
+
+const testimonials = await getTestimonials();
 
 const groups = [false, true]; // second pass is the loop copy
 ---

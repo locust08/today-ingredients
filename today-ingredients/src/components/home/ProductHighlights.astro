@@ -6,14 +6,12 @@ import Button from '../Button.astro';
 import ArrowButton from '../ArrowButton.astro';
 import WaveMask from '../WaveMask.astro';
 import { routes } from '../../data/nav';
+import { getProducts } from '../../lib/cms';
 
-const cards = [
-  { id: '4119:2894', slug: 'uk-breadcrumbs', name: 'UK Breadcrumbs', text: 'Grainy, hard-textured breadcrumbs for frozen food and industrial coating applications.', imgs: ['/images/home/product-uk-breadcrumbs.png'], alt: 'Breaded chicken cutlet with salad' },
-  { id: '4119:2895', slug: 'harder-breadcrumbs', name: 'Harder Breadcrumbs', text: 'Firm breadcrumbs for frozen food, poultry and meat product applications.', imgs: ['/images/home/product-harder-breadcrumbs.png'], alt: 'Crumbed fish fillets with ketchup' },
-  { id: '4119:2896', slug: 'medium-hard-breadcrumbs', name: 'Medium Hard Breadcrumbs', text: 'Balanced breadcrumbs for fast food, Western food and marine product applications.', imgs: ['/images/home/product-medium-hard-breadcrumbs-1.png', '/images/home/product-medium-hard-breadcrumbs-2.png'], alt: 'Golden chicken nuggets' },
-  { id: '4119:2897', slug: 'japanese-medium-breadcrumbs', name: 'Japanese Medium Breadcrumbs', text: 'Medium Japanese-style breadcrumbs for fast food, Western food and marine products.', imgs: ['/images/home/product-japanese-medium-breadcrumbs.png'], alt: 'Breaded prawns with Japanese medium crumbs' },
-  { id: '4119:2898', slug: 'japanese-style-breadcrumbs', name: 'Japanese Style Breadcrumbs', text: 'Slim, long Japanese-style breadcrumbs for crisp, light and premium coatings.', imgs: ['/images/home/product-japanese-style-breadcrumbs.png'], alt: 'Panko-coated ebi fry' },
-];
+// Products from the EmDash "products" collection (defaults: src/data/products.ts).
+const cards = (await getProducts(Astro.locals)).map((p) => ({
+  id: p.home.figma, slug: p.slug, name: p.name, text: p.tagline, imgs: p.home.images, alt: p.home.alt,
+}));
 ---
 <section class="highlights bg-noise-light" data-carousel {...fig('4040:1842')}>
   <WaveMask src="/images/home/wave-products-top.svg" height={100} fill="noise-green" flip />
@@ -32,7 +30,7 @@ const cards = [
 
   <ul class="highlights__track" data-carousel-track data-reveal="right" {...fig('4119:2893')}>
     {cards.map((c) => (
-      <li class="pcard" data-carousel-item {...fig(c.id)}>
+      <li class="pcard" data-carousel-item {...(c.id ? fig(c.id) : {})}>
         <div class="pcard__img">
           {c.imgs.map((src, i) => <img src={src} alt={i === 0 ? c.alt : ''} loading="lazy" />)}
         </div>
