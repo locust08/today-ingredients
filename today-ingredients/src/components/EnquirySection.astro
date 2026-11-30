@@ -22,12 +22,12 @@ const { figmaId, waveColor, id = 'enquiry' } = Astro.props;
   <div class="enquiry__overlay" aria-hidden="true"></div>
   <WaveMask src="/images/home/wave-enquiry-top.svg" height={100} fill={waveColor} class="enquiry__wave" />
   <div class="enquiry__content">
-    <div class="enquiry__header" {...fig('4119:2076')}>
+    <div class="enquiry__header" data-reveal="stagger" data-reveal-from="left" {...fig('4119:2076')}>
       <Badge tone="yellow-light">Contact Us</Badge>
       <h2 class="enquiry__title" {...fig('4119:2078')}>Discuss Your Recipe Specs With Our Food Techs</h2>
       <p class="enquiry__text" {...fig('4119:2079')}>Get in touch with our team for product details, quotations or export enquiries. Whether you require standard grades, specific colors, or customized packaging, our R&amp;D lab is ready to formulate your ideal solution.</p>
     </div>
-    <div class="enquiry__form" {...fig('4172:2345')}>
+    <div class="enquiry__form" data-reveal="right" data-reveal-delay="150" {...fig('4172:2345')}>
       <EnquiryForm />
     </div>
   </div>
