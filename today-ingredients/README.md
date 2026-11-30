@@ -35,7 +35,7 @@ npm run preview   # serve dist/
 
 - `src/components/`: shared parts (Header, Footer, Button, Badge, EnquirySection, EnquiryForm, FooterCta, PageHero, WaveMask) and page sections in `home/`, `about/`, `oem/` and `products/`.
 - `src/data/`: navigation and product data.
-- `src/scripts/`: reveal and fold-text animations, carousel, slider, tabs, and the enquiry form logic. All plain TypeScript, no framework.
+- `src/scripts/`: reveal and fold-text animations, the product carousel and shared mouse drag-to-scroll helper (`drag-scroll.ts`, also used by the OEM R&D steps), the testimonial marquee, tabs, and the enquiry form logic. All plain TypeScript, no framework.
 - `src/styles/`: design tokens from the Figma variables, global styles and fonts.
 - `public/images/`: assets exported from Figma.
 - `figma-ref/`: raw Figma reference code, one file per section. Used for reference only; it is not imported.

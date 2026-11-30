@@ -8,7 +8,7 @@ Figma file `CbkGfN36fc65J7AP7kwVAk`, page "V1 - New". This lists everything the 
 - **Builder's call**: a decision made where the design is silent or ambiguous.
 
 **How desktop was verified (1920px)**
-- *Geometry*: every tagged element is within 2px of its Figma box. Checked 52 nodes on Home, 36 on About, 53 on OEM, 11 on Products, 18 on Product detail, 7 in the header and 38 in the footer. All passed.
+- *Geometry*: every tagged element is within 2px of its Figma box. Checked 52 nodes on Home, 36 on About, 53 on OEM, 11 on Products, 18 on Product detail, 7 in the header and 38 in the footer. All passed. Exception: nodes changed on purpose after the client meeting are listed in `INTENTIONAL_CHANGES` (`scripts/verify/check-geometry.ts`) and skipped: the testimonial card 4007:619/622/623 on Home, and the Vision & Mission block 4081:1708, 4014:867/870/871/872/876/878/882 on About.
 - *Pixel difference* against the Figma page renders: Home 1.47%, About 1.25%, OEM 1.50%, Products 1.23%, Product detail 1.00%. The remaining difference is font antialiasing and the noise texture.
 - *Other widths*: Home geometry also passes at 1440 (2px) and 2560 (3px).
 
@@ -18,7 +18,9 @@ Figma file `CbkGfN36fc65J7AP7kwVAk`, page "V1 - New". This lists everything the 
 |---|---|---|
 | Desktop frames only (1920px). No tablet or phone layouts, apart from two mobile hero banners. | From 1024px up, everything scales proportionally from 1920. Below 1024px, all layouts stack in a single column (builder-designed). Heroes follow the two Figma mobile banners. | No design |
 | "noise light bg" and "Noise green bg" NOISE effects (radius 4). | Tiled noise textures generated to match the measured render colours: cream averages rgb(254,239,205), green averages rgb(0,51,8). Waves on these sections are masked with the exported SVG so they carry the same texture. | Cannot reproduce: Figma's noise algorithm is not available; this is a statistical match. |
-| Header Menu Item hover state (101:66): green underlined text. | Built as designed. On the dark header, green (#00620F) text on #002205 has low contrast. | Builder's call (followed the design) |
+| Header Menu Item hover state (101:66): green underlined text. | Built as designed. On the dark header, green (#00620F) text on #002C07 has low contrast. | Builder's call (followed the design) |
+| Header Background=Dark is #002205; the header scrolls away with the page. | Client meeting: the header is sticky on every page and uses the footer colour #002C07 (`--color-green-dark-active`). On the homepage it stays transparent over the hero, then fades to the footer colour (0.35 s) once the hero has scrolled past. `scroll-padding-top` (133px; 80px on mobile) keeps anchor targets clear of it. The About milestones column sticks 133px from the top so it sits under the header. | Client request |
+| Scroll reveals exist only where Figma annotates them. | Client meeting: every major section now animates in. Headings and text blocks reveal one by one, side images slide in from their side, card rows and tables slide in from the right (`data-reveal`). Added to Why Choose Us, Product Highlights, Testimonials header, the enquiry section, Who We Are, Vision & Mission head, Milestones, Recognition head, the footer CTA and all OEM sections except Texture Scale. The products pages get them only through the shared enquiry section, because `src/components/products/` and `src/pages/products/` were out of bounds for this change. | Client request |
 | Products and Resources dropdowns (4119:2060, 4259:1499) are shown standalone. | They open on hover, click, Enter or Space, and close on Escape or click outside. The panel position under the menu item is not specified in Figma. | Builder's call |
 | Products dropdown label "Japanese MEdium Breadcrumbs" (typo). | Shown as "Japanese Medium Breadcrumbs". | Builder's call |
 | Footer: social icons, "Terms & Conditions", "Services". | They link to `#`. No URLs or pages exist. | No design |
@@ -46,8 +48,10 @@ Figma file `CbkGfN36fc65J7AP7kwVAk`, page "V1 - New". This lists everything the 
 | H1 animation: reactbits.dev "fold-text" (React). | Re-created in plain JS/CSS: letters unfold from rotateX(-90°), staggered. The timing and easing are an approximation of the reactbits component. | Cannot reproduce exactly (React component; no React used) |
 | Hero buttons: the OEM Service arrow is the Inter "→" glyph; View Products uses the Font Awesome arrow. | Both use the Font Awesome arrow-right. Button widths still pass the 2px check. | Builder's call |
 | Hidden layers: "Portfolio" section (2019:763) and "Rectangle 32" (4068:2233). | Not built. | Out of scope (hidden) |
-| Testimonials: one testimonial; the annotation asks for an autoplay slider. | The slider autoplays every 6s, but only one testimonial exists, so nothing rotates yet. | No design (content) |
+| Testimonials: one centred testimonial with prev/next arrows; the annotation asks for an autoplay slider. | Client meeting: a continuous marquee of three testimonials (from the Figma draft), cards 600px wide in the cream "Orange/Light" colour, starting at the same top (385px). Arrows removed; a small pause button sits right of the title (WCAG 2.2.2). Avatars omitted (only one photo exists). The section keeps its 742px height. Data lives in `const testimonials` at the top of `Testimonials.astro` for a later CMS swap. | Client request |
 | Product carousel arrows (both shown enabled). | Arrows wrap around at the ends instead of disabling. | Builder's call |
+| Product carousel: arrows only, no hover state. | Client meeting: mouse click-and-drag with a short momentum glide that snaps to a card on release (`src/scripts/drag-scroll.ts`); a click that ends a drag does not follow the card's link; touch keeps native swiping. No autoplay. Hover: the photo zooms to 106% and the text lifts 6px; the whole card cannot lift because the scroll track clips anything above its top edge, and padding the track would move it off its Figma box. | Client request |
+| "Full range of breadcrumb styles" food cluster: fixed positions. | Client meeting: a curved carousel wheel (see annotation 5). The Figma resting positions of the six objects are no longer used; the card box itself is unchanged. | Client request |
 | Scroll indicator line (2019:754, 1×60). | Not built: it has no visible fill in the export. | Cannot reproduce |
 
 ## About Us (4014:834)
@@ -55,7 +59,8 @@ Figma file `CbkGfN36fc65J7AP7kwVAk`, page "V1 - New". This lists everything the 
 | What Figma shows | What the build does | Reason |
 |---|---|---|
 | "Mobile Banner - About Us" (4259:1396) | This frame actually contains the **Products archive** text ("Explore Our Breadcrumbs Range"). Its layout is applied to all mobile heroes; its text is not used on About. | Design inconsistency |
-| Milestones left column ("side", sticky). | `position: sticky` inside the section, as in Figma. | Builder's call |
+| Milestones left column ("side", sticky). | `position: sticky` inside the section, as in Figma, 133px from the top so it clears the sticky header. | Builder's call |
+| Vision & Mission card photos are 300px tall. | Client meeting ("the first image can be bigger"): the first content image after the hero is the Vision card photo. Both card photos are now 375px (+25%) so the two cards stay level (Mission card 567 to 642px). The section keeps its 905px height: the content block moved up 30px (top 80 to 50) and the head-to-cards gap went from 50 to 40px. Mobile photos 200 to 250px. | Client request |
 | Milestone years and titles use Google Sans Flex. | Self-hosted from @fontsource/google-sans-flex. | — |
 
 ## Products archive (4015:1286)
@@ -80,7 +85,8 @@ Figma file `CbkGfN36fc65J7AP7kwVAk`, page "V1 - New". This lists everything the 
 |---|---|---|
 | Texture Scale tabs: only "By Texture Scale" has content. | "By Color Profile", "By Cooking Application" and "By Client Scale" look as designed but are **disabled** (`aria-disabled`, tooltip "Content coming soon"). | No design (content) |
 | Badge text "Referrence Table" (typo). | Kept verbatim. | Followed the design |
-| R&D steps row extends past the right edge (4 cards, 994px window). | Horizontally scrollable row, as in Figma. | — |
+| R&D steps row extends past the right edge (4 cards, 994px window). | Client meeting: a mouse-draggable slider that snaps per card (no autoplay), with four clickable position dots below the row (top 572px). The row has 534px of end padding so the last card can also snap to the start. Keyboard: the row is focusable and scrolls with the arrow keys; the dots are buttons. | Client request |
+| Image cards have no hover state. | Client meeting: the four "Suitable for" cards (with their labels) and the two Bulk Supply photos lift 6px with a soft shadow on hover (250 ms ease). No lift under reduced motion. The R&D step cards do not lift: their scroll row clips them. Texture Scale was not changed (owned by another developer). | Client request |
 | Mobile hero (4259:1455) is 899px tall at 600px wide. | Measures about 910px: the browser wraps Inter text one line differently. | Cannot reproduce (text wrapping) |
 
 ## Articles, News & Activity, Gallery, Career, Contact Us
@@ -95,7 +101,7 @@ Figma file `CbkGfN36fc65J7AP7kwVAk`, page "V1 - New". This lists everything the 
 
 | What Figma shows | What the build does | Reason |
 |---|---|---|
-| Nothing except the two hero banners. | Single-column stacks. Carousels and the R&D steps become swipeable. The comparison table scrolls sideways. OEM tabs scroll sideways (per the annotation). Decorative rotated images are simplified. | No design |
+| Nothing except the two hero banners. | Single-column stacks. Carousels and the R&D steps become swipeable (R&D dots stay below the row). The testimonial marquee runs full width with 300px cards. The breadcrumb wheel keeps turning inside the full-width card. The comparison table scrolls sideways. OEM tabs scroll sideways (per the annotation). Decorative rotated images are simplified. | No design |
 | Products mobile banner is 749px tall at 600px. | Measures about 720px (one fewer wrapped line of Inter). | Cannot reproduce (text wrapping) |
 
 ## Out of scope (by agreement)

@@ -37,8 +37,10 @@ test('annotations applied', async ({ page }) => {
   await expect(page.locator('.hero__actions')).toHaveAttribute('data-reveal', 'stagger');
   await expect(page.locator('.about-intro__header')).toHaveAttribute('data-reveal', 'stagger');
   await expect(page.locator('.about-intro__photo')).toHaveCount(2);
-  await expect(page.locator('.foods__spin--cw').first()).toHaveCSS('animation-name', 'foods-spin');
-  await expect(page.locator('.testimonials[data-slider]')).toHaveAttribute('data-autoplay', '6000');
+  // 4065:2055 circular animation -> curved carousel wheel (client meeting).
+  await expect(page.locator('.foods__wheel')).toHaveCSS('animation-name', 'foods-wheel');
+  // 4007:619 autoplay slider -> continuous marquee (client meeting).
+  await expect(page.locator('.tmarquee__track')).toHaveCSS('animation-name', 'tmarquee');
   await expect(page.locator('.testimonials__crumbs--right')).toHaveAttribute('data-reveal', 'right');
   await expect(page.locator('.testimonials__crumbs--left')).toHaveAttribute('data-reveal', 'left');
 });
