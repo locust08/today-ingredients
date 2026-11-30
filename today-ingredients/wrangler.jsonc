@@ -1,0 +1,28 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "today-ingredients",
+	// Cloudflare account "Eason CF Main". Not deployed yet: create the D1 database and
+	// R2 bucket below (wrangler d1 create / wrangler r2 bucket create) before `npm run deploy`.
+	"account_id": "e7c515dde995479daacd82ad79dfc3e8",
+	"workers_dev": true,
+	"preview_urls": false,
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": ["nodejs_compat"],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "today-ingredients",
+		},
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "today-ingredients-media",
+		},
+	],
+	// EmDash scheduled publishing and maintenance
+	"triggers": {
+		"crons": ["* * * * *"],
+	},
+}

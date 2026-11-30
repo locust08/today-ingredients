@@ -3,11 +3,11 @@
 import { fig } from '../../lib/figma';
 import Button from '../Button.astro';
 import WaveMask from '../WaveMask.astro';
-import { products } from '../../data/products';
+import type { Product } from '../../data/products';
 import { routes } from '../../data/nav';
 
-interface Props { currentSlug: string }
-const { currentSlug } = Astro.props;
+interface Props { currentSlug: string; products: Product[] }
+const { currentSlug, products } = Astro.props;
 const others = products.filter((p) => p.slug !== currentSlug);
 ---
 <section class="related" {...fig('4015:1569')}>

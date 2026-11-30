@@ -16,6 +16,7 @@ Figma file `CbkGfN36fc65J7AP7kwVAk`, page "V1 - New". This lists everything the 
 
 | What Figma shows | What the build does | Reason |
 |---|---|---|
+| Static design. | Content comes from EmDash CMS (products, testimonials, OEM tabs, posts). Empty CMS fields fall back to the design content, so the geometry checks still apply. | Meeting: CMS so images can be changed later |
 | Desktop frames only (1920px). No tablet or phone layouts, apart from two mobile hero banners. | From 1024px up, everything scales proportionally from 1920. Below 1024px, all layouts stack in a single column (builder-designed). Heroes follow the two Figma mobile banners. | No design |
 | "noise light bg" and "Noise green bg" NOISE effects (radius 4). | Tiled noise textures generated to match the measured render colours: cream averages rgb(254,239,205), green averages rgb(0,51,8). Waves on these sections are masked with the exported SVG so they carry the same texture. | Cannot reproduce: Figma's noise algorithm is not available; this is a statistical match. |
 | Header Menu Item hover state (101:66): green underlined text. | Built as designed. On the dark header, green (#00620F) text on #002205 has low contrast. | Builder's call (followed the design) |
@@ -68,7 +69,7 @@ Figma file `CbkGfN36fc65J7AP7kwVAk`, page "V1 - New". This lists everything the 
 
 | What Figma shows | What the build does | Reason |
 |---|---|---|
-| Only Japanese Medium Breadcrumbs is designed. | All 5 products use one template. **UK, Harder, Medium Hard and Japanese Style pages show only** the name, the homepage tagline, the archive paragraph and the archive image. They have no thumbnails, no specification tabs and no invented copy. | No design (content) |
+| Only Japanese Medium Breadcrumbs is designed. | All 5 products use its full structure (meeting 24 Nov): gallery, intro and 4 spec tabs. The other four use **placeholder** copy reworded from their archive text and design images reused as placeholders, editable in the CMS. | No design (content) |
 | "Explore Other Coatings" has no card image for Japanese Medium (it is the current product in Figma). | On other products' pages, the Japanese Medium card uses the homepage highlight image. | No design |
 | Thumbnails under the main image. | Clicking a thumbnail swaps the main image; double-click restores it. Not specified in Figma. | Builder's call |
 | Spec tabs: 4 variants (4159:1780). | Built as accessible tabs with arrow-key support. | — |
@@ -78,7 +79,7 @@ Figma file `CbkGfN36fc65J7AP7kwVAk`, page "V1 - New". This lists everything the 
 
 | What Figma shows | What the build does | Reason |
 |---|---|---|
-| Texture Scale tabs: only "By Texture Scale" has content. | "By Color Profile", "By Cooking Application" and "By Client Scale" look as designed but are **disabled** (`aria-disabled`, tooltip "Content coming soon"). | No design (content) |
+| Texture Scale tabs: only "By Texture Scale" has content. | All four tabs work and come from the CMS (`oem_guides`). The other three reuse the designed panel layout with **placeholder** copy and reused images until the client content and generated images are added. Cards lift on hover. | No design (content) |
 | Badge text "Referrence Table" (typo). | Kept verbatim. | Followed the design |
 | R&D steps row extends past the right edge (4 cards, 994px window). | Horizontally scrollable row, as in Figma. | — |
 | Mobile hero (4259:1455) is 899px tall at 600px wide. | Measures about 910px: the browser wraps Inter text one line differently. | Cannot reproduce (text wrapping) |
@@ -87,7 +88,7 @@ Figma file `CbkGfN36fc65J7AP7kwVAk`, page "V1 - New". This lists everything the 
 
 | What Figma shows | What the build does | Reason |
 |---|---|---|
-| Hero only (4263:2888, 2895, 2916, 2902, 2909). No page body. | Hero, then an empty 80px cream band (closes the hero wave), then the footer. No placeholder copy. | No design |
+| Hero only (4263:2888, 2895, 2916, 2902, 2909). No page body. | Articles and News & Activity: hero, then a CMS post listing (newest as a featured card, then a 3-column grid) and post detail pages. The meeting's "jitrapadu" reference layout could not be found, so this layout is the builder's. Gallery and Career: hero, then an empty 80px cream band. | No design |
 | Contact Us hero only. | Hero followed by the shared enquiry section (builder's choice of body). | Builder's call |
 | Hero frames have no child layer data in the Figma metadata. | The geometry check covers the hero box, the title box and the header only. | Cannot verify more |
 

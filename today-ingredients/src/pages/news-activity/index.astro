@@ -1,5 +1,9 @@
 ---
-import HeroOnlyPage from '../components/HeroOnlyPage.astro';
+import HeroOnlyPage from '../../components/HeroOnlyPage.astro';
+import PostList from '../../components/posts/PostList.astro';
+import { getPosts } from '../../lib/cms';
+
+const posts = await getPosts('news', Astro.locals);
 ---
 <HeroOnlyPage
   pageTitle="News & Activity — Today Ingredients"
@@ -12,4 +16,6 @@ import HeroOnlyPage from '../components/HeroOnlyPage.astro';
   titleFigmaId="4263:2899"
   leadFigmaId="4263:2900"
   contentFigmaId="4263:2896"
-/>
+>
+  <PostList posts={posts} base="/news-activity" empty="News and activities are coming soon." />
+</HeroOnlyPage>

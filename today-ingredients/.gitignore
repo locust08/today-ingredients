@@ -22,3 +22,14 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# EmDash / Wrangler local state and secrets
+.wrangler/
+.emdash/migrations.json
+.dev.vars
+.dev.vars.*
+.env.*
+!.env.example
+data.db
+data.db-*
+uploads/

@@ -1,0 +1,8 @@
+---
+import PostDetail from '../../components/posts/PostDetail.astro';
+import { getPost } from '../../lib/cms';
+
+const post = await getPost('article', Astro.params.slug ?? '', Astro.locals);
+if (!post) return new Response(null, { status: 404, statusText: 'Not found' });
+---
+<PostDetail post={post} backHref="/articles" backLabel="Articles" />

@@ -1,8 +1,13 @@
 /**
- * Product data, from the Figma design.
- * Only Japanese Medium Breadcrumbs has a full detail design (product-detail
- * 4015:1469 + spec variants 4159:1780). The other four detail pages use the
- * archive card copy and image only; nothing is invented for them.
+ * Default product content. EmDash ("products" collection) is the source of truth at
+ * runtime; these values seed the CMS (scripts/cms/build-seed.ts) and fill any CMS
+ * field that is left empty (see src/lib/cms.ts).
+ *
+ * Japanese Medium Breadcrumbs is the designed detail page (product-detail 4015:1469 +
+ * spec variants 4159:1780). Per the 24 Nov meeting its structure is used for all five
+ * products. The other four use PLACEHOLDER detail copy (reworded from their archive
+ * card text, no new claims) and placeholder images reused from the design until the
+ * client's write-up and product photo shoot arrive.
  */
 export type SpecTab = {
   tab: string;
@@ -23,6 +28,8 @@ export type Product = {
   archiveImages: string[]; // archive card image layers (bottom first)
   relatedImage: string;    // "Explore Other Coatings" card image
   archiveFigma: string;    // archive card node id
+  home: { images: string[]; alt: string; figma: string }; // homepage highlight card
+  order: number;
   detail?: {
     intro: string[];
     mainImages: string[];
@@ -41,6 +48,23 @@ export const products: Product[] = [
     archiveImages: ['/images/products/uk-breadcrumbs-card.png'],
     relatedImage: '/images/product-detail/related-uk-breadcrumbs.png',
     archiveFigma: '4015:1317',
+    home: { images: ['/images/home/product-uk-breadcrumbs.png'], alt: 'Breaded chicken cutlet with salad', figma: '4119:2894' },
+    order: 1,
+    detail: {
+      // PLACEHOLDER copy and images: replace via the CMS when the client write-up and photos arrive.
+      intro: ['Our UK breadcrumbs are grainy, firm and designed to hold up well in high volume production.', 'Their harder texture makes them ideal for frozen applications, where durability and structure are essential.'],
+      mainImages: ['/images/home/product-uk-breadcrumbs.png'],
+      thumbs: [
+        { images: ['/images/products/uk-breadcrumbs-card.png'], alt: 'UK breadcrumbs' },
+        { images: ['/images/product-detail/related-uk-breadcrumbs.png'], alt: 'UK breadcrumbs' },
+      ],
+      specs: [
+        { tab: 'Product Description', heading: 'A Firm, Grainy Crumb Built for Production', body: ['UK breadcrumbs are grainy and hard-textured, made for frozen food and industrial coating applications.', 'Food producers choose this style for snacks, coated frozen items and products that need a stable crumb that does not soften too quickly during processing.'], image: '/images/products/uk-breadcrumbs-card.png' },
+        { tab: 'Flake Size & Needle Shape', heading: 'Grainy Texture With a Stable Structure', body: ['A grainy, firm crumb that holds its structure through high volume processing lines and frozen storage.'], image: '/images/product-detail/related-uk-breadcrumbs.png', tall: true },
+        { tab: 'Colour Profile', heading: 'Clean and Appetising Coating Finishes', body: ['Colour profile details for this breadcrumb style will be confirmed with the client write-up.', 'White or pale tones suit a cleaner, more natural finish after cooking, while golden or warmer tones help the finished product look crisp and appetising.'], image: '/images/home/product-uk-breadcrumbs.png', tall: true, imageFill: true },
+        { tab: 'Cooking Application', heading: 'Suitable for Frozen Food and Industrial Coating', body: ['Use UK breadcrumbs for snacks, coated frozen items and other products that need a durable coating through processing, freezing and cooking.'], image: '/images/products/uk-breadcrumbs-card.png', tall: true, imageFill: true },
+      ],
+    },
   },
   {
     slug: 'harder-breadcrumbs',
@@ -51,6 +75,23 @@ export const products: Product[] = [
     archiveImages: ['/images/products/harder-breadcrumbs-card.png'],
     relatedImage: '/images/product-detail/related-harder-breadcrumbs.png',
     archiveFigma: '4015:1328',
+    home: { images: ['/images/home/product-harder-breadcrumbs.png'], alt: 'Crumbed fish fillets with ketchup', figma: '4119:2895' },
+    order: 2,
+    detail: {
+      // PLACEHOLDER copy and images: replace via the CMS when the client write-up and photos arrive.
+      intro: ['This variation offers a slightly softer bite than UK breadcrumbs while maintaining good strength during coating and frying.', 'It gives a consistent finish that suits large processing plants and quick service kitchens.'],
+      mainImages: ['/images/home/product-harder-breadcrumbs.png'],
+      thumbs: [
+        { images: ['/images/products/harder-breadcrumbs-card.png'], alt: 'Harder breadcrumbs' },
+        { images: ['/images/product-detail/related-harder-breadcrumbs.png'], alt: 'Harder breadcrumbs' },
+      ],
+      specs: [
+        { tab: 'Product Description', heading: 'Texture Without Excessive Hardness', body: ['Harder breadcrumbs are firm breadcrumbs for frozen food, poultry and meat product applications.', 'A reliable choice for manufacturers who need texture without excessive hardness.'], image: '/images/products/harder-breadcrumbs-card.png' },
+        { tab: 'Flake Size & Needle Shape', heading: 'Firm Crumb With a Slightly Softer Bite', body: ['Slightly softer than UK breadcrumbs, with the strength to hold up during coating and frying.'], image: '/images/product-detail/related-harder-breadcrumbs.png', tall: true },
+        { tab: 'Colour Profile', heading: 'Clean and Appetising Coating Finishes', body: ['Colour profile details for this breadcrumb style will be confirmed with the client write-up.', 'White or pale tones suit a cleaner, more natural finish after cooking, while golden or warmer tones help the finished product look crisp and appetising.'], image: '/images/home/product-harder-breadcrumbs.png', tall: true, imageFill: true },
+        { tab: 'Cooking Application', heading: 'Suitable for Poultry, Meat and Frozen Food', body: ['Harder breadcrumbs perform well in poultry and meat applications, giving a consistent finish for large processing plants and quick service kitchens.'], image: '/images/products/harder-breadcrumbs-card.png', tall: true, imageFill: true },
+      ],
+    },
   },
   {
     slug: 'medium-hard-breadcrumbs',
@@ -61,6 +102,23 @@ export const products: Product[] = [
     archiveImages: ['/images/products/medium-hard-breadcrumbs-card.png'],
     relatedImage: '/images/product-detail/related-medium-hard-breadcrumbs.png',
     archiveFigma: '4015:1339',
+    home: { images: ['/images/home/product-medium-hard-breadcrumbs-1.png', '/images/home/product-medium-hard-breadcrumbs-2.png'], alt: 'Golden chicken nuggets', figma: '4119:2896' },
+    order: 3,
+    detail: {
+      // PLACEHOLDER copy and images: replace via the CMS when the client write-up and photos arrive.
+      intro: ['Medium hard breadcrumbs provide a balanced texture that works across a wide mix of applications.', 'This style is popular among both Horeca chefs and OEM producers seeking flexibility without compromising on appearance.'],
+      mainImages: ['/images/home/product-medium-hard-breadcrumbs-1.png'],
+      thumbs: [
+        { images: ['/images/products/medium-hard-breadcrumbs-card.png'], alt: 'Medium hard breadcrumbs' },
+        { images: ['/images/product-detail/related-medium-hard-breadcrumbs.png'], alt: 'Medium hard breadcrumbs' },
+      ],
+      specs: [
+        { tab: 'Product Description', heading: 'A Balanced Crumb for Many Menus', body: ['Medium hard breadcrumbs are balanced breadcrumbs for fast food, Western food and marine product applications.', 'They deliver good coverage while keeping a flexible, attractive finish.'], image: '/images/products/medium-hard-breadcrumbs-card.png' },
+        { tab: 'Flake Size & Needle Shape', heading: 'Slimmer Shape, Less Firm Texture', body: ['Slimmer in shape and less firm than harder styles, giving good coverage across different product shapes.'], image: '/images/product-detail/related-medium-hard-breadcrumbs.png', tall: true },
+        { tab: 'Colour Profile', heading: 'Clean and Appetising Coating Finishes', body: ['Colour profile details for this breadcrumb style will be confirmed with the client write-up.', 'White or pale tones suit a cleaner, more natural finish after cooking, while golden or warmer tones help the finished product look crisp and appetising.'], image: '/images/home/product-medium-hard-breadcrumbs-1.png', tall: true, imageFill: true },
+        { tab: 'Cooking Application', heading: 'Suitable for Fast Food, Western Food and Marine Products', body: ['Use medium hard breadcrumbs for fast food, Western dishes and marine products where coverage and appearance both matter.'], image: '/images/products/medium-hard-breadcrumbs-card.png', tall: true, imageFill: true },
+      ],
+    },
   },
   {
     slug: 'japanese-medium-breadcrumbs',
@@ -71,6 +129,8 @@ export const products: Product[] = [
     archiveImages: ['/images/products/japanese-panko-card.png', '/images/products/japanese-medium-card-overlay.png'],
     relatedImage: '/images/home/product-japanese-medium-breadcrumbs.png', // no related card in Figma for this product
     archiveFigma: '4015:1350',
+    home: { images: ['/images/home/product-japanese-medium-breadcrumbs.png'], alt: 'Breaded prawns with Japanese medium crumbs', figma: '4119:2897' },
+    order: 4,
     detail: {
       intro: [
         'Japanese medium breadcrumbs are designed for applications that need a lighter, more textured coating than standard industrial crumbs, but with a more controlled shape than long Japanese-style panko. They are slightly slim in shape and have a less hard texture.',
@@ -137,6 +197,23 @@ export const products: Product[] = [
     archiveImages: ['/images/products/japanese-panko-card.png'],
     relatedImage: '/images/product-detail/related-japanese-style-breadcrumbs.png',
     archiveFigma: '4015:1361',
+    home: { images: ['/images/home/product-japanese-style-breadcrumbs.png'], alt: 'Panko-coated ebi fry', figma: '4119:2898' },
+    order: 5,
+    detail: {
+      // PLACEHOLDER copy and images: replace via the CMS when the client write-up and photos arrive.
+      intro: ['Our full Japanese style panko features long, slim flakes that create a signature crunch and attractive golden finish.', 'Softer in texture than standard crumbs yet crisp after frying, panko is preferred for seafood, tempura style dishes and premium coated products.'],
+      mainImages: ['/images/home/product-japanese-style-breadcrumbs.png'],
+      thumbs: [
+        { images: ['/images/products/japanese-panko-card.png'], alt: 'Japanese style breadcrumbs' },
+        { images: ['/images/product-detail/related-japanese-style-breadcrumbs.png'], alt: 'Japanese style breadcrumbs' },
+      ],
+      specs: [
+        { tab: 'Product Description', heading: 'Authentic Panko for Premium Coatings', body: ['Japanese style breadcrumbs are slim, long breadcrumbs for crisp, light and premium coatings.', 'This style is widely used by Horeca operators and export manufacturers seeking a high quality, authentic panko result.'], image: '/images/products/japanese-panko-card.png' },
+        { tab: 'Flake Size & Needle Shape', heading: 'Long, Slim Flakes', body: ['Long, slim flakes create a light, airy coating with a signature crunch after frying.'], image: '/images/product-detail/related-japanese-style-breadcrumbs.png', tall: true },
+        { tab: 'Colour Profile', heading: 'Clean and Appetising Coating Finishes', body: ['Colour profile details for this breadcrumb style will be confirmed with the client write-up.', 'White or pale tones suit a cleaner, more natural finish after cooking, while golden or warmer tones help the finished product look crisp and appetising.'], image: '/images/home/product-japanese-style-breadcrumbs.png', tall: true, imageFill: true },
+        { tab: 'Cooking Application', heading: 'Suitable for Seafood, Tempura Style and Premium Products', body: ['Use Japanese style panko for seafood, tempura style dishes and premium coated products for Horeca menus and export production.'], image: '/images/products/japanese-panko-card.png', tall: true, imageFill: true },
+      ],
+    },
   },
 ];
 
