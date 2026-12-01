@@ -6,3 +6,4 @@ test-results/
 playwright-report/
 today-ingredients/verification/**/*.png
 .claude/
+today-ingredients/data-migration/
