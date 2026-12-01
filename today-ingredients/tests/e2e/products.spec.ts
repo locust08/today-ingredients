@@ -57,9 +57,12 @@ test('unknown slug 404s', async ({ page }) => {
   expect(res?.status()).toBe(404);
 });
 
-test('non-sample products have no invented copy', async ({ page }) => {
+test('every product uses the full detail structure (meeting 24 Nov)', async ({ page }) => {
   await page.goto('/products/uk-breadcrumbs');
-  await expect(page.locator('.specs')).toHaveCount(0);
-  await expect(page.locator('.show__thumbs')).toHaveCount(0);
   await expect(page.locator('.show__title')).toHaveText('UK Breadcrumbs');
+  await expect(page.locator('.show__thumbs li')).not.toHaveCount(0);
+  await expect(page.locator('.specs__tab')).toHaveCount(4);
+  // "Explore other products" lists the other four
+  await expect(page.locator('.rcard')).toHaveCount(4);
+  await expect(page.locator('.rcard__name')).not.toContainText(['UK Breadcrumbs']);
 });

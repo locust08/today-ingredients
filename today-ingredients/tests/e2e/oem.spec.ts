@@ -19,11 +19,13 @@ test('texture scale tabs', async ({ page }) => {
   await expect(tabs).toHaveText(['By Texture Scale', 'By Color Profile', 'By Cooking Application', 'By Client Scale']);
   await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('tabpanel')).toContainText('Choose by Texture Scale:');
-  // Tabs without designed content are disabled and do not hide the panel.
-  await tabs.nth(1).click({ force: true });
-  await expect(tabs.nth(1)).toHaveAttribute('aria-disabled', 'true');
-  await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByRole('tabpanel')).toBeVisible();
+  // All four tabs have content (meeting 24 Nov; copy from the client doc).
+  await tabs.nth(1).click();
+  await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tabpanel')).toContainText('Choose by Colour Profile:');
+  await tabs.nth(3).click();
+  await expect(page.getByRole('tabpanel')).toContainText('Choose by Client Scale:');
+  await expect(page.getByRole('tabpanel').locator('.tex-card')).toHaveCount(2);
 });
 
 test('comparison table has header Requirement / Recommended Direction / Best For', async ({ page }) => {

@@ -6,33 +6,31 @@ import Button from '../Button.astro';
 import ArrowButton from '../ArrowButton.astro';
 import WaveMask from '../WaveMask.astro';
 import { routes } from '../../data/nav';
+import { getProducts } from '../../lib/cms';
 
-const cards = [
-  { id: '4119:2894', slug: 'uk-breadcrumbs', name: 'UK Breadcrumbs', text: 'Grainy, hard-textured breadcrumbs for frozen food and industrial coating applications.', imgs: ['/images/home/product-uk-breadcrumbs.png'], alt: 'Breaded chicken cutlet with salad' },
-  { id: '4119:2895', slug: 'harder-breadcrumbs', name: 'Harder Breadcrumbs', text: 'Firm breadcrumbs for frozen food, poultry and meat product applications.', imgs: ['/images/home/product-harder-breadcrumbs.png'], alt: 'Crumbed fish fillets with ketchup' },
-  { id: '4119:2896', slug: 'medium-hard-breadcrumbs', name: 'Medium Hard Breadcrumbs', text: 'Balanced breadcrumbs for fast food, Western food and marine product applications.', imgs: ['/images/home/product-medium-hard-breadcrumbs-1.png', '/images/home/product-medium-hard-breadcrumbs-2.png'], alt: 'Golden chicken nuggets' },
-  { id: '4119:2897', slug: 'japanese-medium-breadcrumbs', name: 'Japanese Medium Breadcrumbs', text: 'Medium Japanese-style breadcrumbs for fast food, Western food and marine products.', imgs: ['/images/home/product-japanese-medium-breadcrumbs.png'], alt: 'Breaded prawns with Japanese medium crumbs' },
-  { id: '4119:2898', slug: 'japanese-style-breadcrumbs', name: 'Japanese Style Breadcrumbs', text: 'Slim, long Japanese-style breadcrumbs for crisp, light and premium coatings.', imgs: ['/images/home/product-japanese-style-breadcrumbs.png'], alt: 'Panko-coated ebi fry' },
-];
+// Products from the EmDash "products" collection (defaults: src/data/products.ts).
+const cards = (await getProducts(Astro.locals)).map((p) => ({
+  id: p.home.figma, slug: p.slug, name: p.name, text: p.tagline, imgs: p.home.images, alt: p.home.alt,
+}));
 ---
 <section class="highlights bg-noise-light" data-carousel {...fig('4040:1842')}>
   <WaveMask src="/images/home/wave-products-top.svg" height={100} fill="noise-green" flip />
 
   <div class="highlights__top" {...fig('4119:1710')}>
-    <div class="highlights__header" {...fig('4040:1897')}>
+    <div class="highlights__header" data-reveal="stagger" data-reveal-from="right" {...fig('4040:1897')}>
       <Badge tone="yellow">Product Highlights</Badge>
       <h2 class="highlights__title" {...fig('4040:1900')}>Engineered for Perfect Crunch</h2>
       <p class="highlights__intro" {...fig('4040:1902')}>Explore our core breadcrumb styles designed for food manufacturers, Horeca operators and distributors.</p>
     </div>
-    <div class="highlights__arrows" {...fig('4068:2240')}>
+    <div class="highlights__arrows" data-reveal="fade" data-reveal-delay="300" {...fig('4068:2240')}>
       <ArrowButton direction="left" label="Previous products" data-carousel-prev />
       <ArrowButton direction="right" label="Next products" data-carousel-next />
     </div>
   </div>
 
-  <ul class="highlights__track" data-carousel-track {...fig('4119:2893')}>
+  <ul class="highlights__track" data-carousel-track data-reveal="right" {...fig('4119:2893')}>
     {cards.map((c) => (
-      <li class="pcard" {...fig(c.id)}>
+      <li class="pcard" data-carousel-item {...(c.id ? fig(c.id) : {})}>
         <div class="pcard__img">
           {c.imgs.map((src, i) => <img src={src} alt={i === 0 ? c.alt : ''} loading="lazy" />)}
         </div>
@@ -84,6 +82,12 @@ const cards = [
     scrollbar-width: none;
   }
   .highlights__track::-webkit-scrollbar { display: none; }
+  /* Mouse drag (scripts/drag-scroll.ts); touch keeps native swiping. */
+  @media (hover: hover) and (pointer: fine) {
+    .highlights__track { cursor: grab; }
+    .highlights__track.is-dragging { cursor: grabbing; user-select: none; }
+    .highlights__track.is-dragging .pcard { pointer-events: none; }
+  }
   .pcard {
     flex: 0 0 600px;
     display: flex;
@@ -94,8 +98,18 @@ const cards = [
     scroll-snap-align: start;
   }
   .pcard__img { position: relative; width: 600px; height: 453px; border-radius: 16px; overflow: hidden; flex-shrink: 0; }
-  .pcard__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
-  .pcard__content { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; padding: 30px; }
+  .pcard__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; transition: transform 0.5s ease; }
+  .pcard__content { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; padding: 30px; transition: transform 0.3s ease; }
+  /* Hover: image zooms inside its frame and the text lifts. The card itself cannot
+     lift: the scroll track clips anything above its top edge. */
+  .pcard { transition: background-color 0.3s ease; }
+  .pcard:hover, .pcard:focus-within { background: var(--color-green-dark); }
+  .pcard:hover .pcard__img img, .pcard:focus-within .pcard__img img { transform: scale(1.06); }
+  .pcard:hover .pcard__content, .pcard:focus-within .pcard__content { transform: translateY(-6px); }
+  @media (prefers-reduced-motion: reduce) {
+    .pcard:hover .pcard__img img, .pcard:focus-within .pcard__img img,
+    .pcard:hover .pcard__content, .pcard:focus-within .pcard__content { transform: none; }
+  }
   .pcard__name { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: 0.25px; color: var(--color-title-light); }
   .pcard__text { font-size: 14px; line-height: 22px; color: var(--color-body-light); }
   .highlights__spacer { flex: 0 0 50px; height: 200px; }

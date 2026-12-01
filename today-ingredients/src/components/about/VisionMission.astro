@@ -2,6 +2,9 @@
 /**
  * "Vision and Mission" — Figma 4014:866 (1920 x 905).
  * Annotation 4014:871: "make the boxes slide in one by one. when hover image will zoom a bit".
+ * Client meeting: "the first image can be bigger". The card photos are 375px tall
+ * (Figma 300, +25%); both cards grow so the pair stays balanced, and the section
+ * keeps its 905px height by moving the content up 30px and tightening the head gap.
  */
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
@@ -15,7 +18,7 @@ const cards = [
 <section class="vm" {...fig('4014:866')}>
   <WaveMask src="/images/about/vision-top-wave.svg" height={100} fill="noise-green" />
   <div class="vm__inner" {...fig('4081:1708')}>
-    <div class="vm__head" {...fig('4014:867')}>
+    <div class="vm__head" data-reveal="stagger" {...fig('4014:867')}>
       <Badge tone="green">Corporate Values</Badge>
       <h2 class="vm__title" {...fig('4014:870')}>Vision and Mission</h2>
     </div>
@@ -39,7 +42,7 @@ const cards = [
 
 <style>
   .vm { position: relative; height: 905px; background: var(--color-orange-normal); }
-  .vm__inner { position: absolute; left: 340px; top: 80px; width: 1240px; display: flex; flex-direction: column; gap: 50px; }
+  .vm__inner { position: absolute; left: 340px; top: 50px; width: 1240px; display: flex; flex-direction: column; gap: 40px; }
   .vm__head { display: flex; flex-direction: column; align-items: center; gap: 16px; }
   .vm__title {
     align-self: stretch; text-align: center;
@@ -52,8 +55,8 @@ const cards = [
     display: flex; flex-direction: column; align-items: flex-start; gap: 30px;
     padding: 20px; background: #fff; border: 1px solid var(--color-green-light); border-radius: 16px;
   }
-  .vm-card--fixed { height: 567px; }
-  .vm-card__img { position: relative; width: 100%; height: 300px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+  .vm-card--fixed { height: 642px; }
+  .vm-card__img { position: relative; width: 100%; height: 375px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
   .vm-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
   .vm-card:hover .vm-card__img img { transform: scale(1.06); }
   .vm-card__head { display: flex; align-items: center; gap: 16px; }
@@ -78,7 +81,7 @@ const cards = [
     .vm__cards { flex-direction: column; gap: 20px; }
     .vm-card { width: 100%; flex: none; }
     .vm-card--fixed { height: auto; }
-    .vm-card__img { height: 200px; }
+    .vm-card__img { height: 250px; }
     .vm-card__title { font-size: 28px; line-height: 32px; }
   }
 </style>

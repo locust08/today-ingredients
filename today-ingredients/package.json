@@ -13,16 +13,26 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "verify:page": "playwright test scripts/verify/page-geometry.spec.ts",
-    "verify:diff": "tsx scripts/verify/pixel-diff.ts"
+    "verify:diff": "tsx scripts/verify/pixel-diff.ts",
+    "deploy": "astro build && wrangler deploy",
+    "seed:build": "tsx scripts/cms/build-seed.ts",
+    "cms:sync": "node scripts/cms/sync-content.mjs"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^14.4.9",
+    "@astrojs/react": "^7.1.9",
+    "@emdash-cms/cloudflare": "^1.6.0",
     "@fontsource/big-shoulders-display": "^5.3.0",
     "@fontsource/google-sans-flex": "^5.3.2",
     "@fontsource/inter": "^5.3.0",
     "@fortawesome/fontawesome-free": "^6.7.2",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "emdash": "^1.6.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
     "@playwright/test": "^1.65.1",
     "@types/pngjs": "^6.0.5",
     "fast-xml-parser": "^5.12.1",
@@ -30,6 +40,16 @@
     "pngjs": "^7.0.0",
     "postcss-pxtorem": "^6.1.0",
     "tsx": "^4.23.15",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261123.1": true,
+    "workerd@1.20261127.1": true
+  },
+  "emdash": {
+    "label": "Today Ingredients",
+    "seed": "seed/seed.json"
   }
 }

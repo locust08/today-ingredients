@@ -3,6 +3,8 @@
  * "R&D and Product Development Support" — Figma 4030:1469 (1920 x 628).
  * The four step cards sit in a horizontally scrollable row that runs off the
  * right edge (Figma 4030:1476: overflow-x auto, 994 wide from x 926).
+ * Client meeting: a mouse-draggable slider (scripts/drag-scroll.ts) that snaps
+ * per card, no autoplay, with clickable position dots below the row.
  */
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
@@ -17,15 +19,15 @@ const steps = [
 ---
 <section class="rd" {...fig('4030:1469')}>
   <WaveMask src="/images/oem/rd-top-wave.svg" height={100} fill="noise-light" />
-  <div class="rd__head" {...fig('4030:1470')}>
+  <div class="rd__head" data-reveal="stagger" {...fig('4030:1470')}>
     <Badge tone="green">From Application Brief to Commercial Production</Badge>
     <h2 class="rd__title" {...fig('4030:1473')}>R&amp;D and Product Development Support</h2>
     <p class="rd__text" {...fig('4089:1957')}>Our R&amp;D process helps customers move from product idea to practical production. We work with your team to understand the final product, cooking method, coating expectations, and production requirements before recommending or developing a suitable breadcrumb.</p>
   </div>
-  <ol class="rd__steps" tabindex="0" aria-label="R&D process steps" {...fig('4030:1476')}>
+  <ol class="rd__steps" tabindex="0" aria-label="R&D process steps" data-rd-track data-reveal="right" {...fig('4030:1476')}>
     {steps.map((s, i) => (
       <>
-        <li class:list={['rd-card', s.pad === 30 && 'rd-card--first']} {...fig(s.id)}>
+        <li class:list={['rd-card', s.pad === 30 && 'rd-card--first']} data-rd-card {...fig(s.id)}>
           <div class="rd-card__top">
             <span class="rd-card__num">{s.n}</span>
             <span class="rd-card__icon" aria-hidden="true">
@@ -42,7 +44,32 @@ const steps = [
       </>
     ))}
   </ol>
+  <div class="rd__dots" role="group" aria-label="R&D steps position" data-reveal="fade" data-reveal-delay="300">
+    {steps.map((s, i) => (
+      <button type="button" class="rd__dot" data-rd-dot aria-label={`Show step ${s.n}: ${s.title}`} aria-current={i === 0 ? 'true' : undefined}></button>
+    ))}
+  </div>
 </section>
+
+<script>
+  import { initDragScroll } from '../../scripts/drag-scroll';
+  document.querySelectorAll<HTMLElement>('.rd').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-rd-track]');
+    if (!track) return;
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-rd-dot]'));
+    const drag = initDragScroll(track, { items: () => Array.from(track.querySelectorAll<HTMLElement>('[data-rd-card]')) });
+    const sync = () => {
+      const active = drag.current();
+      dots.forEach((d, i) => (i === active ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    };
+    let queued = false;
+    track.addEventListener('scroll', () => {
+      if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; sync(); }); }
+    }, { passive: true });
+    dots.forEach((d, i) => d.addEventListener('click', () => drag.goTo(i)));
+    sync();
+  });
+</script>
 
 <style>
   .rd { position: relative; height: 628px; background: var(--color-orange-normal); }
@@ -54,8 +81,30 @@ const steps = [
     position: absolute; left: 926px; top: 194px; width: 994px;
     display: flex; align-items: center; gap: 10px;
     overflow-x: auto; overflow-y: clip; scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    /* End room so every card, the last included, can snap to the start: 994 - 400 - 10 - 50 (ghost arrow). */
+    padding-right: 534px;
   }
   .rd__steps::-webkit-scrollbar { display: none; }
+  .rd__steps:focus-visible { outline: 2px solid var(--color-green-dark-active); outline-offset: 4px; }
+  @media (hover: hover) and (pointer: fine) {
+    .rd__steps { cursor: grab; }
+    .rd__steps.is-dragging { cursor: grabbing; user-select: none; }
+  }
+  .rd-card { scroll-snap-align: start; }
+
+  .rd__dots { position: absolute; left: 926px; top: 572px; display: flex; align-items: center; gap: 4px; }
+  .rd__dot { position: relative; width: 28px; height: 28px; }
+  .rd__dot::before {
+    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: 12px; height: 12px; border-radius: 12px;
+    background: rgba(3, 43, 6, 0.28);
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+  .rd__dot:hover::before { background: rgba(3, 43, 6, 0.5); }
+  .rd__dot[aria-current='true'] { width: 48px; }
+  .rd__dot[aria-current='true']::before { width: 36px; background: var(--color-primary-green); }
+  .rd__dot:focus-visible { outline: 2px solid var(--color-green-dark-active); outline-offset: 0; border-radius: 14px; }
   .rd-card {
     flex: 0 0 400px; height: 354px;
     display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
@@ -84,8 +133,9 @@ const steps = [
     .rd { height: auto; padding: 80px 0 60px; }
     .rd__head { position: relative; left: auto; top: auto; width: auto; padding: 0 20px; }
     .rd__title { font-size: 36px; line-height: 40px; }
-    .rd__steps { position: relative; left: auto; top: auto; width: 100%; margin-top: 32px; padding: 0 20px; scroll-snap-type: x mandatory; }
-    .rd-card { flex-basis: 300px; height: auto !important; padding: 24px !important; scroll-snap-align: start; }
+    .rd__steps { position: relative; left: auto; top: auto; width: 100%; margin-top: 32px; padding: 0 calc(100% - 320px) 0 20px; scroll-padding-left: 20px; }
+    .rd-card { flex-basis: 300px; height: auto !important; padding: 24px !important; }
+    .rd__dots { position: relative; left: auto; top: auto; margin-top: 16px; padding: 0 16px; }
     .rd-card__top { width: 100%; }
   }
 </style>

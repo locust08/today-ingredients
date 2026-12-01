@@ -5,8 +5,10 @@ import PageHero from '../../components/PageHero.astro';
 import Button from '../../components/Button.astro';
 import EnquirySection from '../../components/EnquirySection.astro';
 import { fig } from '../../lib/figma';
-import { products } from '../../data/products';
+import { getProducts } from '../../lib/cms';
 import { routes } from '../../data/nav';
+
+const products = await getProducts(Astro.locals);
 ---
 <BaseLayout title="Our Breadcrumbs Range — Today Ingredients" headerVariant="dark" headerFigmaId="4015:1287" footerFigmaId="4015:1414">
   <PageHero

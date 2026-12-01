@@ -1,0 +1,33 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "today-ingredients",
+	// Cloudflare account "Eason CF Main".
+	"account_id": "e7c515dde995479daacd82ad79dfc3e8",
+	// todayingredients.sites.locus-t.com is a Cloudflare for SaaS custom hostname on the digitalbee.ai zone
+	// (same setup as chemlab.sites.locus-t.com). DNS (locus-t.com, Shanjie account), all DNS-only:
+	// CNAME todayingredients.sites -> fallback.digitalbee.ai, plus the hostname's validation TXT records.
+	"routes": [{ "pattern": "todayingredients.sites.locus-t.com/*", "zone_id": "505c3ab8007c8a0ef1c1b2b19df4a4f9" }],
+	// Canonical admin/passkey origin. Change to the production domain at launch (passkeys are bound to it).
+	"vars": { "EMDASH_SITE_URL": "https://todayingredients.sites.locus-t.com" },
+	"workers_dev": true,
+	"preview_urls": false,
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": ["nodejs_compat"],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "today-ingredients",
+		},
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "today-ingredients-media",
+		},
+	],
+	// EmDash scheduled publishing and maintenance
+	"triggers": {
+		"crons": ["* * * * *"],
+	},
+}

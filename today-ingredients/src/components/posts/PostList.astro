@@ -1,0 +1,81 @@
+---
+/**
+ * Article / News listing under the page hero. Not in Figma (hero only); per the 24 Nov
+ * meeting it follows the reference ("jitrapadu") listing pattern: newest post as a wide
+ * featured card, then a 3-column card grid. Posts come from the EmDash "posts" collection.
+ */
+import type { Post } from '../../lib/cms';
+import Button from '../Button.astro';
+
+interface Props { posts: Post[]; base: string; empty: string }
+const { posts, base, empty } = Astro.props;
+const [featured, ...rest] = posts;
+const fmt = (d: Date | null) => (d ? d.toLocaleDateString('en-MY', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+---
+<section class="plist bg-noise-light">
+  {posts.length === 0 ? (
+    <p class="plist__empty">{empty}</p>
+  ) : (
+    <div class="plist__inner">
+      <article class="pfeat" data-reveal="right">
+        <a class="pfeat__img" href={`${base}/${featured.slug}`} tabindex="-1" aria-hidden="true">
+          {featured.image && <img src={featured.image} alt="" loading="lazy" />}
+        </a>
+        <div class="pfeat__body">
+          {featured.date && <time class="post-date" datetime={featured.date.toISOString()}>{fmt(featured.date)}</time>}
+          <h2 class="pfeat__title"><a href={`${base}/${featured.slug}`}>{featured.title}</a></h2>
+          {featured.excerpt && <p class="pfeat__excerpt">{featured.excerpt}</p>}
+          <Button href={`${base}/${featured.slug}`} variant="underlined" icon="arrow-right">Read More</Button>
+        </div>
+      </article>
+      {rest.length > 0 && (
+        <ul class="pgrid" data-reveal="stagger">
+          {rest.map((p) => (
+            <li class="pcard2">
+              <a class="pcard2__img" href={`${base}/${p.slug}`} tabindex="-1" aria-hidden="true">
+                {p.image && <img src={p.image} alt="" loading="lazy" />}
+              </a>
+              <div class="pcard2__body">
+                {p.date && <time class="post-date" datetime={p.date.toISOString()}>{fmt(p.date)}</time>}
+                <h3 class="pcard2__title"><a href={`${base}/${p.slug}`}>{p.title}</a></h3>
+                {p.excerpt && <p class="pcard2__excerpt">{p.excerpt}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )}
+</section>
+
+<style>
+  .plist { padding: 80px 0 120px; }
+  .plist__empty { text-align: center; font-size: 18px; line-height: 29px; color: var(--color-body); padding: 40px 20px; }
+  .plist__inner { width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 60px; }
+  .post-date { font-size: 14px; line-height: 22px; text-transform: uppercase; letter-spacing: 1px; color: var(--color-text-secondary); }
+  .pfeat { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .pfeat__img, .pcard2__img { display: block; overflow: hidden; border-radius: 16px; background: var(--color-green-light); }
+  .pfeat__img { height: 420px; }
+  .pfeat__img img, .pcard2__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .pfeat:hover .pfeat__img img, .pcard2:hover .pcard2__img img { transform: scale(1.05); }
+  .pfeat__body { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .pfeat__title { font-family: var(--font-display); font-weight: 900; font-size: 48px; line-height: 54px; color: var(--color-title); }
+  .pfeat__excerpt, .pcard2__excerpt { font-size: 16px; line-height: 26px; color: var(--color-body); }
+  .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .pcard2 { display: flex; flex-direction: column; gap: 20px; }
+  .pcard2__img { height: 260px; }
+  .pcard2__body { display: flex; flex-direction: column; gap: 10px; }
+  .pcard2__title { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; color: var(--color-title); }
+  .pfeat__title a, .pcard2__title a { color: inherit; text-decoration: none; }
+  .pfeat__title a:hover, .pcard2__title a:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) { .pfeat__img img, .pcard2__img img { transition: none; } }
+  @media (max-width: 1023.98px) {
+    .plist { padding: 48px 0 80px; }
+    .plist__inner { width: 100%; padding: 0 20px; gap: 40px; }
+    .pfeat { grid-template-columns: 1fr; gap: 24px; }
+    .pfeat__img { height: 240px; }
+    .pfeat__title { font-size: 32px; line-height: 38px; }
+    .pgrid { grid-template-columns: 1fr; gap: 32px; }
+    .pcard2__img { height: 220px; }
+  }
+</style>

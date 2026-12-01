@@ -1,0 +1,40 @@
+---
+/** Single article / news post (EmDash "posts" collection). No Figma design; uses the site type scale. */
+import { PortableText } from 'emdash/ui';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EnquirySection from '../EnquirySection.astro';
+import type { Post } from '../../lib/cms';
+
+interface Props { post: Post; backHref: string; backLabel: string }
+const { post, backHref, backLabel } = Astro.props;
+const date = post.date?.toLocaleDateString('en-MY', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<BaseLayout title={`${post.title} — Today Ingredients`} description={post.excerpt} headerVariant="dark">
+  <article class="post bg-noise-light">
+    <div class="post__inner">
+      <a class="post__back" href={backHref}><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {backLabel}</a>
+      {date && <time class="post__date" datetime={post.date!.toISOString()}>{date}</time>}
+      <h1 class="post__title">{post.title}</h1>
+      {post.image && <img class="post__img" src={post.image} alt={post.imageAlt} />}
+      <div class="post__content"><PortableText value={post.content as never} /></div>
+    </div>
+  </article>
+  <EnquirySection figmaId="4172:2346" waveColor="noise-light" />
+</BaseLayout>
+
+<style>
+  .post { padding: 60px 0 120px; }
+  .post__inner { width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+  .post__back { display: inline-flex; gap: 8px; align-items: center; text-transform: uppercase; color: var(--color-primary-green); text-decoration: none; }
+  .post__date { font-size: 14px; line-height: 22px; text-transform: uppercase; letter-spacing: 1px; color: var(--color-text-secondary); }
+  .post__title { font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 72px; letter-spacing: -0.5px; color: var(--color-title); }
+  .post__img { width: 100%; height: auto; border-radius: 16px; }
+  .post__content { font-size: 18px; line-height: 29px; color: var(--color-body); }
+  .post__content :global(p + p), .post__content :global(* + h2), .post__content :global(* + h3) { margin-top: 1em; }
+  .post__content :global(h2) { font-family: var(--font-display); font-weight: 700; font-size: 36px; line-height: 41px; color: var(--color-title); }
+  .post__content :global(a) { color: var(--color-primary-green); }
+  @media (max-width: 1023.98px) {
+    .post__inner { width: 100%; padding: 0 20px; }
+    .post__title { font-size: 40px; line-height: 46px; }
+  }
+</style>

@@ -2,58 +2,51 @@
 /**
  * "Find the Right Breadcrumb for Your Application" — Figma 4030:1505 (1920 x 1082).
  * Annotation 4089:1955 (tab row): "Scroll Tabs for mobile View".
- * Only "By Texture Scale" has panel content in the design; the other three tabs
- * are shown as in Figma but disabled (no content to show).
+ * Tabs and cards come from the EmDash "oem_guides" collection (defaults in
+ * src/data/oem-guides.ts). Only "By Texture Scale" is designed; the other three tabs
+ * reuse its panel layout with placeholder content until the client content is added.
  */
 import { fig } from '../../lib/figma';
+import { getGuides } from '../../lib/cms';
 
-const tabs = [
-  { id: '4089:1945', label: 'By Texture Scale', panel: 'tex-texture', w: 161 },
-  { id: '4089:1947', label: 'By Color Profile', panel: null, w: 153 },
-  { id: '4089:1949', label: 'By Cooking Application', panel: null, w: 211 },
-  { id: '4089:1951', label: 'By Client Scale', panel: null, w: 149 },
-];
-const cards = [
-  { id: '4030:1512', title: 'Fine to Medium Breadcrumbs', img: '/images/oem/texture-fine-medium-breadcrumbs.png', alt: 'Bowl of fine golden breadcrumbs', text: 'Fine to medium breadcrumbs are suitable for dense and uniform coverage. They are often used for binding, coating patties, nuggets, processed meat products and foods that need a tight crust. These crumbs are useful when the final product requires full surface coverage and a compact coating rather than a flaky appearance.' },
-  { id: '4030:1519', title: 'Coarse Japanese-Style Breadcrumbs (Panko)', img: '/images/oem/texture-coarse-panko.png', alt: 'Bowl of coarse Japanese panko flakes', text: 'Coarse Japanese-style breadcrumbs create a lighter, airier and more textured coating. Their longer, jagged and needle-like shape helps create a crispier surface and a more premium visual finish. This style is suitable for seafood, katsu-style products, fast food, hotel menus, central kitchens and premium frozen food products.' },
-];
+const guides = await getGuides(Astro.locals);
 ---
 <section class="tex bg-noise-green" data-tabs {...fig('4030:1505')}>
   <img class="tex__wave" src="/images/oem/texture-top-wave.svg" alt="" width="1920" height="100" />
   <h2 class="tex__title" {...fig('4089:1956')}>Find the Right Breadcrumb for Your Application</h2>
   <div class="tex__tabs-scroll">
     <div class="tex__tabs" role="tablist" aria-label="Choose breadcrumbs by" {...fig('4089:1955')}>
-      {tabs.map((t, i) => (
+      {guides.map((g, i) => (
         <button
           type="button"
           role="tab"
           class="tex__tab"
           id={`tab-${i}`}
           aria-selected={i === 0 ? 'true' : 'false'}
-          aria-controls={t.panel ?? undefined}
-          aria-disabled={t.panel ? undefined : 'true'}
-          title={t.panel ? undefined : 'Content coming soon'}
+          aria-controls={`tex-${g.slug}`}
           tabindex={i === 0 ? 0 : -1}
-          style={`--tab-w:${t.w / 16}rem`}
-          {...fig(t.id)}
-        >{t.label}</button>
+          style={g.width ? `--tab-w:${g.width / 16}rem` : undefined}
+          {...(g.figma ? fig(g.figma) : {})}
+        >{g.tab}</button>
       ))}
     </div>
   </div>
-  <div class="tex__panel" id="tex-texture" role="tabpanel" aria-labelledby="tab-0" {...fig('4092:1963')}>
-    <h3 class="tex__panel-title" {...fig('4030:1509')}>Choose by Texture Scale:</h3>
-    <div class="tex__cards" {...fig('4030:1511')}>
-      {cards.map((c) => (
-        <article class="tex-card" {...fig(c.id)}>
-          <div class="tex-card__img"><img src={c.img} alt={c.alt} loading="lazy" /></div>
-          <div class="tex-card__text">
-            <h4 class="tex-card__title">{c.title}</h4>
-            <p class="tex-card__body">{c.text}</p>
-          </div>
-        </article>
-      ))}
+  {guides.map((g, i) => (
+    <div class="tex__panel" id={`tex-${g.slug}`} role="tabpanel" aria-labelledby={`tab-${i}`} hidden={i !== 0} {...(i === 0 ? fig('4092:1963') : {})}>
+      <h3 class="tex__panel-title" {...(i === 0 ? fig('4030:1509') : {})}>{g.panelTitle}</h3>
+      <div class="tex__cards" {...(i === 0 ? fig('4030:1511') : {})}>
+        {g.cards.map((c) => (
+          <article class="tex-card" {...(i === 0 && c.figma ? fig(c.figma) : {})}>
+            <div class="tex-card__img"><img src={c.image} alt={c.alt} loading="lazy" /></div>
+            <div class="tex-card__text">
+              <h4 class="tex-card__title">{c.title}</h4>
+              <p class="tex-card__body">{c.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
-  </div>
+  ))}
 </section>
 
 <script>
@@ -73,13 +66,17 @@ const cards = [
     background: var(--color-green-light-hover); color: var(--color-primary-green);
   }
   .tex__tab[aria-selected='true'] { background: var(--color-primary-green); color: var(--color-title-light); }
-  .tex__tab[aria-disabled='true'] { cursor: not-allowed; }
+  .tex__tab { cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+  .tex__tab:not([aria-selected='true']):hover { background: #fff; }
   .tex__tab:focus-visible { outline: 2px solid var(--color-orange-normal); outline-offset: 3px; }
 
   .tex__panel { position: absolute; left: 340px; top: 366px; width: 1240px; display: flex; flex-direction: column; gap: 30px; }
   .tex__panel[hidden] { display: none; }
   .tex__panel-title { font-family: var(--font-display); font-weight: 700; font-size: 36px; line-height: 41px; text-transform: capitalize; color: var(--color-body-light); }
   .tex__cards { display: flex; gap: 24px; align-items: stretch; }
+  .tex-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .tex-card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18); }
+  @media (prefers-reduced-motion: reduce) { .tex-card, .tex-card:hover { transition: none; transform: none; } }
   .tex-card { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; background: #fff; border: 1px solid #fff; border-radius: 16px; overflow: clip; }
   .tex-card__img { position: relative; height: 325px; border-radius: 16px; overflow: hidden; }
   .tex-card__img img { width: 100%; height: 100%; object-fit: cover; }

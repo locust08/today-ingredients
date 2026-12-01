@@ -1,0 +1,1016 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Today Ingredients",
+		"description": "Breadcrumb manufacturer website (subsidiary of Today Bakeries)."
+	},
+	"settings": {
+		"title": "Today Ingredients",
+		"tagline": "Malaysia’s First Breadcrumbs Manufacturer Since 1989"
+	},
+	"collections": [
+		{
+			"slug": "products",
+			"label": "Products",
+			"labelSingular": "Product",
+			"supports": [
+				"drafts",
+				"revisions",
+				"search",
+				"seo"
+			],
+			"urlPattern": "/products/{slug}",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Name",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "order",
+					"label": "Order (1 = first)",
+					"type": "integer"
+				},
+				{
+					"slug": "archive_name",
+					"label": "Name on the products page card (if different)",
+					"type": "string"
+				},
+				{
+					"slug": "tagline",
+					"label": "Tagline (homepage card and detail sub-title)",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "archive_text",
+					"label": "Products page card text",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "intro",
+					"label": "Detail intro (blank line between paragraphs)",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "main_image",
+					"label": "Detail main image (empty = design image)",
+					"type": "image"
+				},
+				{
+					"slug": "gallery",
+					"label": "Detail thumbnails",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "image",
+								"label": "Image",
+								"type": "image",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "card_image",
+					"label": "Products page card image (empty = design image)",
+					"type": "image"
+				},
+				{
+					"slug": "home_image",
+					"label": "Homepage highlight card image (empty = design image)",
+					"type": "image"
+				},
+				{
+					"slug": "related_image",
+					"label": "“Explore other coatings” card image",
+					"type": "image"
+				},
+				{
+					"slug": "specs",
+					"label": "Technical specification tabs",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "tab",
+								"label": "Tab label",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "heading",
+								"label": "Heading",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "body",
+								"label": "Text (blank line between paragraphs)",
+								"type": "text",
+								"required": true
+							},
+							{
+								"slug": "image",
+								"label": "Image",
+								"type": "image"
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"slug": "testimonials",
+			"label": "Testimonials",
+			"labelSingular": "Testimonial",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Name",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "order",
+					"label": "Order",
+					"type": "integer"
+				},
+				{
+					"slug": "quote",
+					"label": "Quote",
+					"type": "text",
+					"required": true
+				},
+				{
+					"slug": "role",
+					"label": "Role",
+					"type": "string"
+				},
+				{
+					"slug": "company",
+					"label": "Company",
+					"type": "string"
+				}
+			]
+		},
+		{
+			"slug": "posts",
+			"label": "Articles & News",
+			"labelSingular": "Post",
+			"supports": [
+				"drafts",
+				"revisions",
+				"search",
+				"seo",
+				"scheduling"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "kind",
+					"label": "Section",
+					"type": "select",
+					"required": true,
+					"validation": {
+						"options": [
+							"article",
+							"news"
+						]
+					}
+				},
+				{
+					"slug": "excerpt",
+					"label": "Excerpt",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Featured image",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		},
+		{
+			"slug": "oem_guides",
+			"label": "OEM application tabs",
+			"labelSingular": "OEM application tab",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Tab label",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "order",
+					"label": "Order",
+					"type": "integer"
+				},
+				{
+					"slug": "panel_title",
+					"label": "Panel heading",
+					"type": "string"
+				},
+				{
+					"slug": "cards",
+					"label": "Cards",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "title",
+								"label": "Title",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "text",
+								"label": "Text",
+								"type": "text",
+								"required": true
+							},
+							{
+								"slug": "image",
+								"label": "Image",
+								"type": "image"
+							}
+						]
+					}
+				}
+			]
+		}
+	],
+	"content": {
+		"products": [
+			{
+				"id": "product-uk-breadcrumbs",
+				"slug": "uk-breadcrumbs",
+				"status": "published",
+				"data": {
+					"title": "UK Breadcrumbs",
+					"order": 1,
+					"tagline": "Grainy, hard-textured breadcrumbs for frozen food and industrial coating applications.",
+					"archive_text": "Our UK breadcrumbs are grainy, firm and designed to hold up well in high volume production. Their harder texture makes them ideal for frozen applications, where durability and structure are essential. Food producers choose this style for snacks, coated frozen items and products that require a stable crumb that does not soften too quickly during processing.",
+					"intro": "UK breadcrumbs are designed for applications that require a firm, grainy and durable coating. Their harder texture makes them suitable for frozen food products that go through coating, freezing, packing, transport and final cooking before reaching the end customer.\n\nThis breadcrumb style is especially useful for food manufacturers that need stable coating coverage and a more compact bite. It supports commercial production where consistency matters across every batch.",
+					"main_image": {
+						"$media": {
+							"file": "../public/images/home/product-uk-breadcrumbs.png",
+							"alt": "UK Breadcrumbs"
+						}
+					},
+					"gallery": [
+						{
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/crumbs-orange-fine.jpg",
+									"alt": "Close-up of the breadcrumbs"
+								}
+							}
+						},
+						{
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/coated-prawns-colour-range.jpg",
+									"alt": "Prawns coated in different breadcrumb colours"
+								}
+							}
+						},
+						{
+							"image": {
+								"$media": {
+									"file": "../public/images/products/uk-breadcrumbs-card.png",
+									"alt": "UK Breadcrumbs"
+								}
+							}
+						}
+					],
+					"card_image": {
+						"$media": {
+							"file": "../public/images/products/uk-breadcrumbs-card.png",
+							"alt": "UK Breadcrumbs"
+						}
+					},
+					"home_image": {
+						"$media": {
+							"file": "../public/images/home/product-uk-breadcrumbs.png",
+							"alt": "Breaded chicken cutlet with salad"
+						}
+					},
+					"related_image": {
+						"$media": {
+							"file": "../public/images/product-detail/related-uk-breadcrumbs.png",
+							"alt": "UK Breadcrumbs"
+						}
+					},
+					"specs": [
+						{
+							"tab": "Product Description",
+							"heading": "Firm Coating for Commercial Food Production",
+							"body": "UK breadcrumbs provide a dense and grainy texture that creates a firm coating layer on food products. They are a practical choice for frozen food manufacturers because the crumbs can hold well during processing and handling.\n\nTheir harder texture helps create structure around the product surface. This is useful for items that need a strong outer layer before freezing or frying, such as coated meat, seafood, snacks and processed frozen foods.",
+							"image": {
+								"$media": {
+									"file": "../public/images/products/uk-breadcrumbs-card.png",
+									"alt": "Firm Coating for Commercial Food Production"
+								}
+							}
+						},
+						{
+							"tab": "Flake Size & Needle Shape",
+							"heading": "Grainy and Compact Texture",
+							"body": "UK breadcrumbs sit on the firmer side of the texture scale. Compared with Japanese-style panko, they are less airy and less needle-like, giving a more compact and controlled coating.\n\nThis makes them suitable for products that require even coverage rather than a highly flaky or spiky appearance. They are ideal when the goal is a firm, traditional breadcrumb finish.",
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/crumbs-orange-fine.jpg",
+									"alt": "Grainy and Compact Texture"
+								}
+							}
+						},
+						{
+							"tab": "Colour Profile",
+							"heading": "Consistent Colour Options for Industrial Use",
+							"body": "UK breadcrumbs can be supplied in colour profiles suitable for different product requirements, such as white, pale, golden or orange tones, depending on the formulation available. Lighter colours are useful when manufacturers want a more natural finish after frying or baking.\n\nWarmer golden or orange tones can help processed foods look more appetising after cooking. This is especially helpful for frozen food products where colour consistency is important across large production batches.",
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/coated-prawns-colour-range.jpg",
+									"alt": "Consistent Colour Options for Industrial Use"
+								}
+							}
+						},
+						{
+							"tab": "Cooking Application",
+							"heading": "Best for Frozen Food Stability",
+							"body": "UK breadcrumbs are suitable for frozen foods that need a strong coating before and after storage. They help provide surface coverage, coating structure and a firmer bite.\n\nThey can be used for frozen snacks, fish products, meat products, poultry items, patties, croquettes and other coated foods. The harder texture makes them useful for products that need to survive handling and freezing without losing too much coating integrity.\n\nFor recipe and product development, UK breadcrumbs work well when the target is a dense coating, firm crust and stable industrial finish.",
+							"image": {
+								"$media": {
+									"file": "../public/images/home/product-uk-breadcrumbs.png",
+									"alt": "Best for Frozen Food Stability"
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"id": "product-harder-breadcrumbs",
+				"slug": "harder-breadcrumbs",
+				"status": "published",
+				"data": {
+					"title": "Harder Breadcrumbs",
+					"order": 2,
+					"tagline": "Firm breadcrumbs for frozen food, poultry and meat product applications.",
+					"archive_text": "This variation offers a slightly softer bite than UK breadcrumbs while maintaining good strength during coating and frying. It performs well in poultry and meat applications, giving a consistent finish that suits large processing plants and quick service kitchens. A reliable choice for manufacturers who need texture without excessive hardness.",
+					"intro": "Harder breadcrumbs are made for food products that require a strong coating texture, while still being slightly softer than UK breadcrumbs. They are commonly used for frozen food, poultry and meat products where coating performance and bite are both important.\n\nThis category is suitable for manufacturers that want a durable breadcrumb coating without the extra hardness of UK breadcrumbs.",
+					"main_image": {
+						"$media": {
+							"file": "../public/images/home/product-harder-breadcrumbs.png",
+							"alt": "Harder Breadcrumbs"
+						}
+					},
+					"gallery": [
+						{
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/crumbs-golden.jpg",
+									"alt": "Close-up of the breadcrumbs"
+								}
+							}
+						},
+						{
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/coated-prawns-colour-range.jpg",
+									"alt": "Prawns coated in different breadcrumb colours"
+								}
+							}
+						},
+						{
+							"image": {
+								"$media": {
+									"file": "../public/images/products/harder-breadcrumbs-card.png",
+									"alt": "Harder Breadcrumbs"
+								}
+							}
+						}
+					],
+					"card_image": {
+						"$media": {
+							"file": "../public/images/products/harder-breadcrumbs-card.png",
+							"alt": "Harder Breadcrumbs"
+						}
+					},
+					"home_image": {
+						"$media": {
+							"file": "../public/images/home/product-harder-breadcrumbs.png",
+							"alt": "Crumbed fish fillets with ketchup"
+						}
+					},
+					"related_image": {
+						"$media": {
+							"file": "../public/images/product-detail/related-harder-breadcrumbs.png",
+							"alt": "Harder Breadcrumbs"
+						}
+					},
+					"specs": [
+						{
+							"tab": "Product Description",
+							"heading": "Strong Texture With Better Bite Balance",
+							"body": "Harder breadcrumbs provide a firm coating structure that supports commercial food processing. Compared with UK breadcrumbs, they offer a slightly softer eating texture while still maintaining the strength needed for coated frozen products.\n\nThey are a practical choice for poultry and meat applications because they help create a consistent coating surface. Their texture supports everyday production needs where the final product must look good, hold well and deliver a satisfying bite.",
+							"image": {
+								"$media": {
+									"file": "../public/images/products/harder-breadcrumbs-card.png",
+									"alt": "Strong Texture With Better Bite Balance"
+								}
+							}
+						},
+						{
+							"tab": "Flake Size & Needle Shape",
+							"heading": "Firm and Controlled Crumb Structure",
+							"body": "Harder breadcrumbs have a compact crumb structure with a firm texture. They are not as long or airy as Japanese-style breadcrumbs, which makes them suitable for products that need more controlled coverage.\n\nThe texture is ideal for food manufacturers that want a stronger coating layer, but still need a slightly softer mouthfeel compared with the hardest breadcrumb types.",
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/crumbs-golden.jpg",
+									"alt": "Firm and Controlled Crumb Structure"
+								}
+							}
+						},
+						{
+							"tab": "Colour Profile",
+							"heading": "Colour Options for Meat, Poultry and Frozen Foods",
+							"body": "Harder breadcrumbs may be used in lighter or warmer colour profiles depending on the desired final product appearance. White or pale crumbs can give a more natural coating base, while golden or orange tones can create a more cooked and appetising look.\n\nFor poultry and meat products, colour consistency is especially important because buyers often judge the product by its final fried or baked appearance. A suitable colour profile helps the finished product look more uniform across batches.",
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/coated-prawns-colour-range.jpg",
+									"alt": "Colour Options for Meat, Poultry and Frozen Foods"
+								}
+							}
+						},
+						{
+							"tab": "Cooking Application",
+							"heading": "Suitable for Poultry, Meat and Frozen Food Production",
+							"body": "Harder breadcrumbs are suitable for coated chicken products, meat patties, nuggets, cutlets, frozen snacks and similar processed foods. Their firm texture helps create a strong coating that supports handling during production.\n\nThey are especially useful when a product needs more coating strength than medium breadcrumbs can provide, but does not require the very hard bite of UK breadcrumbs.\n\nIn product development, this category is useful for creating foods with a firm crust, reliable coverage and balanced texture after frying, baking or reheating.",
+							"image": {
+								"$media": {
+									"file": "../public/images/home/product-harder-breadcrumbs.png",
+									"alt": "Suitable for Poultry, Meat and Frozen Food Production"
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"id": "product-medium-hard-breadcrumbs",
+				"slug": "medium-hard-breadcrumbs",
+				"status": "published",
+				"data": {
+					"title": "Medium Hard Breadcrumbs",
+					"order": 3,
+					"tagline": "Balanced breadcrumbs for fast food, Western food and marine product applications.",
+					"archive_text": "Medium hard breadcrumbs provide a balanced texture that works across a wide mix of applications. Slimmer in shape and less firm, they deliver good coverage for fast food, Western dishes and marine products. This style is popular among both Horeca chefs and OEM producers seeking flexibility without compromising on appearance.",
+					"intro": "Medium hard breadcrumbs are slightly slim in shape and less hard in texture. They offer a balanced coating option for food businesses that need good coverage, pleasant bite and flexible application across different product types.\n\nThis breadcrumb category is suitable for fast food, Western food and marine products where texture should be noticeable but not too hard.",
+					"main_image": {
+						"$media": {
+							"file": "../public/images/home/product-medium-hard-breadcrumbs-1.png",
+							"alt": "Medium Hard Breadcrumbs"
+						}
+					},
+					"gallery": [
+						{
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/crumbs-light-orange-flakes.jpg",
+									"alt": "Close-up of the breadcrumbs"
+								}
+							}
+						},
+						{
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/coated-prawns-colour-range.jpg",
+									"alt": "Prawns coated in different breadcrumb colours"
+								}
+							}
+						},
+						{
+							"image": {
+								"$media": {
+									"file": "../public/images/products/medium-hard-breadcrumbs-card.png",
+									"alt": "Medium Hard Breadcrumbs"
+								}
+							}
+						}
+					],
+					"card_image": {
+						"$media": {
+							"file": "../public/images/products/medium-hard-breadcrumbs-card.png",
+							"alt": "Medium Hard Breadcrumbs"
+						}
+					},
+					"related_image": {
+						"$media": {
+							"file": "../public/images/product-detail/related-medium-hard-breadcrumbs.png",
+							"alt": "Medium Hard Breadcrumbs"
+						}
+					},
+					"specs": [
+						{
+							"tab": "Product Description",
+							"heading": "A Versatile Coating for Everyday Food Production",
+							"body": "Medium hard breadcrumbs are designed for businesses that need a practical middle ground between hard industrial crumbs and lighter Japanese-style breadcrumbs. They provide a coating that is firm enough for commercial use, while still offering a more comfortable bite.\n\nTheir slightly slim shape gives the finished product a cleaner and more textured surface. This makes them suitable for a wide range of food applications, from quick-service menu items to processed seafood and Western-style coated foods.",
+							"image": {
+								"$media": {
+									"file": "../public/images/products/medium-hard-breadcrumbs-card.png",
+									"alt": "A Versatile Coating for Everyday Food Production"
+								}
+							}
+						},
+						{
+							"tab": "Flake Size & Needle Shape",
+							"heading": "Slightly Slim With Moderate Texture",
+							"body": "Medium hard breadcrumbs have a slightly slimmer shape compared with more compact industrial crumbs. They are less hard than UK and harder breadcrumbs, making them suitable for products that need a more balanced eating experience.\n\nOn the texture scale, they sit between dense crumbs and Japanese-style flakes. This gives manufacturers flexibility when developing products that need both coating coverage and a pleasant crisp texture.",
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/crumbs-light-orange-flakes.jpg",
+									"alt": "Slightly Slim With Moderate Texture"
+								}
+							}
+						},
+						{
+							"tab": "Colour Profile",
+							"heading": "Flexible Colours for Foodservice and Manufacturing",
+							"body": "Medium hard breadcrumbs can support different visual requirements, from lighter colour profiles to warmer golden or orange finishes. Lighter crumbs can be used for products where a natural post-cooking colour is preferred.\n\nGolden and orange profiles can help create a stronger visual impact, especially for fast food and frozen products. This helps the final product appear crisp, appetising and consistent after frying, baking or reheating.",
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/coated-prawns-colour-range.jpg",
+									"alt": "Flexible Colours for Foodservice and Manufacturing"
+								}
+							}
+						},
+						{
+							"tab": "Cooking Application",
+							"heading": "Ideal for Fast Food, Western Food and Marine Products",
+							"body": "Medium hard breadcrumbs work well for coated fish, seafood portions, chicken products, Western-style cutlets, fried snacks and fast food items. Their balanced texture helps create a crisp coating without becoming overly hard.\n\nThey are useful for products that need a good surface finish and reliable bite across different cooking methods. For manufacturers and central kitchens, this makes them a flexible choice for menu development and product production.\n\nThis variation is especially helpful when the product needs more texture than a fine crumb, but less sharpness than a long Japanese-style panko.",
+							"image": {
+								"$media": {
+									"file": "../public/images/home/product-medium-hard-breadcrumbs-1.png",
+									"alt": "Ideal for Fast Food, Western Food and Marine Products"
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"id": "product-japanese-medium-breadcrumbs",
+				"slug": "japanese-medium-breadcrumbs",
+				"status": "published",
+				"data": {
+					"title": "Japanese Medium Breadcrumbs",
+					"order": 4,
+					"tagline": "Medium Japanese-style breadcrumbs for fast food, Western food and marine products.",
+					"archive_text": "Japanese medium crumbs offer a light, slim texture that delivers a crisp finish while remaining easy to handle in production lines. They suit restaurants and manufacturers creating fried items that need even coverage and a clean, consistent look.",
+					"intro": "Japanese medium breadcrumbs are designed for applications that need a lighter, more textured coating than standard industrial crumbs, but with a more controlled shape than long Japanese-style panko. They are slightly slim in shape and have a less hard texture.\n\nThis makes them suitable for food manufacturers, restaurants, central kitchens and seafood processors that want a Japanese-inspired coating with practical production performance.",
+					"home_image": {
+						"$media": {
+							"file": "../public/images/home/product-japanese-medium-breadcrumbs.png",
+							"alt": "Breaded prawns with Japanese medium crumbs"
+						}
+					},
+					"related_image": {
+						"$media": {
+							"file": "../public/images/home/product-japanese-medium-breadcrumbs.png",
+							"alt": "Japanese Medium Breadcrumbs"
+						}
+					},
+					"specs": [
+						{
+							"tab": "Product Description",
+							"heading": "A Japanese-Style Texture With Practical Versatility",
+							"body": "Japanese medium breadcrumbs offer a balanced Japanese-style coating that works across fast food, Western food and marine product applications. They help create a more textured and attractive surface while maintaining practical handling during food preparation and production.\n\nCompared with denser breadcrumbs, this category gives a lighter coating effect. Compared with longer Japanese-style breadcrumbs, it offers a more moderate finish that can be easier to apply across different product shapes.",
+							"image": {
+								"$media": {
+									"file": "../public/images/product-detail/specs-product-description.png",
+									"alt": "A Japanese-Style Texture With Practical Versatility"
+								}
+							}
+						},
+						{
+							"tab": "Flake Size & Needle Shape",
+							"heading": "Medium Flake Profile With a Slightly Slim Shape",
+							"body": "Japanese medium breadcrumbs have a slightly slim profile with moderate flake structure. They are less dense than standard industrial crumbs and less long than full Japanese-style panko.\n\nThis makes them suitable for buyers who want a textured coating without an overly coarse or spiky appearance. They provide a balanced surface that works well for both foodservice presentation and commercial food production.",
+							"image": {
+								"$media": {
+									"file": "../public/images/product-detail/specs-flake-size.png",
+									"alt": "Medium Flake Profile With a Slightly Slim Shape"
+								}
+							}
+						},
+						{
+							"tab": "Colour Profile",
+							"heading": "Clean and Appetising Coating Finishes",
+							"body": "Japanese medium breadcrumbs can be used in colour profiles that support different final product styles. White or pale tones are suitable for a cleaner, more natural Japanese-style appearance after cooking.\n\nGolden or warmer tones can be used when the finished product needs to look more cooked, crisp and appetising with shorter preparation time. This is useful for fast food, frozen seafood and central kitchen applications.",
+							"image": {
+								"$media": {
+									"file": "../public/images/product-detail/specs-colour-profile.png",
+									"alt": "Clean and Appetising Coating Finishes"
+								}
+							}
+						},
+						{
+							"tab": "Cooking Application",
+							"heading": "Suitable for Fast Food, Western Food and Seafood",
+							"body": "Japanese medium breadcrumbs can be used for seafood products, fried fish, prawns, chicken cutlets, Western-style fried items, fast food products and central kitchen recipes. Their texture gives the product a crisp coating while keeping the appearance clean and balanced.\n\nThey are especially suitable when a business wants a Japanese-style crumb effect without using a very long or coarse panko. This makes them a flexible option for both local menus and export-oriented products.\n\nFor recipe ideas, they can be used in coated fish fillets, prawn cutlets, crispy chicken portions, seafood bites, croquettes and Japanese-inspired fried foods.",
+							"image": {
+								"$media": {
+									"file": "../public/images/product-detail/specs-cooking-application.png",
+									"alt": "Suitable for Fast Food, Western Food and Seafood"
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"id": "product-japanese-style-breadcrumbs",
+				"slug": "japanese-style-breadcrumbs",
+				"status": "published",
+				"data": {
+					"title": "Japanese Style Breadcrumbs",
+					"order": 5,
+					"archive_name": "Japanese Style Breadcrumbs (Panko)",
+					"tagline": "Slim, long Japanese-style breadcrumbs for crisp, light and premium coatings.",
+					"archive_text": "Our full Japanese style panko features long, slim flakes that create a signature crunch and attractive golden finish. Softer in texture than standard crumbs yet crisp after frying, panko is preferred for seafood, tempura style dishes and premium coated products. This style is widely used by Horeca operators and export manufacturers seeking a high quality, authentic panko result.",
+					"intro": "Japanese style breadcrumbs, also commonly known as panko-style breadcrumbs, are slim and long in shape with a slightly softer texture. They are suitable for marine products and other applications that need a lighter, crispier and more attractive coating.\n\nThis breadcrumb style is ideal for businesses that want a premium fried-food appearance with a more open, flaky texture.",
+					"main_image": {
+						"$media": {
+							"file": "../public/images/home/product-japanese-style-breadcrumbs.png",
+							"alt": "Japanese Style Breadcrumbs"
+						}
+					},
+					"gallery": [
+						{
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/crumbs-white-panko.jpg",
+									"alt": "Close-up of the breadcrumbs"
+								}
+							}
+						},
+						{
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/coated-prawns-colour-range.jpg",
+									"alt": "Prawns coated in different breadcrumb colours"
+								}
+							}
+						},
+						{
+							"image": {
+								"$media": {
+									"file": "../public/images/products/japanese-panko-card.png",
+									"alt": "Japanese Style Breadcrumbs (Panko)"
+								}
+							}
+						},
+						{
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/tastie-1kg-panko-pack.png",
+									"alt": "Tastie Panko breadcrumbs 1kg pack"
+								}
+							}
+						}
+					],
+					"card_image": {
+						"$media": {
+							"file": "../public/images/products/japanese-panko-card.png",
+							"alt": "Japanese Style Breadcrumbs"
+						}
+					},
+					"home_image": {
+						"$media": {
+							"file": "../public/images/home/product-japanese-style-breadcrumbs.png",
+							"alt": "Panko-coated ebi fry"
+						}
+					},
+					"related_image": {
+						"$media": {
+							"file": "../public/images/product-detail/related-japanese-style-breadcrumbs.png",
+							"alt": "Japanese Style Breadcrumbs"
+						}
+					},
+					"specs": [
+						{
+							"tab": "Product Description",
+							"heading": "Light, Flaky and Visually Appealing",
+							"body": "Japanese style breadcrumbs are known for their longer and slimmer crumb shape. This creates a more textured surface compared with traditional dense breadcrumbs.\n\nWhen applied properly, they help create a crispy coating with a lighter bite. Their shape gives the final product a more premium appearance, making them especially suitable for seafood, Japanese-style dishes and foodservice presentation.",
+							"image": {
+								"$media": {
+									"file": "../public/images/products/japanese-panko-card.png",
+									"alt": "Light, Flaky and Visually Appealing"
+								}
+							}
+						},
+						{
+							"tab": "Flake Size & Needle Shape",
+							"heading": "Slim and Long for a Signature Panko-Style Crunch",
+							"body": "Japanese style breadcrumbs sit on the lighter and more elongated side of the texture scale. Their slim and long shape helps create the signature flaky coating associated with Japanese-style fried foods.\n\nCompared with compact breadcrumbs, they create a more open surface texture. This helps the coating feel lighter and gives the product a crisp, attractive finish.",
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/crumbs-white-panko.jpg",
+									"alt": "Slim and Long for a Signature Panko-Style Crunch"
+								}
+							}
+						},
+						{
+							"tab": "Colour Profile",
+							"heading": "From Natural White to Appetising Golden Finishes",
+							"body": "Japanese style breadcrumbs can support different colour profiles depending on product needs. White or pale breadcrumbs are often suitable for Japanese-style applications where the product develops a natural golden finish during cooking.\n\nGolden or warmer colour profiles can be used when a more consistent cooked appearance is needed. This is useful for food manufacturers and central kitchens that want the final product to look appetising after frying, air-frying, baking or reheating.\n\nProduct images can be placed here to show colour differences clearly.",
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/coated-prawns-colour-range.jpg",
+									"alt": "From Natural White to Appetising Golden Finishes"
+								}
+							}
+						},
+						{
+							"tab": "Cooking Application",
+							"heading": "Ideal for Seafood, Katsu-Style Foods and Premium Coatings",
+							"body": "Japanese style breadcrumbs are suitable for fish, prawns, seafood cutlets, katsu-style chicken, croquettes and other products that need a light, crispy coating. Their longer shape helps create a flaky, premium-looking surface.\n\nThis variation is especially useful when appearance matters as much as texture. It can help foodservice operators and manufacturers create products that look more handcrafted, crispy and appetising.\n\nFor recipe ideas, Japanese style breadcrumbs can be used for tempura-style prawns, fish fillets, chicken katsu, seafood patties, vegetable croquettes and premium fried snacks.",
+							"image": {
+								"$media": {
+									"file": "../public/images/home/product-japanese-style-breadcrumbs.png",
+									"alt": "Ideal for Seafood, Katsu-Style Foods and Premium Coatings"
+								}
+							}
+						}
+					]
+				}
+			}
+		],
+		"testimonials": [
+			{
+				"id": "testimonial-1",
+				"slug": "chef-kenji-wong",
+				"status": "published",
+				"data": {
+					"title": "Chef Kenji Wong",
+					"order": 1,
+					"quote": "We swapped our imported Japanese panko to Today Ingredients three years ago. The crispness holds up much longer in the delivery container, and we’ve reduced oil absorption costs significantly.",
+					"role": "Culinary Director",
+					"company": "Katsu-Ya Restaurant Group, KL"
+				}
+			},
+			{
+				"id": "testimonial-2",
+				"slug": "hj-ahmad-ridzuan",
+				"status": "published",
+				"data": {
+					"title": "Hj. Ahmad Ridzuan",
+					"order": 2,
+					"quote": "For high-volume chicken nugget processing, batch uniformity is critical. Today Ingredients consistently hits the exact moisture and particle size specs we require. Zero line blockages in 18 months.",
+					"role": "Plant Manager",
+					"company": "Dinar Food Processing Sdn Bhd"
+				}
+			},
+			{
+				"id": "testimonial-3",
+				"slug": "linus-sterling",
+				"status": "published",
+				"data": {
+					"title": "Linus Sterling",
+					"order": 3,
+					"quote": "Their export logistics support is fantastic. Navigating customs with Halal compliance documentation is complex, but their regulatory team manages everything seamlessly for our Southeast Asian distribution.",
+					"role": "Supply Chain Director",
+					"company": "Indo-Asean Food Import Ltd"
+				}
+			}
+		],
+		"oem_guides": [
+			{
+				"id": "oem-guide-texture-scale",
+				"slug": "texture-scale",
+				"status": "published",
+				"data": {
+					"title": "By Texture Scale",
+					"order": 1,
+					"panel_title": "Choose by Texture Scale:",
+					"cards": [
+						{
+							"title": "Fine to Medium Breadcrumbs",
+							"text": "Fine to medium breadcrumbs are suitable for dense and uniform coverage. They are often used for binding, coating patties, nuggets, processed meat products and foods that need a tight crust. These crumbs are useful when the final product requires full surface coverage and a compact coating rather than a flaky appearance.",
+							"image": {
+								"$media": {
+									"file": "../public/images/oem/texture-fine-medium-breadcrumbs.png",
+									"alt": "Bowl of fine golden breadcrumbs"
+								}
+							}
+						},
+						{
+							"title": "Coarse Japanese-Style Breadcrumbs (Panko)",
+							"text": "Coarse Japanese-style breadcrumbs create a lighter, airier and more textured coating. Their longer, jagged and needle-like shape helps create a crispier surface and a more premium visual finish. This style is suitable for seafood, katsu-style products, fast food, hotel menus, central kitchens and premium frozen food products.",
+							"image": {
+								"$media": {
+									"file": "../public/images/oem/texture-coarse-panko.png",
+									"alt": "Bowl of coarse Japanese panko flakes"
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"id": "oem-guide-color-profile",
+				"slug": "color-profile",
+				"status": "published",
+				"data": {
+					"title": "By Color Profile",
+					"order": 2,
+					"panel_title": "Choose by Colour Profile:",
+					"cards": [
+						{
+							"title": "Pure White Breadcrumbs",
+							"text": "White breadcrumbs are suitable for products that need a clean, natural coating appearance. They are often used for seafood, katsu-style items and products where the final colour should develop naturally during cooking.",
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/crumbs-white-panko.jpg",
+									"alt": "Spoon of white panko breadcrumbs"
+								}
+							}
+						},
+						{
+							"title": "Golden, Orange or Red Breadcrumbs",
+							"text": "Pre-coloured breadcrumbs help manufacturers create a more consistent golden or appetising finish. This is useful for industrial frozen foods such as nuggets, fish fingers, croquettes and other processed foods that need to look appealing after frying, air-frying, baking or reheating.",
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/crumbs-golden-orange-mix.jpg",
+									"alt": "Spoon of golden and orange breadcrumbs"
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"id": "oem-guide-cooking-application",
+				"slug": "cooking-application",
+				"status": "published",
+				"data": {
+					"title": "By Cooking Application",
+					"order": 3,
+					"panel_title": "Choose by Cooking Application:",
+					"cards": [
+						{
+							"title": "Deep-Fry Applications",
+							"text": "For deep-fried foods, breadcrumbs must create a crisp outer layer while supporting a juicy interior. The right crumb selection can help the finished product achieve a satisfying crunch without feeling too heavy.",
+							"image": {
+								"$media": {
+									"file": "../public/images/product-detail/specs-cooking-application.png",
+									"alt": "Deep-fried breaded food"
+								}
+							}
+						},
+						{
+							"title": "Air-Fry and Oven-Baked Applications",
+							"text": "Some products need breadcrumbs that can brown well and stay crisp even when not fully submerged in oil. This is especially important for modern frozen food products designed for air-fryers, ovens and reheating.",
+							"image": {
+								"$media": {
+									"file": "../public/images/home/product-uk-breadcrumbs.png",
+									"alt": "Breaded cutlet"
+								}
+							}
+						},
+						{
+							"title": "Frozen-to-Fry Stability",
+							"text": "For mass commercial production, breadcrumbs need to maintain coating integrity through freezing, packing, transport and cooking. This is important for frozen snacks, coated seafood, poultry products and export-ready food items.",
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/coated-prawns-colour-range.jpg",
+									"alt": "Prawns coated in different breadcrumbs"
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"id": "oem-guide-client-scale",
+				"slug": "client-scale",
+				"status": "published",
+				"data": {
+					"title": "By Client Scale",
+					"order": 4,
+					"panel_title": "Choose by Client Scale:",
+					"cards": [
+						{
+							"title": "Foodservice and Central Kitchens",
+							"text": "For hotels, restaurants, cafés, caterers and central kitchens, breadcrumbs should be convenient to store, easy to use and consistent across daily preparation. Smaller pack formats can support freshness and operational control.",
+							"image": {
+								"$media": {
+									"file": "../public/images/photos/tastie-1kg-panko-pack.png",
+									"alt": "Tastie Panko breadcrumbs 1kg pack"
+								}
+							}
+						},
+						{
+							"title": "Industrial and OEM Bulk Supply",
+							"text": "For large-scale manufacturers, breadcrumbs must support recurring production volume, batch consistency and cost control. Bulk formats such as 10kg or 25kg bags can be used for industrial production and automated food processing environments, depending on availability and requirement.",
+							"image": {
+								"$media": {
+									"file": "../public/images/oem/suitable-food-manufacturers.png",
+									"alt": "Food production line"
+								}
+							}
+						}
+					]
+				}
+			}
+		],
+		"posts": [
+			{
+				"id": "post-sample-article",
+				"slug": "choosing-breadcrumbs-for-frozen-food",
+				"status": "draft",
+				"data": {
+					"title": "Sample article: choosing breadcrumbs for frozen food",
+					"kind": "article",
+					"excerpt": "Sample draft. Replace with a real article before publishing.",
+					"featured_image": {
+						"$media": {
+							"file": "../public/images/home/product-uk-breadcrumbs.png",
+							"alt": "Breaded chicken cutlet"
+						}
+					},
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Sample draft. Replace with a real article before publishing."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "post-sample-news",
+				"slug": "sample-news-update",
+				"status": "draft",
+				"data": {
+					"title": "Sample news: trade show update",
+					"kind": "news",
+					"excerpt": "Sample draft. Replace with a real news item before publishing.",
+					"featured_image": {
+						"$media": {
+							"file": "../public/images/oem/bulk-logistics-photo-1.png",
+							"alt": "Bulk logistics"
+						}
+					},
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Sample draft. Replace with a real news item before publishing."
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}
