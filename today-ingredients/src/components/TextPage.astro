@@ -1,0 +1,22 @@
+---
+/**
+ * Layout for text pages that have no Figma frame (Services, Terms & Conditions, linked from the
+ * footer bottom bar 4011:1868, whose annotation on Figma 2010:722 says "generate the content for
+ * these 2 pages"). Same page hero as the other inner pages, then a readable text column.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+
+interface Props { pageTitle: string; description: string; heading: string; lead: string; image: string; wave: string }
+const p = Astro.props;
+---
+<BaseLayout title={p.pageTitle} description={p.description} headerVariant="dark">
+  <PageHero title={p.heading} image={p.image} waveSrc={p.wave} waveFill="noise-light" contentLeft={160} contentTop={360} contentWidth={800} contentGap={30}>
+    <p class="text-page__lead">{p.lead}</p>
+  </PageHero>
+  <slot />
+</BaseLayout>
+
+<style>
+  .text-page__lead { align-self: stretch; font-size: 18px; line-height: 29px; color: var(--color-body-light); }
+</style>

@@ -1,9 +1,11 @@
 ---
 import HeroOnlyPage from '../../components/HeroOnlyPage.astro';
-import PostList from '../../components/posts/PostList.astro';
+import PostArchive from '../../components/posts/PostArchive.astro';
+import { pageFromQuery } from '../../lib/paginate';
 import { getPosts } from '../../lib/cms';
 
 const posts = await getPosts('article', Astro.locals);
+const page = pageFromQuery(Astro.url.searchParams.get('page'));
 ---
 <HeroOnlyPage
   pageTitle="Articles — Today Ingredients"
@@ -17,5 +19,5 @@ const posts = await getPosts('article', Astro.locals);
   leadFigmaId="4263:2893"
   contentFigmaId="4263:2889"
 >
-  <PostList posts={posts} base="/articles" empty="New articles are coming soon." />
+  <PostArchive posts={posts} kind="article" page={page} />
 </HeroOnlyPage>

@@ -1,0 +1,144 @@
+---
+/**
+ * Services — no Figma frame. Linked from the footer bottom bar (4011:1868); its annotation on
+ * Figma 2010:722 says "generate the content for these 2 pages". The copy summarises services the
+ * site already describes (About, OEM and product pages); it adds no new claims.
+ */
+import TextPage from '../components/TextPage.astro';
+import EnquirySection from '../components/EnquirySection.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+import { routes } from '../data/nav';
+
+const services = [
+  {
+    icon: 'wheat-awn',
+    title: 'Breadcrumb Supply',
+    text: 'Industrial breadcrumbs and Japanese-style panko under the Tastie brand: UK, Harder, Medium Hard, Japanese Medium and Japanese Style breadcrumbs, in a range of textures and colours.',
+    link: { href: routes.products, label: 'View Products' },
+  },
+  {
+    icon: 'industry',
+    title: 'OEM Breadcrumb Manufacturing',
+    text: 'Breadcrumbs made for your product and process, with requirements for crumb size, flake shape, colour, crispiness, coating coverage, cooking method and production scale, including automated battering and breading lines.',
+    link: { href: routes.oem, label: 'OEM Solutions' },
+  },
+  {
+    icon: 'flask',
+    title: 'R&D and Product Development',
+    text: 'From application brief to commercial production: consultation, sample formulation, pilot testing in your production environment, and commercial scaling with consistent, stable quality.',
+    link: { href: `${routes.oem}#rd`, label: 'Our R&D Process' },
+  },
+  {
+    icon: 'truck-fast',
+    title: 'Bulk Supply and Export',
+    text: 'Stable supply for monthly or recurring production. We discuss volume, product specifications, packaging formats and delivery, and work with importers and distributors on export supply for their market.',
+    link: { href: routes.contact, label: 'Discuss Your Volume' },
+  },
+];
+
+const steps = [
+  { title: 'Consultation', text: 'We learn about your food product, target market, coating process, preferred texture, colour profile, cooking method and volume.' },
+  { title: 'Sample Formulation', text: 'We recommend a suitable breadcrumb type or discuss a custom formulation for testing.' },
+  { title: 'Pilot Testing', text: 'Your team tests the breadcrumb in your production: battering, breading, freezing, frying, baking, air-frying or reheating.' },
+  { title: 'Commercial Scaling', text: 'Once the product meets your requirements, we support regular supply for commercial production.' },
+];
+---
+<TextPage
+  pageTitle="Services — Today Ingredients"
+  description="Breadcrumb supply, OEM manufacturing, R&D support and bulk export supply from Malaysia’s first breadcrumbs manufacturer."
+  heading="Our Services"
+  lead="Breadcrumb supply, OEM manufacturing, R&D support and bulk export supply for food manufacturers, Horeca operators, importers and distributors."
+  image="/images/oem/hero-bg.png"
+  wave="/images/contact-us/hero-bottom-wave.svg"
+>
+  <section class="svc bg-noise-light">
+    <div class="svc__inner">
+      <header class="svc__head" data-reveal="stagger">
+        <Badge tone="green" size="h6">What We Do</Badge>
+        <h2 class="svc__title">Breadcrumb Solutions Since 1989</h2>
+        <p class="svc__intro">Today Ingredients is Malaysia’s first breadcrumbs manufacturer, established in 1989. We are Halal and ISO 22000 certified, and supply customers across Malaysia and in export markets.</p>
+      </header>
+
+      <ul class="svc__grid" data-reveal="stagger">
+        {services.map((s) => (
+          <li class="svc-card">
+            <span class="svc-card__icon" aria-hidden="true"><i class={`fa-solid fa-${s.icon}`}></i></span>
+            <h3 class="svc-card__title">{s.title}</h3>
+            <p class="svc-card__text">{s.text}</p>
+            <a class="svc-card__link" href={s.link.href}>{s.link.label} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="svc__process">
+        <h2 class="svc__subtitle" data-reveal>How We Work With You</h2>
+        <ol class="svc__steps" data-reveal="stagger">
+          {steps.map((s, i) => (
+            <li class="svc-step">
+              <span class="svc-step__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="svc-step__title">{s.title}</h3>
+              <p class="svc-step__text">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="svc__cta" data-reveal>
+        <p>Not sure which service fits your product?</p>
+        <Button href={routes.contact} icon="arrow-right">Contact Our Team</Button>
+      </div>
+    </div>
+  </section>
+  <EnquirySection figmaId="4172:2346" waveColor="noise-light" />
+</TextPage>
+
+<style>
+  .svc { padding: 80px 50px 120px; }
+  .svc__inner { max-width: 1520px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+  .svc__head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 900px; }
+  .svc__title { font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 70px; letter-spacing: -0.5px; color: var(--color-title); }
+  .svc__intro { font-size: 18px; line-height: 29px; color: var(--color-body); }
+
+  .svc__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .svc-card {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+    padding: 40px; border-radius: 20px; background: #fff;
+    box-shadow: inset 0 0 0 1px var(--color-green-light-hover);
+  }
+  .svc-card__icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--color-primary-green); color: var(--color-title-light); font-size: 26px;
+  }
+  .svc-card__title { font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 38px; color: var(--color-title); }
+  .svc-card__text { font-size: 16px; line-height: 26px; color: var(--color-body); }
+  .svc-card__link { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--color-primary-green); text-decoration: none; }
+  .svc-card__link i { transition: transform 0.2s ease; }
+  .svc-card__link:hover i { transform: translateX(4px); }
+
+  .svc__process { display: flex; flex-direction: column; gap: 32px; }
+  .svc__subtitle { font-family: var(--font-display); font-weight: 900; font-size: 48px; line-height: 54px; color: var(--color-title); }
+  .svc__steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .svc-step { display: flex; flex-direction: column; gap: 12px; padding: 32px; border-radius: 16px; background: var(--color-orange-normal); }
+  .svc-step__num {
+    display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--color-title-light); color: var(--color-title);
+    font-family: var(--font-display); font-weight: 700; font-size: 18px;
+  }
+  .svc-step__title { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; color: var(--color-title); }
+  .svc-step__text { font-size: 16px; line-height: 26px; color: var(--color-title); }
+
+  .svc__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; font-size: 20px; line-height: 30px; color: var(--color-title); font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) { .svc-card__link i { transition: none; } }
+  @media (max-width: 1279.98px) { .svc__steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1023.98px) {
+    .svc { padding: 48px 20px 80px; }
+    .svc__inner { gap: 40px; }
+    .svc__title { font-size: 40px; line-height: 46px; }
+    .svc__subtitle { font-size: 36px; line-height: 41px; }
+    .svc__grid, .svc__steps { grid-template-columns: 1fr; }
+    .svc-card { padding: 24px; }
+  }
+</style>

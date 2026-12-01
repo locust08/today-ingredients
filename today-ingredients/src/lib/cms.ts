@@ -186,7 +186,3 @@ export async function getPosts(kind: Post['kind'], locals?: unknown): Promise<Po
     })
     .sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0));
 }
-
-export async function getPost(kind: Post['kind'], slug: string, locals?: unknown) {
-  return (await getPosts(kind, locals)).find((p) => p.slug === slug);
-}

@@ -1,0 +1,123 @@
+---
+/**
+ * Articles / News & Activity archive under the page hero. Not designed in Figma (hero only).
+ * The footer annotation on Figma 2010:722 asks for the reference blog layout:
+ * https://jitrapadu.sites.locus-t.com/blog/ — a sticky "filter" sidebar on the left, then the
+ * section heading, story count, a wide featured post, a two-column card grid and numbered pages.
+ * Here the sidebar switches between the two post sections (each has its own page).
+ */
+import type { Post } from '../../lib/cms';
+import { paginate } from '../../lib/paginate';
+import { POSTS_PER_PAGE, postSections, type PostKind } from '../../data/posts';
+import PostCard from './PostCard.astro';
+
+interface Props { posts: Post[]; kind: PostKind; page: number }
+const { posts, kind, page } = Astro.props;
+const section = postSections[kind];
+const result = paginate(posts, page, POSTS_PER_PAGE);
+const [featured, ...rest] = result.items;
+const pageHref = (n: number) => (n === 1 ? section.href : `${section.href}?page=${n}`);
+---
+<section class="parchive bg-noise-light" id="posts">
+  <div class="parchive__inner">
+    <aside class="parchive__side" aria-label="Browse resources">
+      <h2 class="parchive__side-title">Browse</h2>
+      <ul class="parchive__filters">
+        {(Object.keys(postSections) as PostKind[]).map((k) => (
+          <li>
+            <a href={postSections[k].href} aria-current={k === kind ? 'page' : undefined}>{postSections[k].label}</a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+
+    <div class="parchive__main">
+      <header class="parchive__head" data-reveal="stagger">
+        <h2 class="parchive__title">{section.heading}</h2>
+        <p class="parchive__count">{result.total} {result.total === 1 ? 'story' : 'stories'}</p>
+      </header>
+
+      {result.total === 0 ? (
+        <p class="parchive__empty">{section.empty}</p>
+      ) : (
+        <>
+          <div class="parchive__featured" data-reveal="right">
+            <PostCard post={featured} featured headingLevel="h3" />
+          </div>
+          {rest.length > 0 && (
+            <ul class="parchive__grid" data-reveal="stagger">
+              {rest.map((p) => <li><PostCard post={p} /></li>)}
+            </ul>
+          )}
+          {result.pages > 1 && (
+            <nav class="parchive__pages" aria-label={`${section.label} pages`}>
+              {result.page > 1 ? (
+                <a class="parchive__step" href={`${pageHref(result.page - 1)}#posts`} aria-label="Previous page"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></a>
+              ) : (
+                <span class="parchive__step" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
+              )}
+              {Array.from({ length: result.pages }, (_, i) => i + 1).map((n) => (
+                <a class="parchive__num" href={`${pageHref(n)}#posts`} aria-current={n === result.page ? 'page' : undefined}>{n}</a>
+              ))}
+              {result.page < result.pages ? (
+                <a class="parchive__step" href={`${pageHref(result.page + 1)}#posts`} aria-label="Next page"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+              ) : (
+                <span class="parchive__step" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+              )}
+            </nav>
+          )}
+        </>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .parchive { padding: 80px 50px 120px; }
+  .parchive__inner { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: start; max-width: 1820px; margin: 0 auto; }
+
+  .parchive__side {
+    position: sticky; top: 153px;
+    display: flex; flex-direction: column; gap: 16px;
+    padding: 24px; border-radius: 16px; background: #fff;
+    box-shadow: inset 0 0 0 1px var(--color-green-light-hover);
+  }
+  .parchive__side-title { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 28px; color: var(--color-title); }
+  .parchive__filters { display: flex; flex-direction: column; gap: 8px; }
+  .parchive__filters a {
+    display: block; padding: 12px 16px; border-radius: 10px;
+    color: var(--color-body); text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .parchive__filters a:hover { background: var(--color-green-light); }
+  .parchive__filters a[aria-current='page'] { background: var(--color-primary-green); color: #fff; }
+  .parchive__filters a:focus-visible { outline: 2px solid var(--color-green-dark-active); outline-offset: 2px; }
+
+  .parchive__main { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+  .parchive__head { display: flex; flex-direction: column; gap: 8px; }
+  .parchive__title { font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 70px; letter-spacing: -0.5px; color: var(--color-title); }
+  .parchive__count { font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
+  .parchive__empty { padding: 40px 0; font-size: 18px; line-height: 29px; color: var(--color-body); }
+  .parchive__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+  .parchive__pages { display: flex; justify-content: flex-end; gap: 8px; }
+  .parchive__num, .parchive__step {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; height: 44px; padding: 0 12px; border-radius: 10px;
+    background: #fff; color: var(--color-title); text-decoration: none; font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--color-green-light-hover);
+  }
+  a.parchive__num:hover, a.parchive__step:hover { background: var(--color-green-light); }
+  .parchive__num[aria-current='page'] { background: var(--color-primary-green); color: #fff; box-shadow: none; }
+  span.parchive__step { opacity: 0.4; }
+
+  @media (max-width: 1023.98px) {
+    .parchive { padding: 48px 20px 80px; }
+    .parchive__inner { grid-template-columns: 1fr; gap: 24px; }
+    .parchive__side { position: static; padding: 16px; }
+    .parchive__filters { flex-direction: row; flex-wrap: wrap; }
+    .parchive__title { font-size: 40px; line-height: 46px; }
+    .parchive__grid { grid-template-columns: 1fr; }
+    .parchive__pages { justify-content: center; }
+  }
+</style>

@@ -22,5 +22,7 @@ export const routes = {
   products: '/products',
   oem: '/oem-breadcrumbs-solution',
   contact: '/contact-us',
+  services: '/services',
+  terms: '/terms-and-conditions',
   product: (slug: string) => `/products/${slug}`,
 };

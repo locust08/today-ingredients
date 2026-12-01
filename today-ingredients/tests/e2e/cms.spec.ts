@@ -4,9 +4,9 @@ import { test, expect } from '@playwright/test';
 test('CMS admin and listing pages respond', async ({ page, request }) => {
   expect((await request.get('/_emdash/admin')).status()).toBeLessThan(500);
   await page.goto('/articles');
-  await expect(page.locator('.plist')).toBeVisible();
+  await expect(page.locator('.parchive')).toBeVisible();
   await page.goto('/news-activity');
-  await expect(page.locator('.plist')).toBeVisible();
+  await expect(page.locator('.parchive')).toBeVisible();
 });
 
 test('unknown post 404s', async ({ request }) => {

@@ -11,7 +11,7 @@ import WaveMask from './WaveMask.astro';
 interface Props {
   title: string;
   image: string;
-  figmaId: string;
+  figmaId?: string;      // omitted for pages that have no Figma frame
   waveSrc: string;
   waveFill: string;       // 'noise-light' | 'noise-green' | colour
   contentTop?: number;    // Figma px, default 428
@@ -29,7 +29,7 @@ const {
 } = Astro.props;
 const style = `--hero-top:${contentTop / 16}rem;--hero-left:${contentLeft / 16}rem;--hero-w:${contentWidth / 16}rem;--hero-gap:${contentGap / 16}rem;--hero-mpos:${mobilePosition}`;
 ---
-<section class="page-hero" style={style} {...fig(figmaId)}>
+<section class="page-hero" style={style} {...(figmaId ? fig(figmaId) : {})}>
   <img class="page-hero__bg" src={image} alt="" fetchpriority="high" />
   <div class="page-hero__shade" style={`background-image:${gradient}`} aria-hidden="true"></div>
   <div class="page-hero__content">

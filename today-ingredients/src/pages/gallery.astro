@@ -1,5 +1,11 @@
 ---
+/**
+ * Gallery — Figma hero 4263:2916 (hero only). The footer annotation on Figma 2010:722 says the
+ * Gallery "Can generate": a filterable photo grid with a full-size viewer, built from the
+ * photos listed in src/data/gallery.ts.
+ */
 import HeroOnlyPage from '../components/HeroOnlyPage.astro';
+import { galleryCategories, galleryImage, galleryPhotos } from '../data/gallery';
 ---
 <HeroOnlyPage
   pageTitle="Gallery — Today Ingredients"
@@ -12,4 +18,165 @@ import HeroOnlyPage from '../components/HeroOnlyPage.astro';
   titleFigmaId="4263:2920"
   leadFigmaId="4263:2921"
   contentFigmaId="4263:2917"
-/>
+>
+  <section class="gallery bg-noise-light" data-gallery>
+    <div class="gallery__inner">
+      <div class="gallery__filters" role="group" aria-label="Filter photos">
+        <button type="button" class="gallery__filter" data-filter="all" aria-pressed="true">All</button>
+        {galleryCategories.map((c) => (
+          <button type="button" class="gallery__filter" data-filter={c.id} aria-pressed="false">{c.label}</button>
+        ))}
+      </div>
+      <p class="gallery__count" aria-live="polite" data-count>{galleryPhotos.length} photos</p>
+
+      <ul class="gallery__grid" data-reveal="stagger">
+        {galleryPhotos.map((p, i) => (
+          <li class="gallery__item" data-category={p.category}>
+            <button type="button" class="gallery__open" data-index={i} aria-label={`View larger: ${p.alt}`}>
+              <img src={galleryImage(p, true)} alt={p.alt} loading="lazy" width="800" height="533" />
+              <span class="gallery__zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <dialog class="lightbox" aria-label="Photo viewer" data-lightbox>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" src="" alt="" data-lightbox-img />
+        <figcaption class="lightbox__caption" data-lightbox-caption></figcaption>
+      </figure>
+      <button type="button" class="lightbox__btn lightbox__close" data-lightbox-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <button type="button" class="lightbox__btn lightbox__prev" data-lightbox-prev aria-label="Previous photo"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <button type="button" class="lightbox__btn lightbox__next" data-lightbox-next aria-label="Next photo"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    </dialog>
+    <script is:inline type="application/json" id="gallery-data" set:html={JSON.stringify(galleryPhotos.map((p) => ({ src: galleryImage(p), alt: p.alt })))}></script>
+  </section>
+</HeroOnlyPage>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-gallery]');
+  const data = JSON.parse(document.getElementById('gallery-data')?.textContent ?? '[]') as { src: string; alt: string }[];
+  if (root) {
+    const items = [...root.querySelectorAll<HTMLLIElement>('.gallery__item')];
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const dialog = root.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+    const img = root.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
+    const caption = root.querySelector<HTMLElement>('[data-lightbox-caption]')!;
+    let current = 0;
+
+    // Filters: show one category, or all.
+    root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        root.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        let shown = 0;
+        items.forEach((li) => {
+          const on = f === 'all' || li.dataset.category === f;
+          li.hidden = !on;
+          if (on) shown++;
+        });
+        count.textContent = `${shown} photo${shown === 1 ? '' : 's'}`;
+      });
+    });
+
+    // Viewer: steps through the photos that are currently shown.
+    const visible = () => items.filter((li) => !li.hidden).map((li) => Number(li.querySelector<HTMLElement>('[data-index]')!.dataset.index));
+    const show = (index: number) => {
+      current = index;
+      img.src = data[index].src;
+      img.alt = data[index].alt;
+      caption.textContent = data[index].alt;
+    };
+    const step = (dir: number) => {
+      const list = visible();
+      const pos = list.indexOf(current);
+      show(list[(pos + dir + list.length) % list.length]);
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-index]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        show(Number(btn.dataset.index));
+        dialog.showModal();
+      });
+    });
+    root.querySelector('[data-lightbox-close]')!.addEventListener('click', () => dialog.close());
+    root.querySelector('[data-lightbox-prev]')!.addEventListener('click', () => step(-1));
+    root.querySelector('[data-lightbox-next]')!.addEventListener('click', () => step(1));
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+    // A click on the dark backdrop (outside the photo) closes the viewer.
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => {
+      root.querySelector<HTMLElement>(`[data-index="${current}"]`)?.focus();
+    });
+  }
+</script>
+
+<style>
+  .gallery { padding: 80px 50px 120px; }
+  .gallery__inner { max-width: 1820px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+  .gallery__filters { display: flex; flex-wrap: wrap; gap: 12px; }
+  .gallery__filter {
+    padding: 12px 24px; border-radius: 999px; border: 0; cursor: pointer;
+    background: #fff; color: var(--color-title); font: inherit; font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--color-green-light-hover);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .gallery__filter:hover { background: var(--color-green-light); }
+  .gallery__filter[aria-pressed='true'] { background: var(--color-primary-green); color: #fff; box-shadow: none; }
+  .gallery__filter:focus-visible { outline: 2px solid var(--color-green-dark-active); outline-offset: 2px; }
+  .gallery__count { font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
+
+  .gallery__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .gallery__item[hidden] { display: none; }
+  .gallery__open {
+    position: relative; display: block; width: 100%; aspect-ratio: 3 / 2;
+    padding: 0; border: 0; border-radius: 16px; overflow: hidden; cursor: zoom-in;
+    background: var(--color-green-light);
+  }
+  .gallery__open img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .gallery__open:hover img, .gallery__open:focus-visible img { transform: scale(1.06); }
+  .gallery__open:focus-visible { outline: 3px solid var(--color-orange-normal); outline-offset: 3px; }
+  .gallery__zoom {
+    position: absolute; right: 16px; bottom: 16px;
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(0, 44, 7, 0.85); color: var(--color-orange-normal);
+    opacity: 0; transform: translateY(6px); transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .gallery__open:hover .gallery__zoom, .gallery__open:focus-visible .gallery__zoom { opacity: 1; transform: none; }
+
+  .lightbox { max-width: none; max-height: none; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; }
+  .lightbox::backdrop { background: rgba(0, 20, 3, 0.9); }
+  .lightbox[open] { display: flex; align-items: center; justify-content: center; }
+  .lightbox__figure { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: calc(100% - 200px); }
+  .lightbox__img { max-width: 100%; max-height: calc(100vh - 140px); border-radius: 12px; object-fit: contain; }
+  .lightbox__caption { color: #fff; font-size: 16px; line-height: 26px; text-align: center; }
+  .lightbox__btn {
+    position: fixed; display: flex; align-items: center; justify-content: center;
+    width: 56px; height: 56px; border: 0; border-radius: 50%; cursor: pointer;
+    background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 22px;
+    transition: background-color 0.2s ease;
+  }
+  .lightbox__btn:hover { background: var(--color-orange-normal); color: var(--color-title); }
+  .lightbox__btn:focus-visible { outline: 3px solid var(--color-orange-normal); outline-offset: 2px; }
+  .lightbox__close { top: 24px; right: 24px; }
+  .lightbox__prev { left: 24px; top: 50%; transform: translateY(-50%); }
+  .lightbox__next { right: 24px; top: 50%; transform: translateY(-50%); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery__open img, .gallery__zoom { transition: none; }
+  }
+  @media (max-width: 1279.98px) { .gallery__grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 1023.98px) {
+    .gallery { padding: 48px 20px 80px; }
+    .gallery__grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .gallery__filter { padding: 10px 16px; }
+    .gallery__zoom { opacity: 1; transform: none; width: 36px; height: 36px; right: 10px; bottom: 10px; }
+    .lightbox__figure { max-width: calc(100% - 32px); }
+    .lightbox__prev, .lightbox__next { top: auto; bottom: 24px; transform: none; }
+  }
+  @media (max-width: 479.98px) { .gallery__grid { grid-template-columns: 1fr; } }
+</style>

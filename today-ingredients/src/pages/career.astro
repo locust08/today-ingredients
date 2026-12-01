@@ -1,5 +1,13 @@
 ---
+/**
+ * Career — Figma hero 4263:2902 (hero only). The footer annotation on Figma 2010:722 asks for the
+ * reference layout https://chemlab.sites.locus-t.com/career: available jobs on the left (accordion),
+ * the application form on the right with the same fields (name, phone, email, position,
+ * short introduction, resume / CV).
+ */
 import HeroOnlyPage from '../components/HeroOnlyPage.astro';
+import Badge from '../components/Badge.astro';
+import { jobs, jobsAreExamples } from '../data/careers';
 ---
 <HeroOnlyPage
   pageTitle="Career — Today Ingredients"
@@ -12,4 +20,209 @@ import HeroOnlyPage from '../components/HeroOnlyPage.astro';
   titleFigmaId="4263:2906"
   leadFigmaId="4263:2907"
   contentFigmaId="4263:2903"
-/>
+>
+  <section class="careers bg-noise-light">
+    <div class="careers__inner">
+      <div class="careers__jobs">
+        <div class="careers__head" data-reveal="stagger">
+          <Badge tone="green" size="h6">Open Positions</Badge>
+          <h2 class="careers__title">Find Your Role At Today Ingredients</h2>
+          {jobsAreExamples && <p class="careers__note">The positions below are examples for review. Current openings will be listed here.</p>}
+        </div>
+        <div class="jobs" data-reveal="stagger">
+          {jobs.map((job, i) => (
+            <details class="job" name="positions" open={i === 0}>
+              <summary>
+                <span class="job__title">{job.title}</span>
+                <span class="job__meta">{job.type} · {job.location}</span>
+                <i class="fa-solid fa-chevron-down job__caret" aria-hidden="true"></i>
+              </summary>
+              <div class="job__body">
+                <h3 class="job__label">Job Responsibilities</h3>
+                <ul class="job__list">{job.responsibilities.map((r) => <li>{r}</li>)}</ul>
+                <h3 class="job__label">Requirements</h3>
+                <ul class="job__list">{job.requirements.map((r) => <li>{r}</li>)}</ul>
+                <a class="job__apply" href="#apply" data-apply={job.title}>Apply Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <aside class="apply" id="apply" aria-labelledby="apply-title" data-reveal="right">
+        <Badge tone="yellow" size="h6">Apply Now</Badge>
+        <h2 class="apply__title" id="apply-title">Send Us Your Application</h2>
+        <p class="apply__lead">Fill in your details and attach your resume. Shortlisted candidates will be contacted by our HR team.</p>
+
+        <form class="apply__form" novalidate data-career-form>
+          <div class="apply__fields" data-career-fields>
+            <div class="apply__trap" aria-hidden="true">
+              <label for="apply-website">Website</label>
+              <input id="apply-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="apply__field">
+              <label for="apply-name">Full Name <span aria-hidden="true">*</span></label>
+              <input id="apply-name" name="name" type="text" autocomplete="name" placeholder="e.g. John Doe" required maxlength="120" aria-describedby="err-name" />
+              <p class="apply__err" id="err-name" data-err="name"></p>
+            </div>
+            <div class="apply__field">
+              <label for="apply-phone">Phone Number <span aria-hidden="true">*</span></label>
+              <input id="apply-phone" name="phone" type="tel" autocomplete="tel" placeholder="+60 12 345 6789" required maxlength="40" aria-describedby="err-phone" />
+              <p class="apply__err" id="err-phone" data-err="phone"></p>
+            </div>
+            <div class="apply__field">
+              <label for="apply-email">Email Address <span aria-hidden="true">*</span></label>
+              <input id="apply-email" name="email" type="email" autocomplete="email" placeholder="e.g. john@example.com" required maxlength="160" aria-describedby="err-email" />
+              <p class="apply__err" id="err-email" data-err="email"></p>
+            </div>
+            <div class="apply__field">
+              <label for="apply-position">Position <span aria-hidden="true">*</span></label>
+              <div class="apply__select">
+                <select id="apply-position" name="position" required aria-describedby="err-position">
+                  <option value="">Select a position…</option>
+                  {jobs.map((j) => <option value={j.title}>{j.title}</option>)}
+                </select>
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+              </div>
+              <p class="apply__err" id="err-position" data-err="position"></p>
+            </div>
+            <div class="apply__field">
+              <label for="apply-message">Short Introduction</label>
+              <textarea id="apply-message" name="message" rows="4" maxlength="1500" placeholder="Tell us a little about yourself and why you would like to join Today Ingredients."></textarea>
+            </div>
+            <div class="apply__field">
+              <span class="apply__label" id="apply-resume-label">Resume / CV <span aria-hidden="true">*</span></span>
+              <label class="apply__file" for="apply-resume">
+                <i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i>
+                <span class="apply__file-name" data-file-name>Choose a file (PDF, DOC or DOCX, max 10 MB)</span>
+                <span class="apply__browse">Browse</span>
+              </label>
+              <input class="apply__file-input" id="apply-resume" name="resume" type="file" required
+                accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                aria-labelledby="apply-resume-label" aria-describedby="err-resume" />
+              <p class="apply__err" id="err-resume" data-err="resume"></p>
+            </div>
+            <p class="apply__privacy">Your details are only used to assess your application. Fields marked * are required.</p>
+            <button type="submit" class="apply__submit">Submit Application <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+          </div>
+
+          <div class="apply__done" data-career-done tabindex="-1" hidden>
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <h3 class="apply__done-title">Application received</h3>
+            <p>Thank you for your interest in Today Ingredients. Our HR team will contact you if you are shortlisted.</p>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </section>
+</HeroOnlyPage>
+
+<script>
+  import { initCareerForm } from '../scripts/career-form';
+  document.querySelectorAll<HTMLFormElement>('[data-career-form]').forEach(initCareerForm);
+</script>
+
+<style>
+  .careers { padding: 80px 50px 120px; }
+  .careers__inner { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 96px; align-items: start; max-width: 1520px; margin: 0 auto; }
+  .careers__jobs { display: flex; flex-direction: column; gap: 40px; }
+  .careers__head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .careers__title { font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 70px; letter-spacing: -0.5px; color: var(--color-title); }
+  .careers__note { font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
+
+  .jobs { display: flex; flex-direction: column; gap: 12px; }
+  .job { border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--color-green-light-hover); }
+  .job summary {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; row-gap: 2px;
+    padding: 20px 24px; cursor: pointer; list-style: none;
+  }
+  .job summary::-webkit-details-marker { display: none; }
+  .job summary:focus-visible { outline: 2px solid var(--color-green-dark-active); outline-offset: 2px; border-radius: 12px; }
+  .job__title { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; color: var(--color-title); }
+  .job__meta { grid-row: 2; font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
+  .job__caret { grid-row: 1 / span 2; grid-column: 2; color: var(--color-primary-green); transition: transform 0.25s ease; }
+  .job[open] .job__caret { transform: rotate(180deg); }
+  .job__body { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 0 24px 24px; }
+  .job__label { margin-top: 8px; font-size: 14px; line-height: 22px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--color-primary-green); }
+  .job__list { display: flex; flex-direction: column; gap: 6px; padding-left: 1.2em; list-style: disc; font-size: 16px; line-height: 26px; color: var(--color-body); }
+  .job__apply {
+    margin-top: 12px; display: inline-flex; align-items: center; gap: 12px;
+    padding: 10px 24px; border-radius: 60px;
+    background: var(--color-action-hover); color: #fff; text-decoration: none;
+    font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+    filter: drop-shadow(4px 4px 0 var(--color-orange-accent));
+  }
+  .job__apply:hover { background: var(--color-dark-green); }
+  .job__apply:focus-visible { outline: 2px solid var(--color-orange-normal); outline-offset: 4px; }
+
+  .apply {
+    position: sticky; top: 153px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+    padding: 40px; border-radius: 20px;
+    background: var(--color-green-dark-active); color: #fff;
+  }
+  .apply__title { font-family: var(--font-display); font-weight: 900; font-size: 40px; line-height: 46px; color: var(--color-title-light); }
+  .apply__lead { font-size: 16px; line-height: 26px; color: var(--color-body-light); }
+  .apply__form { width: 100%; margin-top: 8px; }
+  .apply__fields { display: flex; flex-direction: column; gap: 20px; }
+  .apply__fields[hidden] { display: none; }
+  .apply__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .apply__field { display: flex; flex-direction: column; gap: 8px; }
+  .apply__field > label, .apply__label { font-weight: 600; font-size: 15px; line-height: 22px; color: #fff; }
+  .apply__field > label span, .apply__label span { color: var(--color-orange-normal); }
+  .apply input[type='text'], .apply input[type='email'], .apply input[type='tel'], .apply textarea, .apply select {
+    width: 100%; padding: 12px 16px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06); color: #fff; font: inherit; font-size: 16px; line-height: 24px; outline: none;
+  }
+  .apply input::placeholder, .apply textarea::placeholder { color: rgba(255, 255, 255, 0.5); }
+  .apply textarea { resize: vertical; min-height: 104px; }
+  .apply input:focus, .apply textarea:focus, .apply select:focus { border-color: var(--color-orange-normal); }
+  .apply [aria-invalid='true'] { border-color: #ff8a7a !important; }
+  .apply__select { position: relative; }
+  .apply select { appearance: none; padding-right: 40px; cursor: pointer; }
+  .apply select option { color: var(--color-body); }
+  .apply select:has(option[value='']:checked) { color: rgba(255, 255, 255, 0.5); }
+  .apply__select i { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--color-orange-normal); }
+  .apply__file {
+    display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 16px;
+    border: 1px dashed rgba(255, 255, 255, 0.4); border-radius: 10px; cursor: pointer;
+    color: var(--color-body-light);
+  }
+  .apply__file i { color: var(--color-orange-normal); }
+  .apply__file-name { flex: 1; min-width: 0; font-size: 14px; line-height: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .apply__browse { padding: 6px 16px; border-radius: 60px; background: var(--color-orange-normal); color: var(--color-title); font-weight: 600; font-size: 14px; }
+  .apply__file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .apply__file-input:focus-visible + .apply__err, .apply__file:has(+ .apply__file-input:focus-visible) { outline: 2px solid var(--color-orange-normal); outline-offset: 2px; }
+  .apply__file:has(+ .apply__file-input[aria-invalid='true']) { border-color: #ff8a7a; }
+  .apply__err { min-height: 0; font-size: 13px; line-height: 18px; color: #ff8a7a; }
+  .apply__err:empty { display: none; }
+  .apply__privacy { font-size: 13px; line-height: 20px; color: rgba(255, 255, 255, 0.7); }
+  .apply__submit {
+    display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%;
+    padding: 12px 24px; border: 0; border-radius: 60px; cursor: pointer;
+    background: var(--color-orange-normal); color: var(--color-title);
+    font: inherit; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    filter: drop-shadow(4px 4px 0 var(--color-outline-shadow));
+  }
+  .apply__submit:hover { background: var(--color-orange-normal-hover); }
+  .apply__submit:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .apply__done { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 32px 0; text-align: center; outline: none; color: var(--color-body-light); }
+  .apply__done[hidden] { display: none; }
+  .apply__done i { font-size: 48px; color: var(--color-orange-normal); }
+  .apply__done-title { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; color: var(--color-title-light); }
+
+  /* The form is about 1050px tall: only keep it pinned when the window can show all of it. */
+  @media (max-height: 1199.98px) { .apply { position: static; } }
+  @media (prefers-reduced-motion: reduce) { .job__caret { transition: none; } }
+  @media (max-width: 1279.98px) { .careers__inner { grid-template-columns: minmax(0, 1fr) 480px; gap: 48px; } }
+  @media (max-width: 1023.98px) {
+    .careers { padding: 48px 20px 80px; }
+    .careers__inner { grid-template-columns: 1fr; gap: 40px; }
+    .careers__title { font-size: 40px; line-height: 46px; }
+    .job summary { padding: 16px 20px; }
+    .job__title { font-size: 22px; line-height: 28px; }
+    .job__body { padding: 0 20px 20px; }
+    .apply { position: static; padding: 24px; }
+    .apply__title { font-size: 32px; line-height: 38px; }
+  }
+</style>

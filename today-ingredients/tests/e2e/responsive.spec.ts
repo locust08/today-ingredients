@@ -3,7 +3,7 @@ import { checkGeometry } from '../../scripts/verify/check-geometry';
 
 const routes = [
   '/', '/about-us', '/products', '/products/japanese-medium-breadcrumbs', '/products/uk-breadcrumbs',
-  '/oem-breadcrumbs-solution', '/articles', '/news-activity', '/gallery', '/career', '/contact-us',
+  '/oem-breadcrumbs-solution', '/articles', '/news-activity', '/gallery', '/career', '/contact-us', '/services', '/terms-and-conditions',
 ];
 
 for (const w of [1024, 1023, 768, 375]) {

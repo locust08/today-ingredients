@@ -24,7 +24,8 @@ Figma file `CbkGfN36fc65J7AP7kwVAk`, page "V1 - New". This lists everything the 
 | Scroll reveals exist only where Figma annotates them. | Client meeting: every major section now animates in. Headings and text blocks reveal one by one, side images slide in from their side, card rows and tables slide in from the right (`data-reveal`). Added to Why Choose Us, Product Highlights, Testimonials header, the enquiry section, Who We Are, Vision & Mission head, Milestones, Recognition head, the footer CTA and all OEM sections except Texture Scale. The products pages get them only through the shared enquiry section, because `src/components/products/` and `src/pages/products/` were out of bounds for this change. | Client request |
 | Products and Resources dropdowns (4119:2060, 4259:1499) are shown standalone. | They open on hover, click, Enter or Space, and close on Escape or click outside. The panel position under the menu item is not specified in Figma. | Builder's call |
 | Products dropdown label "Japanese MEdium Breadcrumbs" (typo). | Shown as "Japanese Medium Breadcrumbs". | Builder's call |
-| Footer: social icons, "Terms & Conditions", "Services". | They link to `#`. No URLs or pages exist. | No design |
+| Footer: social icons. | They link to `#`. No profile URLs exist. | No design |
+| Footer: "Terms & Conditions", "Services" (annotation "generate the content for these 2 pages"). | Generated pages `/terms-and-conditions` and `/services` with the inner-page hero (photos reused from Contact Us and OEM). The terms are a draft for client and legal review. | No design |
 | Mobile navigation | Hamburger button with a slide-down panel, using native `<details>` for the Products and Resources submenus. | No design |
 | Button labels | Browsers add letter-spacing after the last letter; Figma does not. Compensated with a negative right margin so widths match. | Builder's call |
 | Text line heights | Figma rounds every line box to whole pixels (16 × 1.6 → 26px). The CSS uses the rounded pixel values so element heights match. | Builder's call |
@@ -94,7 +95,8 @@ Figma file `CbkGfN36fc65J7AP7kwVAk`, page "V1 - New". This lists everything the 
 
 | What Figma shows | What the build does | Reason |
 |---|---|---|
-| Hero only (4263:2888, 2895, 2916, 2902, 2909). No page body. | Articles and News & Activity: hero, then a CMS post listing (newest as a featured card, then a 3-column grid) and post detail pages. The meeting's "jitrapadu" reference layout could not be found, so this layout is the builder's. Gallery and Career: hero, then an empty 80px cream band. | No design |
+| Hero only (4263:2888, 2895, 2916, 2902, 2909). No page body. | Footer annotations on Figma 2010:722 (see annotations 15-17). Articles and News & Activity follow the reference https://jitrapadu.sites.locus-t.com/blog/ (sidebar, featured post, two-column cards, numbered pages; post page with banner, breadcrumb and related posts). The sidebar switches between the two sections instead of filtering categories, because each section has its own page. Gallery: generated photo grid with filters and a viewer. Career: follows https://chemlab.sites.locus-t.com/career (job accordion left, application form right, same fields). | Annotation (reference sites) |
+| Career form fields come from the reference site. | Validated in the browser only; nothing is sent (no backend, same as the enquiry form). Job list is four placeholder roles until the client sends real openings. | Missing client content and backend |
 | Contact Us hero only. | Hero followed by the shared enquiry section (builder's choice of body). | Builder's call |
 | Hero frames have no child layer data in the Figma metadata. | The geometry check covers the hero box, the title box and the header only. | Cannot verify more |
 

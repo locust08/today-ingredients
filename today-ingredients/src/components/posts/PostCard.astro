@@ -1,0 +1,77 @@
+---
+/**
+ * Post card for the Articles / News & Activity archives and "Related posts".
+ * Layout follows the reference blog named in the footer annotation (Figma 2010:722):
+ * https://jitrapadu.sites.locus-t.com/blog/ — image on top (or left when featured),
+ * category pill, date, title, excerpt and a "Read more" link.
+ */
+import type { Post } from '../../lib/cms';
+import { formatPostDate, postSections } from '../../data/posts';
+
+interface Props { post: Post; featured?: boolean; headingLevel?: 'h2' | 'h3' }
+const { post, featured = false, headingLevel = 'h3' } = Astro.props;
+const section = postSections[post.kind];
+const href = `${section.href}/${post.slug}`;
+const image = post.image || section.hero;
+const Heading = headingLevel;
+---
+<article class:list={['post-card', featured && 'post-card--featured']}>
+  <a class="post-card__img" href={href} tabindex="-1" aria-hidden="true">
+    <img src={image} alt="" loading="lazy" />
+  </a>
+  <div class="post-card__body">
+    <span class="post-card__pill">{section.pill}</span>
+    {post.date && <time class="post-card__date" datetime={post.date.toISOString()}>{formatPostDate(post.date)}</time>}
+    <Heading class="post-card__title"><a href={href}>{post.title}</a></Heading>
+    {post.excerpt && <p class="post-card__excerpt">{post.excerpt}</p>}
+    <a class="post-card__more" href={href} aria-label={`Read more: ${post.title}`}>
+      Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</article>
+
+<style>
+  .post-card {
+    display: flex; flex-direction: column; height: 100%;
+    background: #fff; border-radius: 16px; overflow: hidden;
+    box-shadow: inset 0 0 0 1px var(--color-green-light-hover);
+  }
+  .post-card__img { display: block; height: 240px; overflow: hidden; background: var(--color-green-light); }
+  .post-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .post-card:hover .post-card__img img { transform: scale(1.05); }
+  .post-card__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px 28px 28px; }
+  .post-card__pill {
+    padding: 4px 12px; border-radius: 999px;
+    background: var(--color-primary-green); color: #fff;
+    font-size: 13px; line-height: 18px; font-weight: 600;
+  }
+  .post-card__date { font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
+  .post-card__title { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: 0.25px; color: var(--color-title); }
+  .post-card__title a { color: inherit; text-decoration: none; }
+  .post-card__title a:hover { text-decoration: underline; }
+  .post-card__excerpt { font-size: 16px; line-height: 26px; color: var(--color-body); }
+  .post-card__more {
+    margin-top: auto; padding-top: 8px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 600; color: var(--color-primary-green); text-decoration: none;
+  }
+  .post-card__more i { transition: transform 0.2s ease; }
+  .post-card__more:hover i { transform: translateX(4px); }
+
+  .post-card--featured { display: grid; grid-template-columns: 1fr 1fr; }
+  .post-card--featured .post-card__img { height: 100%; min-height: 430px; }
+  .post-card--featured .post-card__body { justify-content: center; gap: 16px; padding: 48px; }
+  .post-card--featured .post-card__title { font-size: 40px; line-height: 46px; }
+  .post-card--featured .post-card__more { margin-top: 8px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-card__img img, .post-card__more i { transition: none; }
+  }
+  @media (max-width: 1023.98px) {
+    .post-card--featured { display: flex; }
+    .post-card--featured .post-card__img { min-height: 0; height: 240px; }
+    .post-card--featured .post-card__body { padding: 24px 20px 28px; }
+    .post-card--featured .post-card__title { font-size: 30px; line-height: 36px; }
+    .post-card__body { padding: 20px 20px 24px; }
+  }
+</style>

@@ -1,0 +1,119 @@
+---
+/**
+ * Terms & Conditions — no Figma frame. Linked from the footer bottom bar (4011:1868); its
+ * annotation on Figma 2010:722 says "generate the content for these 2 pages".
+ * DRAFT website terms of use written from the company details on the site. They are not legal
+ * advice: the client (and their legal adviser) must review them before launch.
+ */
+import TextPage from '../components/TextPage.astro';
+
+const updated = '1 December 2026';
+const sections = [
+  {
+    title: 'About These Terms',
+    body: [
+      'This website is operated by Today Ingredients Sdn. Bhd. (0180913K / 198901003606) ("Today Ingredients", "we", "us"). By using this website you agree to these terms. If you do not agree, please do not use the website.',
+    ],
+  },
+  {
+    title: 'Use of the Website',
+    body: [
+      'You may browse this website and share links to its pages for your own business or personal use. You must not use the website in a way that breaks the law, harms the website or other users, or tries to gain unauthorised access to our systems.',
+    ],
+  },
+  {
+    title: 'Product Information',
+    body: [
+      'Product descriptions, photos, specifications and application suggestions on this website are for general information. Actual products may vary in colour, texture and packaging. Please contact us to confirm specifications, availability and suitability for your application before you order.',
+      'Photos may show serving or application suggestions that are not part of the product.',
+    ],
+  },
+  {
+    title: 'Enquiries, Quotations and Orders',
+    body: [
+      'Sending an enquiry or application through this website does not create a contract. Prices, quotations, samples and orders are subject to separate written confirmation from Today Ingredients and the terms agreed in that confirmation.',
+    ],
+  },
+  {
+    title: 'Intellectual Property',
+    body: [
+      'The content of this website, including text, logos, the Today and Tastie brand names, product photos and design, belongs to Today Ingredients or is used with permission. You may not copy, change or use it for commercial purposes without our written permission.',
+      'Some images on this website are sourced from Freepik, Unsplash and Flaticon and are used under their terms. If you have a concern about the use of an image, please contact us.',
+    ],
+  },
+  {
+    title: 'Links to Other Websites',
+    body: [
+      'This website may link to websites run by others. We are not responsible for their content or how they handle your information.',
+    ],
+  },
+  {
+    title: 'Personal Data',
+    body: [
+      'When you send an enquiry or a job application, we use the details you give us only to respond to you or to assess your application. We handle personal data in line with the Personal Data Protection Act 2010 (Malaysia). To ask about, correct or remove your data, contact us using the details below.',
+    ],
+  },
+  {
+    title: 'Limitation of Liability',
+    body: [
+      'We aim to keep the information on this website accurate and up to date, but we do not guarantee that it is complete or free of errors, or that the website will always be available. To the extent the law allows, Today Ingredients is not liable for any loss arising from the use of this website or reliance on its content.',
+    ],
+  },
+  {
+    title: 'Changes to These Terms',
+    body: [
+      'We may update these terms from time to time. The date at the top of this page shows when they last changed. Continuing to use the website after a change means you accept the updated terms.',
+    ],
+  },
+  {
+    title: 'Governing Law',
+    body: [
+      'These terms are governed by the laws of Malaysia, and the courts of Malaysia have jurisdiction over any dispute about them.',
+    ],
+  },
+];
+---
+<TextPage
+  pageTitle="Terms & Conditions — Today Ingredients"
+  description="Terms of use for the Today Ingredients website."
+  heading="Terms & Conditions"
+  lead="The terms that apply when you use the Today Ingredients website."
+  image="/images/contact-us/hero-bg.png"
+  wave="/images/contact-us/hero-bottom-wave.svg"
+>
+  <section class="legal bg-noise-light">
+    <div class="legal__inner">
+      <p class="legal__updated">Last updated: {updated}</p>
+      <ol class="legal__list">
+        {sections.map((s) => (
+          <li class="legal__section">
+            <h2 class="legal__title">{s.title}</h2>
+            {s.body.map((p) => <p>{p}</p>)}
+          </li>
+        ))}
+        <li class="legal__section">
+          <h2 class="legal__title">Contact Us</h2>
+          <p>Today Ingredients Sdn. Bhd.<br />110-120, Jalan Sungai Keramat 3, Taman Klang Utama, Batu 5, Off Jalan Kapar, 42100 Klang, Selangor Darul Ehsan, Malaysia.</p>
+          <p>Email: <a href="mailto:today@today.com.my">today@today.com.my</a><br />Phone: <a href="tel:+60332914843">+603-3291 4843</a></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</TextPage>
+
+<style>
+  .legal { padding: 80px 50px 120px; }
+  .legal__inner { width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+  .legal__updated { font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
+  .legal__list { display: flex; flex-direction: column; gap: 40px; counter-reset: legal; }
+  .legal__section { display: flex; flex-direction: column; gap: 12px; counter-increment: legal; font-size: 18px; line-height: 29px; color: var(--color-body); }
+  .legal__title { font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 38px; color: var(--color-title); }
+  .legal__title::before { content: counter(legal) '. '; color: var(--color-primary-green); }
+  .legal__section a { color: var(--color-primary-green); }
+  @media (max-width: 1023.98px) {
+    .legal { padding: 48px 20px 80px; }
+    .legal__inner { width: 100%; }
+    .legal__title { font-size: 26px; line-height: 32px; }
+    .legal__section { font-size: 16px; line-height: 26px; }
+  }
+</style>
