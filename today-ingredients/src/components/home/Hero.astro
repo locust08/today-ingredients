@@ -12,6 +12,16 @@ import WaveMask from '../WaveMask.astro';
 ---
 <section class="hero" {...fig('2019:742')}>
   <img class="hero__bg" src="/images/home/hero-bg.png" alt="" fetchpriority="high" />
+  <!-- BugHerd #1: the hero background is a video in the prototype. The still image stays underneath
+       as the loading state and the reduced-motion fallback. Source: client file, re-encoded to H.264 (no audio). -->
+  <video class="hero__bg hero__video" src="/videos/hero.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" data-hero-video></video>
+  <script>
+    const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+    if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.pause();
+      video.remove();
+    }
+  </script>
 
   <div class="hero__content" {...fig('2019:743')}>
     <div class="hero__head" {...fig('2019:744')}>
@@ -35,6 +45,9 @@ import WaveMask from '../WaveMask.astro';
 <style>
   .hero { position: relative; height: 950px; overflow: hidden; }
   .hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* The still image has the dimming baked in (mean luma 115); the raw video is brighter (181). */
+  .hero__video { filter: brightness(0.64); pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .hero__video { display: none; } }
 
   .hero__content {
     position: absolute;

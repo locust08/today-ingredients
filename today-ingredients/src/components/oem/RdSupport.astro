@@ -126,7 +126,9 @@ const steps = [
   .rd-card__title { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: 0.25px; color: var(--color-title); }
   .rd-card__body { font-size: 16px; line-height: 26px; color: var(--color-body); }
   .rd-arrow { position: relative; flex: 0 0 50px; height: 50px; overflow: hidden; }
-  .rd-arrow img { position: absolute; left: 7.43%; top: -51.16%; width: 142.42%; height: 142.42%; max-width: none; }
+  /* BugHerd #2-4: the PNG arrow points up-right (~34deg). Figma rotates it to point right;
+     the exported crop lost that rotation and showed only the tail. Show the whole arrow, turned right. */
+  .rd-arrow img { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; max-width: none; transform: translate(-50%, -50%) rotate(34deg); }
   .rd-arrow--ghost { opacity: 0; }
 
   @media (max-width: 1023.98px) {
