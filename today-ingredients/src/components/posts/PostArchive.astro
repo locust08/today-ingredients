@@ -8,7 +8,7 @@
  */
 import type { Post } from '../../lib/cms';
 import { paginate } from '../../lib/paginate';
-import { POSTS_PER_PAGE, postSections, type PostKind } from '../../data/posts';
+import { POSTS_PER_PAGE, postSections, postsAreExamples, type PostKind } from '../../data/posts';
 import PostCard from './PostCard.astro';
 
 interface Props { posts: Post[]; kind: PostKind; page: number }
@@ -35,6 +35,7 @@ const pageHref = (n: number) => (n === 1 ? section.href : `${section.href}?page=
       <header class="parchive__head" data-reveal="stagger">
         <h2 class="parchive__title">{section.heading}</h2>
         <p class="parchive__count">{result.total} {result.total === 1 ? 'story' : 'stories'}</p>
+        {postsAreExamples[kind] && result.total > 0 && <p class="parchive__note">These articles are examples for review. Real articles will replace them.</p>}
       </header>
 
       {result.total === 0 ? (
@@ -96,6 +97,7 @@ const pageHref = (n: number) => (n === 1 ? section.href : `${section.href}?page=
   .parchive__main { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
   .parchive__head { display: flex; flex-direction: column; gap: 8px; }
   .parchive__title { font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 70px; letter-spacing: -0.5px; color: var(--color-title); }
+  .parchive__note { font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
   .parchive__count { font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
   .parchive__empty { padding: 40px 0; font-size: 18px; line-height: 29px; color: var(--color-body); }
   .parchive__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }

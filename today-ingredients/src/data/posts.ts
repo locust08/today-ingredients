@@ -20,6 +20,12 @@ export const postSections: Record<PostKind, { label: string; href: string; pill:
   },
 };
 
+/**
+ * The published articles are placeholders (src/data/placeholder-articles.ts). While true, the
+ * Articles archive shows a note saying so. Set to false once the client's real articles are in.
+ */
+export const postsAreExamples: Partial<Record<PostKind, boolean>> = { article: true };
+
 /** Posts per archive page (the reference archive shows a featured post and four cards). */
 export const POSTS_PER_PAGE = 5;
 

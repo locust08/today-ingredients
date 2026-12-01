@@ -13,6 +13,7 @@ import { resolve } from 'node:path';
 import { products } from '../../src/data/products';
 import { testimonials } from '../../src/data/testimonials';
 import { guides } from '../../src/data/oem-guides';
+import { placeholderArticles } from '../../src/data/placeholder-articles';
 
 const root = resolve(import.meta.dirname, '../..');
 const media = (src: string | undefined, alt: string) =>
@@ -21,8 +22,12 @@ const single = (list: string[] | undefined, alt: string) => (list && list.length
 const clean = <T extends Record<string, unknown>>(o: T) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== '')) as T;
 const para = (xs: string[] | undefined) => (xs ?? []).join('\n\n');
+/** Portable Text blocks: one string per paragraph; "## " starts a subheading. */
 const pt = (paras: string[]) =>
-  paras.map((text) => ({ _type: 'block', style: 'normal', children: [{ _type: 'span', text }] }));
+  paras.map((text) => {
+    const h2 = text.startsWith('## ');
+    return { _type: 'block', style: h2 ? 'h2' : 'normal', children: [{ _type: 'span', text: h2 ? text.slice(3) : text }] };
+  });
 
 const image = (slug: string, label: string) => ({ slug, label, type: 'image' });
 
@@ -180,6 +185,20 @@ const seed = {
           content: pt(['Sample draft. Replace with a real news item before publishing.']),
         },
       },
+      // Placeholder articles (published) so the Articles section can be reviewed with content.
+      ...placeholderArticles.map((a) => ({
+        id: `post-${a.slug}`,
+        slug: a.slug,
+        status: 'published',
+        publishedAt: a.publishedAt,
+        data: {
+          title: a.title,
+          kind: 'article',
+          excerpt: a.excerpt,
+          featured_image: media(a.image, a.imageAlt),
+          content: pt(a.body),
+        },
+      })),
     ],
   },
 };
