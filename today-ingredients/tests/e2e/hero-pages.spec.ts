@@ -9,7 +9,6 @@ const pages = [
   { path: '/news-activity', hero: '4263:2895', title: '4263:2899', top: 360, heading: 'News and Activities' },
   { path: '/gallery', hero: '4263:2916', title: '4263:2920', top: 389, heading: 'Gallery' },
   { path: '/career', hero: '4263:2902', title: '4263:2906', top: 331, heading: 'Career' },
-  { path: '/contact-us', hero: '4263:2909', title: '4263:2913', top: 360, heading: 'Get in Touch' },
 ];
 
 for (const p of pages) {

@@ -2,6 +2,7 @@
 /** Site footer — Figma symbol 93:56 (component 4011:2096). */
 import { fig } from '../lib/figma';
 import { products, resources, routes } from '../data/nav';
+import { company } from '../data/company';
 
 interface Props { figmaId?: string }
 const { figmaId } = Astro.props;
@@ -57,15 +58,15 @@ const socials = [
       <ul class="site-footer__contact-items" {...fig('93:82')}>
         <li class="contact-row contact-row--top">
           <img src="/images/shared/footer-icon-location.svg" alt="" width="16" height="16" />
-          <span {...fig('93:83')}>110-120, Jalan Sungai Keramat 3, Taman Klang Utama, Batu 5, Off Jalan Kapar, 42100 Klang, Selangor Darul Ehsan, Malaysia.</span>
+          <a href={company.mapUrl} target="_blank" rel="noopener" {...fig('93:83')}>{company.address}</a>
         </li>
         <li class="contact-row">
           <img src="/images/shared/footer-icon-email.svg" alt="" width="16" height="16" />
-          <a href="mailto:today@today.com.my" {...fig('93:84')}>today@today.com.my</a>
+          <a href={`mailto:${company.email}`} {...fig('93:84')}>{company.email}</a>
         </li>
         <li class="contact-row">
           <img src="/images/shared/footer-icon-phone.svg" alt="" width="16" height="16" />
-          <a href="tel:+60332914843" {...fig('93:85')}>+603-3291 4843</a>
+          <a href={`tel:${company.phoneHref}`} {...fig('93:85')}>{company.phone}</a>
         </li>
       </ul>
     </div>
@@ -121,13 +122,14 @@ const socials = [
   .site-footer__contact .site-footer__heading { align-self: flex-start; white-space: nowrap; }
   .site-footer__heading { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 28px; }
   .site-footer__links { display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 26px; }
-  .site-footer__links a:hover, .site-footer__terms a:hover, .contact-row a:hover { text-decoration: underline; }
+  .site-footer__links a, .site-footer__terms a, .contact-row a { transition: color 0.3s ease; }
+  .site-footer__links a:hover, .site-footer__terms a:hover, .contact-row a:hover { color: var(--color-orange-normal); }
 
   .site-footer__contact-items { display: flex; flex-direction: column; gap: 10px; }
   .contact-row { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 22px; }
   .contact-row--top { align-items: flex-start; }
   .contact-row img { width: 16px; height: 16px; flex-shrink: 0; }
-  .contact-row span, .contact-row a { flex: 1 0 0; min-width: 1px; }
+  .contact-row a { flex: 1 0 0; min-width: 1px; }
 
   .site-footer__line { width: 100%; height: 1px; margin-top: -1px; }
 
@@ -140,7 +142,8 @@ const socials = [
   .site-footer__sep img { position: absolute; top: 50%; left: 0; width: 22px; height: 1px; max-width: none; transform: translate(-50%, -50%) rotate(90deg); }
 
   @media (max-width: 1023.98px) {
-    .site-footer { padding: 40px 20px 32px; gap: 32px; }
+    /* No gap above the logo, as on desktop (BugHerd #55). */
+    .site-footer { padding: 0 20px 32px; gap: 32px; }
     .site-footer__columns { flex-direction: column; gap: 32px; }
     .site-footer__about, .site-footer__col, .site-footer__contact { width: 100%; padding-top: 0; }
     .site-footer__bottom { flex-direction: column; gap: 16px; }

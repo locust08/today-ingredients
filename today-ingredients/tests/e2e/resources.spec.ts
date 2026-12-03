@@ -60,3 +60,27 @@ test('career form validates, picks the job from Apply Now and confirms', async (
   await form.getByRole('button', { name: /Submit Application/ }).click();
   await expect(form.locator('[data-career-done]')).toBeVisible();
 });
+
+test('menu, button and footer text flips on hover without shifting layout', async ({ page }) => {
+  await page.goto('/about-us');
+  const link = page.locator('.site-footer__terms a', { hasText: 'Services' });
+  await link.scrollIntoViewIfNeeded();
+  const before = (await link.boundingBox())!.width;
+  await link.hover();
+  await expect(link.locator('.flip__c')).toHaveCount(8);
+  expect(Math.abs((await link.boundingBox())!.width - before)).toBeLessThan(1);
+  await expect(link).toHaveCSS('text-decoration-line', 'none');
+  await expect(link).toHaveAccessibleName('Services');
+});
+
+test('back link on an article returns to the page the visitor came from (BugHerd #19, #48)', async ({ page }) => {
+  await page.goto('/products');
+  await page.goto('/');
+  await page.goto('/products/uk-breadcrumbs', { referer: undefined });
+  await expect(page.locator('a[data-back]')).toHaveAttribute('href', '/products');
+  await page.goto('/about-us');
+  await page.locator('.site-footer__links a', { hasText: 'UK Breadcrumbs' }).click();
+  await page.waitForURL('**/products/uk-breadcrumbs');
+  await page.locator('a[data-back]').click();
+  await page.waitForURL('**/about-us');
+});

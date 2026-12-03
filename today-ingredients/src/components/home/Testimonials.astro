@@ -1,22 +1,21 @@
 ---
 
 /**
- * "What Our Partners Say" — Figma 4007:612 (1920 x 742).
- * Annotations: 4007:619 "autoplay the testimonials slider" (client meeting: now a
- * continuous marquee); 4131:2997 "slide in from right as user scroll";
- * 4131:3011 "slide in from left as user scroll".
+ * "What Our Partners Say" — Figma 4007:612 (1920 x 742): one centred testimonial with a round
+ * avatar and previous / next arrows (BugHerd #31, back to the approved design after the marquee
+ * built for the client meeting). Annotations: 4007:619 "autoplay the testimonials slider";
+ * 4131:2997 "slide in from right as user scroll"; 4131:3011 "slide in from left as user scroll".
  * Testimonials come from the EmDash "testimonials" collection (defaults: src/data/testimonials.ts).
- * The card set is rendered twice so the marquee loops seamlessly; the copy is
- * aria-hidden and inert. Reduced motion: a static, scrollable row of one set.
+ * Only one avatar photo exists in the design, so every testimonial uses it.
  */
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 import WaveMask from '../WaveMask.astro';
+import ArrowButton from '../ArrowButton.astro';
 import { getTestimonials } from '../../lib/cms';
 
 const testimonials = await getTestimonials();
 
-const groups = [false, true]; // second pass is the loop copy
 ---
 <section class="testimonials" {...fig('4007:612')}>
   <WaveMask src="/images/home/wave-testimonials-top.svg" height={100} fill="noise-light" flip />
@@ -33,38 +32,38 @@ const groups = [false, true]; // second pass is the loop copy
     <h2 class="testimonials__title" id="testimonials-title" {...fig('4007:616')}>What Our Partners Say</h2>
   </div>
 
-  <div class="tmarquee" data-marquee data-reveal="right" tabindex="0" role="region" aria-labelledby="testimonials-title">
-    <div class="tmarquee__track" data-marquee-track>
-      {groups.map((copy) => (
-        <ul class="tmarquee__group" aria-hidden={copy ? 'true' : undefined} inert={copy ? true : undefined} data-marquee-copy={copy ? '' : undefined}>
-          {testimonials.map((t, i) => {
-            const first = !copy && i === 0;
-            return (
-              <li class="tcard">
-                <figure class="tcard__figure" {...(first ? fig('4007:619') : {})}>
-                  <i class="fa-solid fa-quote-left tcard__mark" aria-hidden="true"></i>
-                  <blockquote class="tcard__quote" {...(first ? fig('4007:622') : {})}>“{t.quote}”</blockquote>
-                  <figcaption class="tcard__person" {...(first ? fig('4007:623') : {})}>
-                    <span class="tcard__name">{t.name}</span>
-                    <span class="tcard__role">{t.role}, {t.company}</span>
-                  </figcaption>
-                </figure>
-              </li>
-            );
-          })}
-        </ul>
+  <div class="tslider" data-slider data-reveal="up" role="region" aria-roledescription="carousel" aria-labelledby="testimonials-title">
+    <ul class="tslider__list">
+      {testimonials.map((t, i) => (
+        <li class:list={['tslide', i === 0 && 'is-current']} data-slide aria-hidden={i === 0 ? 'false' : 'true'} inert={i === 0 ? undefined : true}>
+          <figure class="tslide__figure" {...(i === 0 ? fig('4007:619') : {})}>
+            <blockquote class="tslide__quote" {...(i === 0 ? fig('4007:622') : {})}>“{t.quote}”</blockquote>
+            <figcaption class="tslide__person" {...(i === 0 ? fig('4007:623') : {})}>
+              <img class="tslide__avatar" src="/images/home/testimonial-avatar.png" alt="" width="100" height="100" loading="lazy" />
+              <span class="tslide__who">
+                <span class="tslide__name">{t.name}</span>
+                <span class="tslide__role">{t.role}, {t.company}</span>
+              </span>
+            </figcaption>
+          </figure>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 
-  <button type="button" class="testimonials__toggle" data-marquee-toggle aria-pressed="false" aria-label="Pause testimonials">
+  <div class="tarrows">
+    <ArrowButton direction="left" label="Previous testimonial" data-slider-prev />
+    <ArrowButton direction="right" label="Next testimonial" data-slider-next />
+  </div>
+
+  <button type="button" class="testimonials__toggle" data-slider-toggle aria-pressed="false" aria-label="Pause testimonials">
     <i class="fa-solid fa-pause" aria-hidden="true"></i>
   </button>
 </section>
 
 <script>
-  import { initMarquee } from '../../scripts/marquee';
-  document.querySelectorAll<HTMLElement>('.testimonials').forEach((el) => initMarquee(el));
+  import { initTestimonialSlider } from '../../scripts/testimonial-slider';
+  document.querySelectorAll<HTMLElement>('.testimonials').forEach((el) => initTestimonialSlider(el));
 </script>
 
 <style>
@@ -97,47 +96,21 @@ const groups = [false, true]; // second pass is the loop copy
     align-self: stretch;
   }
 
-  /* ---- Marquee ---- */
-  .tmarquee {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 385px;
-    overflow: hidden;
-    padding: 4px 0 24px;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  }
-  .tmarquee:focus-visible { outline: 2px solid var(--color-green-dark-active); outline-offset: -2px; }
-  .tmarquee__track {
-    display: flex;
-    width: max-content;
-    animation: tmarquee var(--marquee-duration, 60s) linear infinite;
-  }
-  .tmarquee:hover .tmarquee__track,
-  .tmarquee:focus-within .tmarquee__track,
-  .tmarquee.is-paused .tmarquee__track { animation-play-state: paused; }
-  /* Each group ends with the same gap that separates cards, so -50% lands exactly on the copy. */
-  .tmarquee__group { display: flex; align-items: stretch; gap: 30px; padding-right: 30px; }
-  @keyframes tmarquee { to { transform: translateX(-50%); } }
+  /* ---- Slider (Figma 4007:619, arrows 4077:1551) ---- */
+  .tslider { position: absolute; left: 50%; top: 385px; width: 900px; margin-left: -450px; }
+  .tslider__list { display: grid; }
+  .tslide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(40px); transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s; }
+  .tslide.is-current { opacity: 1; visibility: visible; transform: none; }
+  .tslide__figure { display: flex; flex-direction: column; align-items: center; gap: 30px; margin: 0; }
+  .tslide__quote { margin: 0; font-weight: 600; font-size: 30px; line-height: 33px; text-align: center; color: var(--color-body); }
+  .tslide__person { display: flex; align-items: center; justify-content: center; gap: 15px; }
+  .tslide__avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; }
+  .tslide__who { display: flex; flex-direction: column; gap: 4px; }
+  .tslide__name { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: 0.25px; color: var(--color-green-dark-active); }
+  .tslide__role { font-size: 18px; line-height: 29px; color: var(--color-primary-green); }
 
-  .tcard { flex: 0 0 600px; display: flex; }
-  .tcard__figure {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    width: 100%;
-    margin: 0;
-    padding: 32px 36px;
-    background: var(--color-orange-light);
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(3, 43, 6, 0.12);
-  }
-  .tcard__mark { font-size: 24px; line-height: 24px; color: var(--color-primary-green); }
-  .tcard__quote { flex: 1 0 auto; margin: 0; font-weight: 500; font-size: 18px; line-height: 29px; color: var(--color-body); }
-  .tcard__person { display: flex; flex-direction: column; gap: 4px; }
-  .tcard__name { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: 0.25px; color: var(--color-green-dark-active); }
-  .tcard__role { font-size: 16px; line-height: 24px; color: var(--color-primary-green); }
+  .tarrows { position: absolute; left: 340px; right: 340px; top: 434px; display: flex; justify-content: space-between; pointer-events: none; }
+  .tarrows > :global(*) { pointer-events: auto; }
 
   .testimonials__toggle {
     position: absolute;
@@ -158,29 +131,23 @@ const groups = [false, true]; // second pass is the loop copy
   .testimonials__toggle:focus-visible { outline: 2px solid var(--color-green-dark-active); outline-offset: 3px; }
 
   @media (prefers-reduced-motion: reduce) {
-    .tmarquee { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 340px; -webkit-mask-image: none; mask-image: none; }
-    .tmarquee__track { animation: none; padding: 0 340px; }
-    .tmarquee__group[data-marquee-copy] { display: none; }
-    .tcard { scroll-snap-align: start; }
     .testimonials__toggle { display: none; }
   }
 
   @media (max-width: 1023.98px) {
-    .testimonials { height: auto; padding: 80px 20px 100px; display: flex; flex-direction: column; gap: 32px; overflow: hidden; }
+    .testimonials { height: auto; padding: 80px 20px 100px; display: flex; flex-direction: column; align-items: center; gap: 32px; overflow: hidden; }
     .testimonials__header { position: relative; left: auto; right: auto; top: auto; }
     .testimonials__title { font-size: 36px; line-height: 40px; }
-    .tmarquee { position: relative; left: auto; right: auto; top: auto; margin: 0 -20px; }
-    .tcard { flex-basis: 300px; }
-    .tcard__figure { padding: 24px; }
-    .tcard__quote { font-size: 16px; line-height: 26px; }
-    .tcard__name { font-size: 22px; line-height: 28px; }
-    .tcard__role { font-size: 14px; line-height: 22px; }
-    .testimonials__toggle { position: relative; right: auto; top: auto; align-self: center; }
+    .tslider { position: relative; left: auto; top: auto; width: 100%; max-width: 640px; margin: 0; }
+    .tslide__quote { font-size: 20px; line-height: 28px; }
+    .tslide__person { flex-direction: column; text-align: center; }
+    .tslide__avatar { width: 80px; height: 80px; }
+    .tslide__who { align-items: center; }
+    .tslide__name { font-size: 22px; line-height: 28px; }
+    .tslide__role { font-size: 14px; line-height: 22px; }
+    .tarrows { position: static; justify-content: center; gap: 24px; }
+    .testimonials__toggle { position: relative; right: auto; top: auto; }
     .testimonials__crumbs--right { left: auto; right: -40px; top: 10px; width: 120px; height: 80px; }
     .testimonials__crumbs--left { left: -60px; top: auto; bottom: -10px; width: 160px; height: 107px; }
-  }
-  @media (max-width: 1023.98px) and (prefers-reduced-motion: reduce) {
-    .tmarquee { scroll-padding: 0 20px; }
-    .tmarquee__track { padding: 0 20px; }
   }
 </style>

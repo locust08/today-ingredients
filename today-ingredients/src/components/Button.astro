@@ -63,8 +63,8 @@ const classes = ['btn', `btn--${variant}`, block && 'btn--block', cls].filter(Bo
 
   /* Primary */
   .btn--primary { background: var(--color-action-hover); color: #fff; filter: drop-shadow(4px 4px 0 var(--color-orange-accent)); }
-  .btn--primary:hover { background: var(--color-action-hover); }
-  .btn--primary:active { background: var(--color-dark-green); }
+  .btn--primary:hover { background: var(--color-dark-green); }
+  .btn--primary:active { background: var(--color-green-dark-hover); }
   .btn--primary:disabled, .btn--primary[aria-disabled='true'] { background: var(--color-primary-green); opacity: 0.4; cursor: not-allowed; }
 
   /* Brand: Button/Primary/Default instance used in content (brand/primary fill, yellow shadow) */
@@ -107,7 +107,9 @@ const classes = ['btn', `btn--${variant}`, block && 'btn--block', cls].filter(Bo
   .btn--underlined { color: var(--color-primary-green); }
   .btn--underlined-yellow { color: var(--color-orange-normal); }
   .btn--underlined .btn__icon, .btn--underlined-yellow .btn__icon { color: #fff; } /* white arrow per 4119:2054 */
-  .btn--underlined:hover .btn__label, .btn--underlined-yellow:hover .btn__label { text-decoration: underline; }
+  /* Hover: no underline (BugHerd); the label flips (flip-text) and the arrow nudges right. */
+  .btn--underlined .btn__icon, .btn--underlined-yellow .btn__icon { transition: transform 0.25s ease; }
+  .btn--underlined:hover .btn__icon, .btn--underlined-yellow:hover .btn__icon { transform: translateX(4px); }
 
   .btn:focus-visible { outline: 2px solid var(--color-orange-normal); outline-offset: 4px; }
 </style>

@@ -17,12 +17,12 @@ import { routes } from '../../data/nav';
   </div>
 
   <div class="about-intro__photo about-intro__photo--1" data-reveal="left">
-    <div class="about-intro__photo-inner">
+    <div class="about-intro__photo-inner" data-ripple>
       <img src="/images/home/about-photo-1.png" alt="Golden breaded corn dogs on skewers" loading="lazy" />
     </div>
   </div>
   <div class="about-intro__photo about-intro__photo--2" data-reveal="left" data-reveal-delay="200">
-    <div class="about-intro__photo-inner">
+    <div class="about-intro__photo-inner" data-ripple>
       <img src="/images/home/about-photo-2.png" alt="Chef preparing a breadcrumb coating station" loading="lazy" />
     </div>
   </div>
@@ -36,6 +36,7 @@ import { routes } from '../../data/nav';
 <style>
   .about-intro {
     position: relative;
+    z-index: 1; /* the front photo runs 88px over the next section, as drawn (BugHerd #5, #20) */
     height: 796px;
   }
   /* bg rectangle is 799px tall: 3px runs under the next section */

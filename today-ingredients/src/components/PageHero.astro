@@ -43,7 +43,7 @@ const style = `--hero-top:${contentTop / 16}rem;--hero-left:${contentLeft / 16}r
   .page-hero { position: relative; height: 600px; overflow: hidden; }
   .page-hero__bg, .page-hero__shade { position: absolute; inset: 0; width: 100%; height: 100%; }
   .page-hero__bg { object-fit: cover; }
-  .page-hero :global(.page-hero__wave) { top: auto; bottom: 0; }
+  .page-hero :global(.page-hero__wave) { top: auto; bottom: -1px; }
   .page-hero__content {
     position: absolute;
     left: var(--hero-left);
@@ -68,8 +68,9 @@ const style = `--hero-top:${contentTop / 16}rem;--hero-left:${contentLeft / 16}r
     /* Figma mobile banner: content starts 400/600 of the width down, 20px side padding */
     .page-hero { height: auto; padding: calc(100vw * 400 / 600) 20px calc(100vw * 31 / 600 + 20px); }
     .page-hero__bg { object-position: var(--hero-mpos); }
-    .page-hero__shade { background-image: var(--mobile-hero-shade) !important; }
+    /* Same colours and smooth side overlay as desktop, kept dark enough under the text (BugHerd #57, #59). */
+    .page-hero__shade { background-image: linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.7) 55%, rgba(0,0,0,0.45) 100%) !important; }
     .page-hero__content { position: relative; left: auto; top: auto; width: 100%; }
-    .page-hero__title { font-size: 32px; line-height: 36px; color: var(--color-title-light); }
+    .page-hero__title { font-size: 32px; line-height: 36px; }
   }
 </style>

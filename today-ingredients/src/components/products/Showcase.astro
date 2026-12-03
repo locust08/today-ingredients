@@ -5,6 +5,7 @@
  */
 import { fig } from '../../lib/figma';
 import Button from '../Button.astro';
+import BackLink from '../BackLink.astro';
 import type { Product } from '../../data/products';
 import { routes } from '../../data/nav';
 
@@ -14,9 +15,7 @@ const d = product.detail;
 const main = d?.mainImages ?? product.archiveImages;
 ---
 <section class="show bg-noise-light" {...fig('4015:1491')}>
-  <a class="show__back" href={routes.products} {...fig('4081:1659')}>
-    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Back</span>
-  </a>
+  <BackLink href={routes.products} figma="4081:1659" class="show__back" />
 
   <div class="show__gallery" data-gallery {...fig('4015:1492')}>
     <div class="show__main" data-gallery-main {...fig('4015:1493')}>
@@ -76,10 +75,7 @@ const main = d?.mainImages ?? product.archiveImages;
 
 <style>
   .show { position: relative; height: 884px; }
-  .show__back { position: absolute; left: 340px; top: 39px; display: flex; align-items: center; gap: 8px; text-transform: uppercase; white-space: nowrap; }
-  .show__back i { font-size: 18px; line-height: 23px; color: var(--color-primary-green); }
-  .show__back span { font-weight: 500; font-size: 16px; line-height: 26px; letter-spacing: 0.5px; color: var(--color-title); margin-right: -0.5px; }
-  .show__back:hover span { text-decoration: underline; }
+  .show :global(.show__back) { position: absolute; left: 340px; top: 39px; }
 
   .show__gallery { position: absolute; left: 340px; top: 80px; width: 580px; height: 724px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
   .show__main { position: relative; width: 100%; height: 600px; border-radius: 24px; overflow: hidden; flex-shrink: 0; }
@@ -101,9 +97,13 @@ const main = d?.mainImages ?? product.archiveImages;
 
   @media (max-width: 1023.98px) {
     .show { height: auto; padding: 24px 20px 60px; display: flex; flex-direction: column; gap: 24px; }
-    .show__back, .show__gallery, .show__info { position: relative; left: auto; top: auto; width: 100%; height: auto; }
+    .show__gallery, .show__info { position: relative; left: auto; top: auto; width: 100%; height: auto; }
+    .show :global(.show__back) { position: relative; left: auto; top: auto; align-self: flex-start; }
     .show__main { height: auto; aspect-ratio: 1; }
-    .show__thumb { width: 30%; height: auto; aspect-ratio: 1.4; }
+    /* Thumbnails share the row (BugHerd #17, #63: they collapsed to nothing). */
+    .show__thumbs { gap: 12px; }
+    .show__thumbs li { flex: 1 1 0; min-width: 0; max-width: 200px; }
+    .show__thumb { width: 100%; height: auto; aspect-ratio: 1.4; }
     .show__title { font-size: 40px; line-height: 44px; }
     .show__tagline { font-size: 22px; line-height: 28px; }
   }

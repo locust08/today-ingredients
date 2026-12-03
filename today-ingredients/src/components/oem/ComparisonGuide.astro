@@ -27,7 +27,7 @@ const rows = [
       </thead>
       <tbody>
         {rows.map(([id, a, b, c]) => (
-          <tr {...fig(id)}><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>
+          <tr {...fig(id)}><th scope="row" data-label="Requirement">{a}</th><td data-label="Recommended Direction">{b}</td><td data-label="Best For">{c}</td></tr>
         ))}
       </tbody>
     </table>
@@ -58,10 +58,19 @@ const rows = [
     .cmp { height: auto; padding: 80px 20px 60px; }
     .cmp__head { position: relative; left: auto; right: auto; top: auto; }
     .cmp__title { font-size: 36px; line-height: 40px; }
-    .cmp__table-wrap { position: relative; left: auto; right: auto; top: auto; margin-top: 32px; overflow-x: auto; }
-    .cmp__table { min-width: 640px; }
-    .cmp__table tr > :nth-child(1) { width: 180px; }
-    .cmp__table tr > :nth-child(2) { width: 220px; }
+    .cmp__table-wrap { position: relative; left: auto; right: auto; top: auto; margin-top: 32px; }
+    .cmp__table tr { gap: 12px; padding: 16px; }
+    .cmp__table tr > :nth-child(1) { width: 28%; }
+    .cmp__table tr > :nth-child(2) { width: 34%; }
     .cmp__table thead th { font-size: 18px; line-height: 23px; }
+  }
+  /* Phones: each row becomes a labelled block, so nothing is cut off (BugHerd #67). */
+  @media (max-width: 599.98px) {
+    .cmp__table, .cmp__table tbody { display: block; }
+    .cmp__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .cmp__table tbody tr { flex-direction: column; gap: 10px; }
+    .cmp__table tr > :nth-child(n) { width: 100%; }
+    .cmp__table tbody [data-label]::before { content: attr(data-label); display: block; font-size: 11px; line-height: 16px; letter-spacing: 1px; text-transform: uppercase; color: var(--color-text-secondary); }
+    .cmp__table tbody th { font-weight: 700; font-size: 16px; line-height: 24px; }
   }
 </style>

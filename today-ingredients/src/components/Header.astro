@@ -6,7 +6,7 @@
  * Mobile (< 1024px) hamburger panel is not in the design (builder's layout).
  * Sticky on every page (client meeting). Dark pages use the footer colour
  * (--color-green-dark-active); the homepage's transparent header turns that
- * colour once the page scrolls past the hero banner.
+ * colour as soon as the page is scrolled (BugHerd #26).
  */
 import { fig } from '../lib/figma';
 import Button from './Button.astro';
@@ -119,19 +119,12 @@ const logo = '/images/shared/logo-today-ingredients.png';
 
   const burger = document.querySelector<HTMLButtonElement>('.site-header__burger');
   const panel = document.getElementById('mobile-menu');
-  // Transparent header (homepage): solid footer colour once the hero banner has scrolled away.
+  // Transparent header (homepage): solid footer colour as soon as the user scrolls (BugHerd #26).
   const header = document.querySelector<HTMLElement>('.site-header--transparent');
-  const banner = document.querySelector<HTMLElement>('main > :first-child');
-  if (header && banner) {
-    let queued = false;
-    const update = () => {
-      queued = false;
-      header.classList.toggle('is-solid', banner.getBoundingClientRect().bottom <= header.offsetHeight);
-    };
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  if (header) {
+    const update = () => header.classList.toggle('is-solid', window.scrollY > 4);
     update();
-    addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
+    addEventListener('scroll', update, { passive: true });
   }
 
   burger?.addEventListener('click', () => {
@@ -166,6 +159,9 @@ const logo = '/images/shared/logo-today-ingredients.png';
 
   .site-header__logo { display: block; width: 200px; height: 123px; flex-shrink: 0; align-self: flex-start; }
   .site-header__logo img { width: 100%; height: 100%; object-fit: cover; }
+  /* Home: the logo slides in from the top on page load (Figma annotation I4035:1725;4006:695). */
+  .site-header--transparent .site-header__logo img { animation: logo-drop 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both; }
+  @keyframes logo-drop { from { transform: translateY(-110%); opacity: 0; } to { transform: none; opacity: 1; } }
 
   .site-nav { display: flex; align-items: center; gap: 40px; }
   /* Item widths are fixed to the Figma boxes (94 / 133 / 284 / 142) so text
@@ -190,14 +186,14 @@ const logo = '/images/shared/logo-today-ingredients.png';
   .menu-item__link, .menu-item__toggle { color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
   .menu-item__toggle { display: inline-flex; align-items: center; gap: 15px; }
   .menu-item__toggle i, .menu-item--dropdown i { color: var(--color-orange-normal); font-size: 18px; line-height: 23px; letter-spacing: 0.15px; }
-  .menu-item__toggle[aria-expanded='true'] i { transform: rotate(180deg); }
+  .menu-item__toggle i { transition: transform 0.3s ease; }
+  /* Only the Products arrow flips when its menu is open (BugHerd #22); Resources stays down (#24). */
+  .menu-item__toggle:not(.menu-item__toggle--text)[aria-expanded='true'] i { transform: rotate(180deg); }
 
-  /* Hover state 101:66: green text, underlined */
-  a.menu-item:hover, .menu-item__link:hover, .menu-item__toggle--text:hover span {
-    color: var(--color-primary-green);
-    text-decoration: underline;
-    text-decoration-skip-ink: none;
-  }
+  /* Hover: flip-text (Figma annotation) with a light colour change; no underline (BugHerd #21, #36, #37).
+     Figma 101:66 draws green text, which is hard to read on the dark header. */
+  a.menu-item, .menu-item__link, .menu-item__toggle--text span { transition: color 0.45s ease; }
+  a.menu-item:hover, .menu-item__link:hover, .menu-item__toggle--text:hover span { color: var(--color-title-light); }
   .menu-item:focus-visible, .menu-item__link:focus-visible, .menu-item__toggle:focus-visible { outline: 2px solid var(--color-orange-normal); outline-offset: 4px; }
 
   .dropdown {
@@ -225,13 +221,14 @@ const logo = '/images/shared/logo-today-ingredients.png';
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .dropdown a:hover, .dropdown a:focus-visible { color: var(--color-primary-green); text-decoration: underline; }
+  .dropdown a:hover, .dropdown a:focus-visible { color: var(--color-primary-green); }
 
   .site-header__burger, .mobile-menu { display: none; }
 
   @media (max-width: 1023.98px) {
     .site-header { height: 80px; padding: 0 20px; }
-    .site-header__logo { width: 104px; height: 64px; align-self: center; }
+    /* Flush with the top, as on desktop (BugHerd #54). */
+    .site-header__logo { width: 122px; height: 75px; align-self: flex-start; }
     .site-nav, .site-header :global(.site-header__cta) { display: none; }
     .site-header__burger {
       display: inline-flex;

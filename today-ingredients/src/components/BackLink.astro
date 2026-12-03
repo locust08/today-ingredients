@@ -1,0 +1,31 @@
+---
+/**
+ * "Back" link (product detail 4081:1659; also on article pages, BugHerd #19). Returns to the page
+ * the visitor came from when that was a page on this site; otherwise goes to `href` (BugHerd #48).
+ */
+import { fig } from '../lib/figma';
+
+interface Props { href: string; figma?: string; class?: string }
+const { href, figma, class: cls } = Astro.props;
+---
+<a class:list={['back-link', cls]} href={href} data-back {...(figma ? fig(figma) : {})}>
+  <i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span data-flip>Back</span>
+</a>
+
+<script>
+  import { cameFromThisSite } from '../scripts/back';
+  document.querySelectorAll<HTMLAnchorElement>('a[data-back]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || !cameFromThisSite(document.referrer, location.href, history.length)) return;
+      e.preventDefault();
+      history.back();
+    }),
+  );
+</script>
+
+<style>
+  .back-link { display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; white-space: nowrap; }
+  .back-link i { font-size: 18px; line-height: 23px; color: var(--color-primary-green); transition: transform 0.25s ease; }
+  .back-link span { font-weight: 500; font-size: 16px; line-height: 26px; letter-spacing: 0.5px; color: var(--color-title); margin-right: -0.5px; }
+  .back-link:hover i { transform: translateX(-4px); }
+</style>

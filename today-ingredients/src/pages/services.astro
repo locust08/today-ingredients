@@ -66,7 +66,7 @@ const steps = [
             <span class="svc-card__icon" aria-hidden="true"><i class={`fa-solid fa-${s.icon}`}></i></span>
             <h3 class="svc-card__title">{s.title}</h3>
             <p class="svc-card__text">{s.text}</p>
-            <a class="svc-card__link" href={s.link.href}>{s.link.label} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="svc-card__link" href={s.link.href}><span data-flip>{s.link.label}</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </li>
         ))}
       </ul>

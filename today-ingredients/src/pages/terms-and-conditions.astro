@@ -6,8 +6,13 @@
  * advice: the client (and their legal adviser) must review them before launch.
  */
 import TextPage from '../components/TextPage.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+import { company } from '../data/company';
+import { routes } from '../data/nav';
 
 const updated = '1 December 2026';
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 const sections = [
   {
     title: 'About These Terms',
@@ -83,37 +88,74 @@ const sections = [
 >
   <section class="legal bg-noise-light">
     <div class="legal__inner">
-      <p class="legal__updated">Last updated: {updated}</p>
-      <ol class="legal__list">
-        {sections.map((s) => (
-          <li class="legal__section">
-            <h2 class="legal__title">{s.title}</h2>
-            {s.body.map((p) => <p>{p}</p>)}
-          </li>
-        ))}
-        <li class="legal__section">
-          <h2 class="legal__title">Contact Us</h2>
-          <p>Today Ingredients Sdn. Bhd.<br />110-120, Jalan Sungai Keramat 3, Taman Klang Utama, Batu 5, Off Jalan Kapar, 42100 Klang, Selangor Darul Ehsan, Malaysia.</p>
-          <p>Email: <a href="mailto:today@today.com.my">today@today.com.my</a><br />Phone: <a href="tel:+60332914843">+603-3291 4843</a></p>
-        </li>
-      </ol>
+      <aside class="legal__side" aria-label="On this page">
+        <h2 class="legal__side-title">On this page</h2>
+        <ol class="legal__toc">
+          {sections.map((s) => <li><a href={`#${slug(s.title)}`}>{s.title}</a></li>)}
+          <li><a href="#contact">Contact Us</a></li>
+        </ol>
+      </aside>
+
+      <div class="legal__main">
+        <header class="legal__head" data-reveal="stagger">
+          <Badge tone="green" size="h6">Website Terms</Badge>
+          <h2 class="legal__heading">Please Read Before Using Our Website</h2>
+          <p class="legal__updated">Last updated: {updated}</p>
+        </header>
+
+        <ol class="legal__list">
+          {sections.map((s, i) => (
+            <li class="legal__card" id={slug(s.title)} data-reveal="up">
+              <span class="legal__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div class="legal__text">
+                <h3 class="legal__title">{s.title}</h3>
+                {s.body.map((p) => <p>{p}</p>)}
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div class="legal__contact" id="contact" data-reveal="up">
+          <h3 class="legal__contact-title">Questions About These Terms?</h3>
+          <p>{company.name}<br />{company.address}</p>
+          <p>Email: <a href={`mailto:${company.email}`}>{company.email}</a><br />Phone: <a href={`tel:${company.phoneHref}`}>{company.phone}</a></p>
+          <div><Button href={routes.contact} variant="secondary" icon="arrow-right">Contact Us</Button></div>
+        </div>
+      </div>
     </div>
   </section>
 </TextPage>
 
 <style>
   .legal { padding: 80px 50px 120px; }
-  .legal__inner { width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+  .legal__inner { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; align-items: start; max-width: 1240px; margin: 0 auto; }
+  .legal__side { position: sticky; top: 153px; display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px var(--color-green-light-hover); }
+  .legal__side-title, .legal__contact-title { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 28px; }
+  .legal__side-title { color: var(--color-title); }
+  .legal__toc { display: flex; flex-direction: column; gap: 4px; }
+  .legal__toc a { display: block; padding: 8px 12px; border-radius: 10px; font-size: 15px; line-height: 22px; color: var(--color-body); transition: background-color 0.2s ease, color 0.2s ease; }
+  .legal__toc a:hover { background: var(--color-primary-green); color: #fff; }
+  .legal__main { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+  .legal__head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .legal__heading { font-family: var(--font-display); font-weight: 900; font-size: 56px; line-height: 62px; letter-spacing: -0.5px; color: var(--color-title); }
   .legal__updated { font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
-  .legal__list { display: flex; flex-direction: column; gap: 40px; counter-reset: legal; }
-  .legal__section { display: flex; flex-direction: column; gap: 12px; counter-increment: legal; font-size: 18px; line-height: 29px; color: var(--color-body); }
-  .legal__title { font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 38px; color: var(--color-title); }
-  .legal__title::before { content: counter(legal) '. '; color: var(--color-primary-green); }
-  .legal__section a { color: var(--color-primary-green); }
+  .legal__list { display: flex; flex-direction: column; gap: 16px; }
+  .legal__card { display: flex; gap: 24px; padding: 32px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px var(--color-green-light-hover); }
+  .legal__num { display: flex; flex: none; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-title-light); font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--color-title); }
+  .legal__text { display: flex; flex-direction: column; gap: 12px; min-width: 0; font-size: 16px; line-height: 26px; color: var(--color-body); }
+  .legal__title { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; color: var(--color-title); }
+  .legal__contact { display: flex; flex-direction: column; gap: 16px; padding: 40px; border-radius: 20px; background: var(--color-green-dark-active); color: var(--color-body-light); font-size: 16px; line-height: 26px; }
+  .legal__contact-title { color: var(--color-title-light); font-size: 32px; line-height: 38px; }
+  .legal__contact a { color: var(--color-orange-normal); }
+  .legal__contact :global(.btn) { color: #fff; }
+
   @media (max-width: 1023.98px) {
     .legal { padding: 48px 20px 80px; }
-    .legal__inner { width: 100%; }
-    .legal__title { font-size: 26px; line-height: 32px; }
-    .legal__section { font-size: 16px; line-height: 26px; }
+    .legal__inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .legal__side { position: static; }
+    .legal__heading { font-size: 36px; line-height: 41px; }
+    .legal__card { flex-direction: column; gap: 16px; padding: 24px; }
+    .legal__title { font-size: 24px; line-height: 30px; }
+    .legal__contact { padding: 24px; }
   }
 </style>

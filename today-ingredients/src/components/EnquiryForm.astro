@@ -39,7 +39,7 @@ const uid = 'enq';
         </div>
         <div class="field">
           <label for={`${uid}-phone`}>Phone Number</label>
-          <input id={`${uid}-phone`} name="phone" type="tel" autocomplete="tel" required />
+          <input id={`${uid}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" required />
         </div>
       </div>
       <div class="row">
@@ -86,8 +86,7 @@ const uid = 'enq';
           {enquiryTypes.map((t, i) => (
             <label class="choice">
               <input type="radio" name="enquiryType" value={t} checked={i === 0} />
-              <i class="fa-regular fa-circle choice__off" aria-hidden="true"></i>
-              <i class="fa-solid fa-circle choice__on" aria-hidden="true"></i>
+              <span class="choice__mark choice__mark--radio" aria-hidden="true"></span>
               <span>{t}</span>
             </label>
           ))}
@@ -100,8 +99,7 @@ const uid = 'enq';
           {productList.map((p) => (
             <label class="choice">
               <input type="checkbox" name="products" value={p.name} />
-              <i class="fa-regular fa-square choice__off" aria-hidden="true"></i>
-              <i class="fa-solid fa-square-check choice__on" aria-hidden="true"></i>
+              <span class="choice__mark" aria-hidden="true"></span>
               <span>{p.name}</span>
             </label>
           ))}
@@ -111,21 +109,20 @@ const uid = 'enq';
       <div class="row" data-when="Export / Distribution" hidden>
         <div class="field">
           <label for={`${uid}-dest`}>Destination Address</label>
-          <input id={`${uid}-dest`} name="destinationAddress" type="text" />
+          <input id={`${uid}-dest`} name="destinationAddress" type="text" required />
         </div>
       </div>
 
       <div class="row">
         <div class="field">
           <label for={`${uid}-msg`}>Message / Product Requirements</label>
-          <textarea id={`${uid}-msg`} name="message" rows="1"></textarea>
+          <textarea id={`${uid}-msg`} name="message" rows="1" required></textarea>
         </div>
       </div>
 
       <label class="choice choice--consent">
         <input type="checkbox" name="consent" required />
-        <i class="fa-regular fa-square choice__off" aria-hidden="true"></i>
-        <i class="fa-solid fa-square-check choice__on" aria-hidden="true"></i>
+        <span class="choice__mark" aria-hidden="true"></span>
         <span>I agree to the Privacy Policy and consent to being contacted regarding my enquiry.</span>
       </label>
     </fieldset>
@@ -195,7 +192,9 @@ const uid = 'enq';
     color: var(--color-body);
     outline: none;
   }
-  textarea { height: 56px; resize: vertical; }
+  /* One line high so typed text sits directly on the underline (BugHerd #34, #73); grows while typing. */
+  textarea { height: 38px; resize: none; overflow: hidden; }
+  .field__err { margin: -4px 0 0; font-size: 13px; line-height: 18px; color: #c0392b; }
   input:focus, textarea:focus, select:focus { border-bottom-color: var(--color-primary-green); }
   [aria-invalid='true'] { border-bottom-color: #c0392b !important; }
 
@@ -207,14 +206,17 @@ const uid = 'enq';
   .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .choice { position: relative; display: flex; align-items: center; gap: 10px; font-size: 16px; line-height: 26px; color: var(--color-text-secondary); cursor: pointer; }
   .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .choice i { width: 16px; font-size: 16px; text-align: center; color: var(--color-body); }
-  .choice .choice__on { display: none; color: var(--color-primary-green); }
-  .choice input:checked ~ .choice__on { display: inline-block; }
-  .choice input:checked ~ .choice__off { display: none; }
-  .choice input:focus-visible ~ span { outline: 2px solid var(--color-orange-normal); outline-offset: 2px; }
+  /* White with an outline by default, filled green only when selected (BugHerd #33, #35). */
+  .choice__mark { flex: none; width: 16px; height: 16px; border: 1.5px solid var(--color-body); border-radius: 3px; background: #fff; transition: background-color 0.15s ease, border-color 0.15s ease; }
+  .choice__mark--radio { border-radius: 50%; }
+  .choice input:checked + .choice__mark { background: var(--color-primary-green); border-color: var(--color-primary-green); }
+  .choice input[type='checkbox']:checked + .choice__mark { background: var(--color-primary-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  .choice input:focus-visible ~ span:last-child { outline: 2px solid var(--color-orange-normal); outline-offset: 2px; }
   .choice--consent { align-items: flex-start; }
-  .choice--consent i { margin-top: 4px; }
-  .choice--consent[data-invalid] span { color: #c0392b; }
+  .choice--consent .choice__mark { margin-top: 5px; }
+  .choice--consent[data-invalid] span:last-child { color: #c0392b; }
+  .choice--consent[data-invalid] .choice__mark { border-color: #c0392b; }
+  .choice--consent + .field__err { margin-top: -24px; }
 
   .actions { display: flex; }
   .actions[hidden] { display: none; }

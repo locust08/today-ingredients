@@ -113,3 +113,16 @@ These were not built and not swept for annotations:
 - Draft frames: `variation-*`, `today-ingredients-landing`, `Specs Section - Variation 1/2`, `Product Cards Grid`, `healthy-food-recipes`.
 - The `dump` page.
 - Hidden layers.
+
+## BugHerd round 2 (3 Dec 2026): client changes that replace earlier behaviour
+
+| Before | Now | Reason |
+|---|---|---|
+| Testimonials marquee (client meeting). | One centred quote with avatar, arrows and autoplay (Figma 4007:612). One avatar photo reused. | BugHerd #31 |
+| Rotating food wheel (client meeting). | Static food images. | BugHerd #27 |
+| R&D steps position dots. | Removed; the row is still draggable. | BugHerd #47, matches Figma |
+| Home header solid after the hero. | Solid as soon as the page scrolls. | BugHerd #26 |
+| Menu hover: green underlined text (101:66). | Flip-text with a light-yellow colour change; no underline. Green is hard to read on the dark header. | BugHerd #21, #36-38; annotation 20 |
+| Both dropdown arrows flip. | Only Products flips. | BugHerd #22, #24 |
+| Phone/tablet banner: yellow title, bottom-up shade (4259:1396). | White title with a side overlay, as on desktop. | BugHerd #57, #59 |
+| OEM phone banner holds all text (4259:1455). | Photo banner holds title and lead; description sits below. | BugHerd #65 |

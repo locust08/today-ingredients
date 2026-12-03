@@ -22,8 +22,8 @@ const rows = [
         <Badge tone="yellow-light">Chronology</Badge>
         <h2 class="ms__title" {...fig('4014:888')}>Our Milestones</h2>
       </div>
-      <div class="ms__photo ms__photo--1" data-reveal="left" data-reveal-delay="150"><div class="ms__photo-inner"><img src="/images/about/milestones-photo-1.png" alt="Close-up of fine golden breadcrumbs" loading="lazy" /></div></div>
-      <div class="ms__photo ms__photo--2" data-reveal="left" data-reveal-delay="300"><div class="ms__photo-inner"><img src="/images/about/milestones-photo-2.png" alt="Hand dipping a dumpling into breadcrumbs" loading="lazy" /></div></div>
+      <div class="ms__photo ms__photo--1" data-reveal="left" data-reveal-delay="150"><div class="ms__photo-inner" data-ripple><img src="/images/about/milestones-photo-1.png" alt="Close-up of fine golden breadcrumbs" loading="lazy" /></div></div>
+      <div class="ms__photo ms__photo--2" data-reveal="left" data-reveal-delay="300"><div class="ms__photo-inner" data-ripple><img src="/images/about/milestones-photo-2.png" alt="Hand dipping a dumpling into breadcrumbs" loading="lazy" /></div></div>
     </div>
   </div>
 
@@ -43,7 +43,7 @@ const rows = [
 
 <style>
   .ms { position: relative; height: 1421px; background: var(--color-green-dark); }
-  .ms__wave { position: absolute; left: 0; top: 0; width: 100%; height: 100px; transform: scaleY(-1); }
+  .ms__wave { position: absolute; left: 0; top: -2px; width: 100%; height: 102px; transform: scaleY(-1); }
 
   /* Sticky side column: the track spans the section (minus 48px, as in Figma: 1373 of 1421). */
   .ms__side-track { position: absolute; left: 340px; top: 0; height: 1373px; pointer-events: none; }
@@ -56,7 +56,7 @@ const rows = [
     text-transform: capitalize; color: var(--color-title-light);
   }
   .ms__photo { position: absolute; display: flex; align-items: center; justify-content: center; }
-  .ms__photo-inner { flex: none; border-radius: 16px; overflow: hidden; }
+  .ms__photo-inner { position: relative; flex: none; border-radius: 16px; overflow: hidden; }
   .ms__photo-inner img { width: 100%; height: 100%; object-fit: cover; }
   .ms__photo--1 { left: 3.03px; top: 294.06px; width: 372.245px; height: 393.713px; }
   .ms__photo--1 .ms__photo-inner { width: 336.403px; height: 360.524px; rotate: -6deg; }
@@ -89,9 +89,9 @@ const rows = [
 
   @media (max-width: 1023.98px) {
     .ms { height: auto; padding: 80px 20px 60px; }
-    .ms__wave { height: 40px; }
+    .ms__wave { height: 42px; }
     .ms__side-track { position: relative; left: auto; height: auto; }
-    .ms__side { position: relative; width: 100%; height: auto; display: flex; flex-direction: column; gap: 24px; }
+    .ms__side { position: relative; top: auto; width: 100%; height: auto; display: flex; flex-direction: column; gap: 24px; }
     .ms__head { position: relative; top: auto; }
     .ms__title { font-size: 36px; line-height: 40px; }
     .ms__photo { position: relative; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; }

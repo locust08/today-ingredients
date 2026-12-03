@@ -75,6 +75,9 @@ test('form completes without network', async ({ page }) => {
   await expect(form.locator('[data-step="2"]')).toBeVisible();
   // Product Enquiry is selected by default and shows the product list.
   await expect(form.getByText('Interested Products')).toBeVisible();
+  // Required step-2 fields block submission (BugHerd #49).
+  await form.getByRole('button', { name: 'Submit' }).click();
+  await expect(form.getByText('Please choose at least one product.')).toBeVisible();
   await form.getByText('Export / Distribution').click();
   await expect(form.getByLabel('Destination Address')).toBeVisible();
   await expect(form.getByText('Interested Products')).toBeHidden();

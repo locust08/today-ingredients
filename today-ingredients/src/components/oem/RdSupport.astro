@@ -44,11 +44,6 @@ const steps = [
       </>
     ))}
   </ol>
-  <div class="rd__dots" role="group" aria-label="R&D steps position" data-reveal="fade" data-reveal-delay="300">
-    {steps.map((s, i) => (
-      <button type="button" class="rd__dot" data-rd-dot aria-label={`Show step ${s.n}: ${s.title}`} aria-current={i === 0 ? 'true' : undefined}></button>
-    ))}
-  </div>
 </section>
 
 <script>
@@ -56,18 +51,7 @@ const steps = [
   document.querySelectorAll<HTMLElement>('.rd').forEach((root) => {
     const track = root.querySelector<HTMLElement>('[data-rd-track]');
     if (!track) return;
-    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-rd-dot]'));
-    const drag = initDragScroll(track, { items: () => Array.from(track.querySelectorAll<HTMLElement>('[data-rd-card]')) });
-    const sync = () => {
-      const active = drag.current();
-      dots.forEach((d, i) => (i === active ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
-    };
-    let queued = false;
-    track.addEventListener('scroll', () => {
-      if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; sync(); }); }
-    }, { passive: true });
-    dots.forEach((d, i) => d.addEventListener('click', () => drag.goTo(i)));
-    sync();
+    initDragScroll(track, { items: () => Array.from(track.querySelectorAll<HTMLElement>('[data-rd-card]')) });
   });
 </script>
 
@@ -93,18 +77,6 @@ const steps = [
   }
   .rd-card { scroll-snap-align: start; }
 
-  .rd__dots { position: absolute; left: 926px; top: 572px; display: flex; align-items: center; gap: 4px; }
-  .rd__dot { position: relative; width: 28px; height: 28px; }
-  .rd__dot::before {
-    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
-    width: 12px; height: 12px; border-radius: 12px;
-    background: rgba(3, 43, 6, 0.28);
-    transition: width 0.25s ease, background-color 0.25s ease;
-  }
-  .rd__dot:hover::before { background: rgba(3, 43, 6, 0.5); }
-  .rd__dot[aria-current='true'] { width: 48px; }
-  .rd__dot[aria-current='true']::before { width: 36px; background: var(--color-primary-green); }
-  .rd__dot:focus-visible { outline: 2px solid var(--color-green-dark-active); outline-offset: 0; border-radius: 14px; }
   .rd-card {
     flex: 0 0 400px; height: 354px;
     display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
@@ -137,7 +109,6 @@ const steps = [
     .rd__title { font-size: 36px; line-height: 40px; }
     .rd__steps { position: relative; left: auto; top: auto; width: 100%; margin-top: 32px; padding: 0 calc(100% - 320px) 0 20px; scroll-padding-left: 20px; }
     .rd-card { flex-basis: 300px; height: auto !important; padding: 24px !important; }
-    .rd__dots { position: relative; left: auto; top: auto; margin-top: 16px; padding: 0 16px; }
     .rd-card__top { width: 100%; }
   }
 </style>

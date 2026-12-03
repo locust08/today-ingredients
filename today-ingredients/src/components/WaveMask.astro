@@ -30,9 +30,10 @@ const style = [
   .wave-mask {
     position: absolute;
     left: 0;
-    top: var(--wave-top);
+    /* 1px over the section edge, or a hairline shows through there (BugHerd #12-16, #68-70). */
+    top: calc(var(--wave-top) - 1px);
     width: 100%;
-    height: var(--wave-h);
+    height: calc(var(--wave-h) + 1px);
     -webkit-mask-size: 100% 100%;
     mask-size: 100% 100%;
     -webkit-mask-repeat: no-repeat;
@@ -43,6 +44,6 @@ const style = [
   .wave-mask--rotate { transform: rotate(180deg); }
   @media (max-width: 1023.98px) {
     /* Mobile banner waves: 31px tall at 600px wide per 100px of desktop wave */
-    .wave-mask { height: calc(var(--wave-r) * 100vw * 31 / 600); }
+    .wave-mask { height: calc(var(--wave-r) * 100vw * 31 / 600 + 1px); }
   }
 </style>

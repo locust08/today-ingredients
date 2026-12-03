@@ -27,11 +27,11 @@ test.describe('sticky header', () => {
     expect(await bg(header)).toBe(FOOTER_GREEN);
   });
 
-  test('home header turns solid after the hero banner', async ({ page }) => {
+  test('home header turns solid as soon as the page scrolls (BugHerd #26)', async ({ page }) => {
     await page.goto('/');
     const header = page.locator('header.site-header');
     await expect(header).not.toHaveClass(/is-solid/);
-    await page.evaluate(() => window.scrollTo(0, 1600));
+    await page.evaluate(() => window.scrollTo(0, 60));
     await expect(header).toHaveClass(/is-solid/);
     await expect.poll(() => bg(header)).toBe(FOOTER_GREEN);
     expect((await header.boundingBox())!.y).toBe(0);
@@ -90,65 +90,50 @@ test.describe('products carousel', () => {
   });
 });
 
-test.describe('testimonials marquee', () => {
-  test('three testimonials, duplicated for the loop, pause on hover', async ({ page }) => {
+test.describe('testimonials slider (BugHerd #31, Figma 4007:612)', () => {
+  test('one centred testimonial; arrows step through all three', async ({ page }) => {
     await page.goto('/');
-    const groups = page.locator('.tmarquee__group');
-    await expect(groups).toHaveCount(2);
-    await expect(groups.nth(0).locator('.tcard')).toHaveCount(3);
-    await expect(groups.nth(1)).toHaveAttribute('aria-hidden', 'true');
-    await expect(groups.nth(0)).toContainText('Hj. Ahmad Ridzuan');
-    await expect(groups.nth(0)).toContainText('Indo-Asean Food Import Ltd');
-    await expect(page.locator('[data-slider-prev], [data-slider-next]')).toHaveCount(0);
-    const track = page.locator('.tmarquee__track');
-    await page.locator('.tmarquee').scrollIntoViewIfNeeded();
-    const box = (await page.locator('.tmarquee').boundingBox())!;
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); // the cards move, so no actionability wait
-    await expect(track).toHaveCSS('animation-play-state', 'paused');
+    await expect(page.locator('[data-slide]')).toHaveCount(3);
+    const current = page.locator('[data-slide].is-current');
+    await expect(current).toHaveCount(1);
+    await expect(current).toContainText('Chef Kenji Wong');
+    await page.getByRole('button', { name: 'Next testimonial' }).click();
+    await expect(current).toContainText('Hj. Ahmad Ridzuan');
+    await page.getByRole('button', { name: 'Previous testimonial' }).click();
+    await page.getByRole('button', { name: 'Previous testimonial' }).click();
+    await expect(current).toContainText('Linus Sterling');
   });
 
-  test('pause button stops the marquee', async ({ page }) => {
+  test('autoplays, and the pause button stops it', async ({ page }) => {
+    await page.clock.install();
     await page.goto('/');
-    const btn = page.getByRole('button', { name: 'Pause testimonials' });
-    await btn.click();
-    await expect(btn).toHaveAttribute('aria-pressed', 'true');
+    const current = page.locator('[data-slide].is-current');
+    await page.clock.runFor(7500);
+    await expect(current).toContainText('Hj. Ahmad Ridzuan');
+    await page.getByRole('button', { name: 'Pause testimonials' }).click();
     await page.mouse.move(0, 0);
-    await expect(page.locator('.tmarquee__track')).toHaveCSS('animation-play-state', 'paused');
-  });
-
-  test('reduced motion: static scrollable row, no duplicate set', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
-    await expect(page.locator('.tmarquee')).toHaveCSS('overflow-x', 'auto');
-    await expect(page.locator('.tmarquee__group').nth(1)).toBeHidden();
-    await expect(page.locator('.tmarquee__track')).toHaveCSS('animation-name', 'none');
+    await page.clock.runFor(20000);
+    await expect(current).toContainText('Hj. Ahmad Ridzuan');
   });
 });
 
-test('breadcrumb styles wheel: foods ride a rotating hub', async ({ page }) => {
+test('breadcrumb styles card: six static food images (BugHerd #27)', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.foods__item')).toHaveCount(12);
-  await expect(page.locator('.foods__upright').first()).toHaveCSS('animation-direction', 'reverse');
+  await expect(page.locator('.foods__item')).toHaveCount(6);
+  expect(await page.locator('.foods').evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
 });
 
 test.describe('OEM', () => {
   const PATH = '/oem-breadcrumbs-solution';
 
-  test('R&D steps: dots scroll to a step and follow drag', async ({ page }) => {
+  test('R&D steps: no pagination dots, still draggable (BugHerd #47)', async ({ page }) => {
     await page.goto(PATH);
+    await expect(page.locator('[data-rd-dot], .rd__dots')).toHaveCount(0);
     const track = page.locator('[data-rd-track]');
-    const dots = page.locator('[data-rd-dot]');
-    await expect(dots).toHaveCount(4);
-    await expect(dots.first()).toHaveAttribute('aria-current', 'true');
     await track.scrollIntoViewIfNeeded();
-    await dots.nth(2).click();
-    await expect(dots.nth(2)).toHaveAttribute('aria-current', 'true');
-    await expect.poll(() => track.evaluate((el) => {
-      const card = el.querySelectorAll('[data-rd-card]')[2].getBoundingClientRect().left;
-      return Math.round(Math.abs(card - el.getBoundingClientRect().left));
-    })).toBeLessThan(2);
-    await mouseDrag(page, page.locator('[data-rd-card]').nth(2), 500);
-    await expect(dots.nth(1)).toHaveAttribute('aria-current', 'true');
+    await page.waitForTimeout(900);
+    await mouseDrag(page, page.locator('[data-rd-card]').first(), -500);
+    await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(100);
   });
 
   test('image cards lift on hover', async ({ page }) => {

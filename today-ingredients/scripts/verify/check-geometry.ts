@@ -11,9 +11,7 @@ export type GeometryFailure = { id: string; expected: Box; actual: Box; dx: numb
  */
 export const INTENTIONAL_CHANGES: Record<string, Record<string, string>> = {
   home: {
-    '4007:619': 'testimonial card is now a marquee card (600 wide, left-aligned)',
-    '4007:622': 'testimonial quote inside the marquee card',
-    '4007:623': 'testimonial attribution inside the marquee card',
+    '4007:623': 'testimonial author row is centred around its content (Figma stretches the frame to 900)',
   },
   about: {
     '4081:1708': 'Vision & Mission content moved up 30px, card photos 375px tall (first image bigger)',
@@ -44,7 +42,7 @@ export async function checkGeometry(page: Page, pageKey: string, opts: { toleran
     content:
       '[data-reveal],[data-reveal]>*,.is-scrub{opacity:1!important;transition:none!important}' +
       '[data-reveal=up],[data-reveal=left],[data-reveal=right],[data-reveal=stagger]>*,.is-scrub{transform:none!important}' +
-      '.fold__char,.foods__wheel,.foods__upright,.tmarquee__track{animation:none!important}',
+      '.fold__char,.site-header__logo img{animation:none!important}.tslide{transition:none!important;transform:none!important}',
   });
   const actuals = await page.$$eval('[data-figma]', (els) =>
     els.map((el) => {

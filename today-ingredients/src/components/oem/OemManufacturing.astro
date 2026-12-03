@@ -29,7 +29,7 @@ const r = (px: number) => `${px / 16}rem`;
     {cards.map((c, i) => (
       <li class="suit">
         <div class="suit__box" data-reveal="up" data-reveal-delay={i * 150} style={`left:${r(c.left)};top:${r(c.top)};width:${r(c.bw)};height:${r(c.bh)}`}>
-          <div class="suit__card" style={`rotate:${c.rot}deg`}>
+          <div class="suit__card img-zoom" style={`rotate:${c.rot}deg`}>
             <img src={c.img} alt={c.alt} loading="lazy" />
           </div>
         </div>

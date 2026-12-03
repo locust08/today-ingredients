@@ -169,7 +169,7 @@ import { jobs, jobsAreExamples } from '../data/careers';
   .apply__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .apply__field { display: flex; flex-direction: column; gap: 8px; }
   .apply__field > label, .apply__label { font-weight: 600; font-size: 15px; line-height: 22px; color: #fff; }
-  .apply__field > label span, .apply__label span { color: var(--color-orange-normal); }
+  .apply__field > label:not(.apply__file) span, .apply__label span { color: var(--color-orange-normal); }
   .apply input[type='text'], .apply input[type='email'], .apply input[type='tel'], .apply textarea, .apply select {
     width: 100%; padding: 12px 16px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;
     background: rgba(255, 255, 255, 0.06); color: #fff; font: inherit; font-size: 16px; line-height: 24px; outline: none;
@@ -217,7 +217,9 @@ import { jobs, jobsAreExamples } from '../data/careers';
   @media (max-width: 1279.98px) { .careers__inner { grid-template-columns: minmax(0, 1fr) 480px; gap: 48px; } }
   @media (max-width: 1023.98px) {
     .careers { padding: 48px 20px 80px; }
-    .careers__inner { grid-template-columns: 1fr; gap: 40px; }
+    /* minmax(0, 1fr): long content must not widen the column past the screen (BugHerd #71, #72). */
+    .careers__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .careers__jobs, .apply { min-width: 0; }
     .careers__title { font-size: 40px; line-height: 46px; }
     .job summary { padding: 16px 20px; }
     .job__title { font-size: 22px; line-height: 28px; }

@@ -24,18 +24,24 @@ import WaveMask from '../WaveMask.astro';
   .oem-hero__bg, .oem-hero__shade { position: absolute; inset: 0; width: 100%; height: 100%; }
   .oem-hero__bg { object-fit: cover; }
   .oem-hero__shade { background-image: linear-gradient(270deg, rgba(0,0,0,0.8) 50.325%, rgba(0,0,0,0.796) 51.33%, rgba(0,0,0,0.783) 52.26%, rgba(0,0,0,0.761) 53.127%, rgba(0,0,0,0.732) 53.942%, rgba(0,0,0,0.696) 54.717%, rgba(0,0,0,0.652) 55.463%, rgba(0,0,0,0.602) 56.191%, rgba(0,0,0,0.545) 56.914%, rgba(0,0,0,0.482) 57.643%, rgba(0,0,0,0.414) 58.389%, rgba(0,0,0,0.34) 59.164%, rgba(0,0,0,0.261) 59.979%, rgba(0,0,0,0.178) 60.845%, rgba(0,0,0,0.091) 61.776%, rgba(0,0,0,0) 62.781%); }
-  .oem-hero :global(.oem-hero__wave) { top: auto; bottom: 0; }
+  .oem-hero :global(.oem-hero__wave) { top: auto; bottom: -1px; }
   .oem-hero__content { position: absolute; left: 970px; top: 100px; width: 610px; display: flex; flex-direction: column; gap: 32px; }
   .oem-hero__head { display: flex; flex-direction: column; gap: 16px; }
   .oem-hero__title { font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 72px; letter-spacing: -0.5px; text-transform: capitalize; color: #fff; }
   .oem-hero__lead { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 28px; color: var(--color-title-light); }
   .oem-hero__body { display: flex; flex-direction: column; gap: 29px; font-size: 18px; line-height: 29px; color: #fff; }
   @media (max-width: 1023.98px) {
-    /* Figma mobile banner 4259:1455 */
-    .oem-hero { height: auto; padding: calc(100vw * 400 / 600) 20px calc(100vw * 31 / 600 + 20px); }
+    /* Figma mobile banner 4259:1455, kept short (BugHerd #65): photo behind the heading only,
+       the longer description sits below on the cream background. */
+    .oem-hero { height: auto; background: #feefcd url('/images/shared/noise-light.png') repeat; background-size: 160px 160px; }
+    .oem-hero__bg, .oem-hero__shade { height: 360px; }
     .oem-hero__bg { object-position: 27% 100%; }
-    .oem-hero__shade { background-image: var(--mobile-hero-shade); }
-    .oem-hero__content { position: relative; left: auto; top: auto; width: 100%; gap: 32px; }
+    .oem-hero__shade { background-image: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.82) 75%); }
+    .oem-hero :global(.oem-hero__wave) { top: calc(360px - var(--wave-r) * 100vw * 31 / 600); bottom: auto; }
+    .oem-hero__content { position: relative; left: auto; top: auto; width: 100%; gap: 0; }
+    .oem-hero__head { height: 360px; justify-content: flex-end; gap: 12px; padding: 0 20px calc(100vw * 31 / 600 + 28px); }
     .oem-hero__title { font-size: 32px; line-height: 36px; }
+    .oem-hero__lead { font-size: 18px; line-height: 24px; }
+    .oem-hero__body { gap: 16px; padding: 24px 20px 8px; font-size: 16px; line-height: 26px; color: var(--color-body); }
   }
 </style>

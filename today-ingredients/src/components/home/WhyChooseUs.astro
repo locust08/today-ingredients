@@ -2,9 +2,7 @@
 /**
  * "Why Food Processors Choose Today Ingredients" — Figma 4007:512 (1920 x 1281).
  * Annotation 4065:2055: "make the images inside here have circular animation".
- * Client meeting: a curved carousel wheel. The food images ride a circle whose
- * centre sits below the card, so they rise in from the bottom left, travel over
- * the top and sink out at the bottom right, staying upright (ferris wheel).
+ * BugHerd #27: the food images are static, as drawn (the client meeting's rotating wheel was removed).
  * Card 4040:1838: the photo fill could not be exported on its own, so the card is
  * the Figma render (text included); the HTML text is kept for screen readers.
  */
@@ -12,21 +10,16 @@ import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 import WaveMask from '../WaveMask.astro';
 
-// Food objects in the green card (4065:2055), from Figma.
-// box = rotated bounding box; inner = unrotated layer size; transform from Figma.
-// Order alternates food / breadcrumb so the same image never sits side by side on the wheel.
+// Food objects in the green card (4065:2055), static at their Figma positions (BugHerd #27).
+// x/y/bw/bh = rotated bounding box inside the 505 x 235 area; w/h = unrotated layer; DOM order = stacking.
 const foods = [
-  { id: '4065:2060', bw: 164.808, bh: 163.16, w: 122.94, h: 118.814, rot: -151.41, flip: false, src: '/images/home/why-food-object-1.png', crop: null },
-  { id: '4065:2057', bw: 124.435, bh: 122.688, w: 111.694, h: 113.65, rot: 84.15, flip: true, src: '/images/home/why-breadcrumb-object.png', crop: null },
-  { id: '4065:2059', bw: 171.402, bh: 171.931, w: 130.301, h: 129.243, rot: 65.71, flip: false, src: '/images/home/why-food-object-2.png', crop: null },
-  { id: '4065:2058', bw: 153.984, bh: 153.247, w: 111.694, h: 113.65, rot: 60.41, flip: true, src: '/images/home/why-breadcrumb-object.png', crop: null },
-  { id: '4087:1857', bw: 154.379, bh: 171.999, w: 148.323, h: 87.454, rot: -56.81, flip: false, src: '/images/home/why-crispy-cutlet.png', crop: { h: 144.84, l: -17.66, t: -25.58, w: 128.1 } },
-  { id: '4065:2065', bw: 154.375, bh: 155.035, w: 111.694, h: 113.65, rot: 31.14, flip: true, src: '/images/home/why-breadcrumb-object.png', crop: null },
+  { id: '4065:2060', x: -63, y: 75, bw: 164.808, bh: 163.16, w: 122.94, h: 118.814, rot: -151.41, flip: false, src: '/images/home/why-food-object-1.png', crop: null },
+  { id: '4065:2065', x: 31, y: 31, bw: 154.375, bh: 155.035, w: 111.694, h: 113.65, rot: 31.14, flip: true, src: '/images/home/why-breadcrumb-object.png', crop: null },
+  { id: '4065:2058', x: 71, y: 22, bw: 153.984, bh: 153.247, w: 111.694, h: 113.65, rot: 60.41, flip: true, src: '/images/home/why-breadcrumb-object.png', crop: null },
+  { id: '4065:2057', x: 123, y: 50, bw: 124.435, bh: 122.688, w: 111.694, h: 113.65, rot: 84.15, flip: true, src: '/images/home/why-breadcrumb-object.png', crop: null },
+  { id: '4065:2059', x: 253, y: 3, bw: 171.402, bh: 171.931, w: 130.301, h: 129.243, rot: 65.71, flip: false, src: '/images/home/why-food-object-2.png', crop: null },
+  { id: '4087:1857', x: 397, y: 70, bw: 154.379, bh: 171.999, w: 148.323, h: 87.454, rot: -56.81, flip: false, src: '/images/home/why-crispy-cutlet.png', crop: { h: 144.84, l: -17.66, t: -25.58, w: 128.1 } },
 ];
-// Wheel: SLOTS evenly spaced seats on a circle of RADIUS px, centre (in .foods.css) below the card.
-const SLOTS = 12;
-const RADIUS = 260;
-const seats = Array.from({ length: SLOTS }, (_, i) => ({ ...foods[i % foods.length], angle: (360 / SLOTS) * i }));
 const rem = (px: number) => `${px / 16}rem`;
 ---
 <section class="why bg-noise-green" {...fig('4007:512')}>
@@ -40,7 +33,7 @@ const rem = (px: number) => `${px / 16}rem`;
 
   <div class="why__grid" data-reveal="stagger" data-reveal-from="right" data-reveal-step="120">
     <article class="card card--first" {...fig('4040:1812')}>
-      <div class="card--first__img"><img src="/images/home/why-card-first-manufacturer.png" alt="Hand holding a golden breaded nugget above a plate" loading="lazy" /></div>
+      <div class="card--first__img img-zoom"><img src="/images/home/why-card-first-manufacturer.png" alt="Hand holding a golden breaded nugget above a plate" loading="lazy" /></div>
       <div class="card__text" {...fig('4040:1818')}>
         <h3 class="card__title card__title--dark">Malaysia’s first breadcrumbs manufacturer</h3>
         <p class="card__body card__body--dark">We set the standard in 1989 and continue to lead the local market with proven expertise.</p>
@@ -49,19 +42,15 @@ const rem = (px: number) => `${px / 16}rem`;
 
     <article class="card card--range" {...fig('4040:1826')}>
       <div class="foods" aria-hidden="true" {...fig('4065:2055')}>
-        <div class="foods__wheel">
-          {seats.map((f) => (
-            <div class="foods__item" style={`left:${rem(-f.bw / 2)};top:${rem(-f.bh / 2)};width:${rem(f.bw)};height:${rem(f.bh)};transform:rotate(${f.angle}deg) translateY(${rem(-RADIUS)}) rotate(${-f.angle}deg)`}>
-              <div class="foods__upright">
-                <div class="foods__layer" style={`width:${rem(f.w)};height:${rem(f.h)};rotate:${f.rot}deg;${f.flip ? 'scale:1 -1;' : ''}`}>
-                  {f.crop
-                    ? <img src={f.src} alt="" loading="lazy" style={`position:absolute;height:${f.crop.h}%;left:${f.crop.l}%;top:${f.crop.t}%;width:${f.crop.w}%;max-width:none`} />
-                    : <img src={f.src} alt="" loading="lazy" style="width:100%;height:100%" />}
-                </div>
-              </div>
+        {foods.map((f) => (
+          <div class="foods__item" data-node={f.id} style={`left:${rem(f.x)};top:${rem(f.y)};width:${rem(f.bw)};height:${rem(f.bh)}`}>
+            <div class="foods__layer" style={`width:${rem(f.w)};height:${rem(f.h)};rotate:${f.rot}deg;${f.flip ? 'scale:1 -1;' : ''}`}>
+              {f.crop
+                ? <img src={f.src} alt="" loading="lazy" style={`position:absolute;height:${f.crop.h}%;left:${f.crop.l}%;top:${f.crop.t}%;width:${f.crop.w}%;max-width:none`} />
+                : <img src={f.src} alt="" loading="lazy" style="width:100%;height:100%" />}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
       <div class="card__text" {...fig('4040:1827')}>
         <h3 class="card__title">Full range of breadcrumb styles</h3>
@@ -142,7 +131,7 @@ const rem = (px: number) => `${px / 16}rem`;
     border: 1px solid #000;
   }
   .card--first__img { position: relative; flex: 1 0 0; min-height: 1px; border-radius: 8px; overflow: hidden; }
-  .card--first__img img { position: absolute; height: 100%; left: -31.05%; top: 0; width: 196.85%; max-width: none; }
+  .card--first__img img { position: absolute; height: 100%; left: -31.05%; top: 0; width: 196.85%; max-width: none; object-fit: cover; }
 
   .card--range {
     left: 420px; top: 0; width: 505px; height: 386px;
@@ -150,16 +139,9 @@ const rem = (px: number) => `${px / 16}rem`;
     background: var(--color-primary-green);
   }
   .foods { position: relative; height: 235px; margin-bottom: -3px; overflow: clip; flex-shrink: 0; width: 100%; }
-  /* Wheel hub: a zero-size point 260px (RADIUS) below the top seat, centred in the card. */
-  .foods__wheel { position: absolute; left: 50%; top: 350px; width: 0; height: 0; }
   .foods__item { position: absolute; display: flex; align-items: center; justify-content: center; }
-  .foods__upright { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
   .foods__layer { position: relative; flex: none; overflow: hidden; }
   .foods__layer img { display: block; }
-  /* The hub turns; each seat counter-turns at the same rate so the food stays upright. */
-  :global(.js) .foods__wheel { animation: foods-wheel 40s linear infinite; }
-  :global(.js) .foods__upright { animation: foods-wheel 40s linear infinite reverse; }
-  @keyframes foods-wheel { to { transform: rotate(360deg); } }
 
   .card--cert {
     left: 945px; top: 0; width: 295px; height: 382px;
@@ -193,6 +175,8 @@ const rem = (px: number) => `${px / 16}rem`;
     .why__grid { position: relative; left: auto; top: auto; width: 100%; height: auto; margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
     .card { position: relative; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; }
     .card--first__img { height: 300px; flex: none; }
+    /* Keep the photo's own proportions (BugHerd #56). */
+    .card--first__img img { left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
     .card--perf { aspect-ratio: 505 / 307; }
     .foods { transform-origin: left top; }
   }

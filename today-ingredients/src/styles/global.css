@@ -76,3 +76,23 @@ ul, ol { list-style: none; }
 
 /* ---- Mobile banner (Figma 4259:1396 / 4259:1455, 600px wide) ---- */
 :root { --mobile-hero-shade: linear-gradient(180deg, rgba(0, 0, 0, 0) 39.987%, rgba(0, 0, 0, 0.017) 40.783%, rgba(0, 0, 0, 0.035) 41.496%, rgba(0, 0, 0, 0.056) 42.156%, rgba(0, 0, 0, 0.081) 42.794%, rgba(0, 0, 0, 0.11) 43.439%, rgba(0, 0, 0, 0.143) 44.122%, rgba(0, 0, 0, 0.183) 44.872%, rgba(0, 0, 0, 0.229) 45.721%, rgba(0, 0, 0, 0.282) 46.697%, rgba(0, 0, 0, 0.344) 47.832%, rgba(0, 0, 0, 0.414) 49.155%, rgba(0, 0, 0, 0.494) 50.696%, rgba(0, 0, 0, 0.585) 52.486%, rgba(0, 0, 0, 0.686) 54.554%, rgba(0, 0, 0, 0.8) 71.689%); }
+
+/* ---- Flip text hover (see src/scripts/flip-text.ts) ---- */
+.flip__w { display: inline-block; white-space: nowrap; }
+.flip__c { display: inline-block; overflow: hidden; vertical-align: top; }
+.flip__i { display: block; position: relative; white-space: pre; }
+.flip__i::after { content: attr(data-c); position: absolute; left: 0; top: 100%; }
+/* An animation, not a transition: the letters are created during the first hover. */
+@keyframes flip-up { to { transform: translateY(-100%); } }
+@media (hover: hover) {
+  a:hover .flip__i, button:hover .flip__i { animation: flip-up 0.45s cubic-bezier(0.6, 0, 0.2, 1) calc(var(--i) * 18ms) both; }
+}
+a:focus-visible .flip__i, button:focus-visible .flip__i { animation: flip-up 0.45s cubic-bezier(0.6, 0, 0.2, 1) calc(var(--i) * 18ms) both; }
+
+/* ---- Consistent image hover: a gentle zoom inside the image box ---- */
+.img-zoom { overflow: hidden; }
+.img-zoom img { transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) { .img-zoom:hover img { scale: 1.06; } }
+
+/* ---- Cursor ripple canvas (see src/scripts/ripple.ts) ---- */
+.ripple-canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; pointer-events: none; opacity: 0; }

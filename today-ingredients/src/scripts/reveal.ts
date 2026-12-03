@@ -25,9 +25,12 @@ export function initReveal(root: ParentNode = document): void {
       items.forEach((item, i) => {
         item.style.transitionDelay = `${delay + i * step}ms`;
         item.classList.add('is-revealed');
+        // Drop the delay afterwards, or it would also postpone the item's hover effects.
+        setTimeout(() => { item.style.transitionDelay = ''; }, delay + i * step + 800);
       });
     } else {
       el.style.transitionDelay = `${delay}ms`;
+      setTimeout(() => { el.style.transitionDelay = ''; }, delay + 800);
     }
     el.classList.add('is-revealed');
   };

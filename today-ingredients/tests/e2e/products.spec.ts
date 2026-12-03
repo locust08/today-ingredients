@@ -24,7 +24,7 @@ test('archive lists 5 cards in order', async ({ page }) => {
   await expect(page.locator('.acard__name')).toHaveText([
     'UK Breadcrumbs', 'Harder Breadcrumbs', 'Medium Hard Breadcrumbs', 'Japanese Medium Breadcrumbs', 'Japanese Style Breadcrumbs (Panko)',
   ]);
-  const hrefs = await page.locator('.acard a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  const hrefs = await page.locator('.acard__body a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   expect(hrefs).toEqual([
     '/products/uk-breadcrumbs', '/products/harder-breadcrumbs', '/products/medium-hard-breadcrumbs',
     '/products/japanese-medium-breadcrumbs', '/products/japanese-style-breadcrumbs',

@@ -1,19 +1,75 @@
 ---
-import HeroOnlyPage from '../components/HeroOnlyPage.astro';
-import EnquirySection from '../components/EnquirySection.astro';
+/**
+ * Contact Us — Figma hero 4263:2909 (hero only). Figma annotation on the header Contact Us button:
+ * "For contact us page, can follow Intergo's layout
+ * (https://intergo-furniture-review.sites.locus-t.com/contact). For banner of the page do the same
+ * like in about us page banner layout." BugHerd #6: company details left, form right, cream background.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Badge from '../components/Badge.astro';
+import { fig } from '../lib/figma';
+import { company } from '../data/company';
 ---
-<HeroOnlyPage
-  pageTitle="Contact Us — Today Ingredients"
-  heading="Get in Touch"
-  lead="We are here to support your product enquiries, OEM requirements and export needs. Reach out to our team for quotations, samples or technical information."
-  image="/images/contact-us/hero-bg.png"
-  wave="/images/contact-us/hero-bottom-wave.svg"
-  figmaId="4263:2909"
-  contentTop={360}
-  titleFigmaId="4263:2913"
-  leadFigmaId="4263:2914"
-  contentFigmaId="4263:2910"
->
-  <!-- Contact Us has only a hero in Figma; the shared enquiry section is its body (builder's call). -->
-  <EnquirySection figmaId="4119:2075" waveColor="noise-light" />
-</HeroOnlyPage>
+<BaseLayout title="Contact Us — Today Ingredients" headerVariant="dark">
+  <PageHero title="Get in Touch" image="/images/contact-us/hero-bg.png" figmaId="4263:2909" waveSrc="/images/contact-us/hero-bottom-wave.svg" waveFill="noise-light" contentTop={360} titleFigmaId="4263:2913">
+    <p class="contact-lead" {...fig('4263:2914')}>We are here to support your product enquiries, OEM requirements and export needs. Reach out to our team for quotations, samples or technical information.</p>
+  </PageHero>
+
+  <section class="contact bg-noise-light" id="enquiry">
+    <div class="contact__inner">
+      <div class="contact__details" data-reveal="stagger" data-reveal-from="left">
+        <Badge tone="yellow">Contact Us</Badge>
+        <h2 class="contact__title">Discuss Your Recipe Specs With Our Food Techs</h2>
+        <div class="contact__company">
+          <h3 class="contact__name">{company.name}</h3>
+          <p class="contact__reg">{company.registration}</p>
+        </div>
+        <ul class="contact__list">
+          <li>
+            <span class="contact__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+            <a href={company.mapUrl} target="_blank" rel="noopener">{company.address}</a>
+          </li>
+          <li>
+            <span class="contact__icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+            <a href={`tel:${company.phoneHref}`}>{company.phone}</a>
+          </li>
+          <li>
+            <span class="contact__icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+            <a href={`mailto:${company.email}`}>{company.email}</a>
+          </li>
+        </ul>
+      </div>
+      <div class="contact__form" data-reveal="right" data-reveal-delay="150">
+        <EnquiryForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-lead { align-self: stretch; font-size: 18px; line-height: 29px; color: var(--color-body-light); }
+  .contact { padding: 100px 50px 120px; }
+  .contact__inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 64px; width: 1320px; margin: 0 auto; }
+  .contact__details { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 520px; }
+  .contact__title { font-family: var(--font-display); font-weight: 900; font-size: 56px; line-height: 62px; letter-spacing: -0.5px; color: var(--color-title); }
+  .contact__company { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+  .contact__name { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; color: var(--color-title); }
+  .contact__reg { font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
+  .contact__list { display: flex; flex-direction: column; gap: 20px; }
+  .contact__list li { display: flex; align-items: flex-start; gap: 16px; font-size: 18px; line-height: 29px; color: var(--color-body); }
+  .contact__icon { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-primary-green); color: var(--color-title-light); font-size: 18px; }
+  .contact__list a { padding-top: 7px; transition: color 0.3s ease; }
+  .contact__list a:hover { color: var(--color-primary-green); }
+  .contact__form { width: 715px; }
+  .contact__form :global(.enquiry-form) { box-shadow: 0 12px 40px rgba(3, 43, 6, 0.12); }
+
+  @media (max-width: 1023.98px) {
+    .contact { padding: 56px 20px 72px; }
+    .contact__inner { flex-direction: column; gap: 40px; width: 100%; }
+    .contact__details, .contact__form { width: 100%; }
+    .contact__title { font-size: 36px; line-height: 41px; }
+    .contact__list li { font-size: 16px; line-height: 26px; }
+  }
+</style>

@@ -2,7 +2,7 @@
 /**
  * Single article / news post (EmDash "posts" collection). Not designed in Figma.
  * The footer annotation on Figma 2010:722 asks for the reference post layout
- * (https://jitrapadu.sites.locus-t.com/blog/ posts): a photo banner, a breadcrumb,
+ * (https://jitrapadu.sites.locus-t.com/blog/ posts): a photo banner, a Back link (BugHerd #19),
  * a centred 900px column (category, date, title, lead, photo, body), then related posts.
  */
 import { PortableText } from 'emdash/ui';
@@ -10,6 +10,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EnquirySection from '../EnquirySection.astro';
 import WaveMask from '../WaveMask.astro';
 import PostCard from './PostCard.astro';
+import BackLink from '../BackLink.astro';
 import type { Post } from '../../lib/cms';
 import { formatPostDate, postSections } from '../../data/posts';
 
@@ -25,13 +26,7 @@ const wave = `${section.href.replace(/^\//, '/images/')}/hero-bottom-wave.svg`;
   </div>
 
   <article class="post bg-noise-light">
-    <nav class="post__crumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">Home</a></li>
-        <li><a href={section.href}>{section.label}</a></li>
-        <li aria-current="page">{post.title}</li>
-      </ol>
-    </nav>
+    <div class="post__back-row"><BackLink href={section.href} /></div>
 
     <div class="post__inner">
       <header class="post__head" data-reveal="stagger">
@@ -52,7 +47,7 @@ const wave = `${section.href.replace(/^\//, '/images/')}/hero-bottom-wave.svg`;
       <div class="post-related__inner">
         <div class="post-related__head">
           <h2 class="post-related__title" id="related-title">Related Posts</h2>
-          <a class="post-related__all" href={section.href}>View all {section.label.toLowerCase()} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="post-related__all" href={section.href}><span data-flip>View all {section.label.toLowerCase()}</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
         <ul class="post-related__grid" data-reveal="stagger">
           {related.map((p) => <li><PostCard post={p} /></li>)}
@@ -70,11 +65,7 @@ const wave = `${section.href.replace(/^\//, '/images/')}/hero-bottom-wave.svg`;
   .post-banner :global(.post-banner__wave) { top: auto; bottom: -1px; }
 
   .post { padding: 24px 50px 80px; }
-  .post__crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
-  .post__crumbs li + li::before { content: '/'; margin-right: 8px; }
-  .post__crumbs a { color: var(--color-primary-green); text-decoration: none; }
-  .post__crumbs a:hover { text-decoration: underline; }
-  .post__crumbs [aria-current] { color: var(--color-body); }
+  .post__back-row { display: flex; }
 
   .post__inner { width: 900px; margin: 56px auto 0; display: flex; flex-direction: column; gap: 40px; }
   .post__head { display: flex; flex-direction: column; gap: 16px; }
@@ -98,7 +89,8 @@ const wave = `${section.href.replace(/^\//, '/images/')}/hero-bottom-wave.svg`;
   .post-related__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
   .post-related__title { font-family: var(--font-display); font-weight: 900; font-size: 48px; line-height: 54px; color: var(--color-title); }
   .post-related__all { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--color-primary-green); text-decoration: none; }
-  .post-related__all:hover { text-decoration: underline; }
+  .post-related__all i { transition: transform 0.25s ease; }
+  .post-related__all:hover i { transform: translateX(4px); }
   .post-related__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
   @media (max-width: 1023.98px) {
