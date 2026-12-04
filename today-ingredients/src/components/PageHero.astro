@@ -21,15 +21,16 @@ interface Props {
   titleFigmaId?: string;
   gradient?: string;      // CSS gradient over the photo
   mobilePosition?: string; // object-position of the photo below 1024px
+  mobileFocus?: number;    // below 1024px, centre this point of the photo (0 left, 1 right)
 }
 const {
   title, image, figmaId, waveSrc, waveFill,
-  contentTop = 428, contentWidth = 592, contentLeft = 84, contentGap = 16, titleFigmaId, mobilePosition = '100% 50%',
+  contentTop = 428, contentWidth = 592, contentLeft = 84, contentGap = 16, titleFigmaId, mobilePosition = '100% 50%', mobileFocus,
   gradient = 'linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.796) 36.628%, rgba(0,0,0,0.783) 39.651%, rgba(0,0,0,0.761) 43.189%, rgba(0,0,0,0.732) 46.629%, rgba(0,0,0,0.696) 50.409%, rgba(0,0,0,0.652) 52.347%, rgba(0,0,0,0.602) 54.625%, rgba(0,0,0,0.545) 56.999%, rgba(0,0,0,0.482) 58.938%, rgba(0,0,0,0.414) 61.7%, rgba(0,0,0,0.34) 63.59%, rgba(0,0,0,0.261) 65.383%, rgba(0,0,0,0.178) 67.321%, rgba(0,0,0,0.091) 68.727%, rgba(0,0,0,0) 70.132%)',
 } = Astro.props;
-const style = `--hero-top:${contentTop / 16}rem;--hero-left:${contentLeft / 16}rem;--hero-w:${contentWidth / 16}rem;--hero-gap:${contentGap / 16}rem;--hero-mpos:${mobilePosition}`;
+const style = `--hero-top:${contentTop / 16}rem;--hero-left:${contentLeft / 16}rem;--hero-w:${contentWidth / 16}rem;--hero-gap:${contentGap / 16}rem;--hero-mpos:${mobilePosition}` + (mobileFocus === undefined ? '' : `;--hero-focus:${mobileFocus}`);
 ---
-<section class="page-hero" style={style} {...(figmaId ? fig(figmaId) : {})}>
+<section class:list={['page-hero', mobileFocus !== undefined && 'page-hero--focus']} style={style} {...(figmaId ? fig(figmaId) : {})}>
   <img class="page-hero__bg" src={image} alt="" fetchpriority="high" />
   <div class="page-hero__shade" style={`background-image:${gradient}`} aria-hidden="true"></div>
   <div class="page-hero__content">
@@ -68,8 +69,12 @@ const style = `--hero-top:${contentTop / 16}rem;--hero-left:${contentLeft / 16}r
     /* Figma mobile banner: content starts 400/600 of the width down, 20px side padding */
     .page-hero { height: auto; padding: calc(100vw * 400 / 600) 20px calc(100vw * 31 / 600 + 20px); }
     .page-hero__bg { object-position: var(--hero-mpos); }
-    /* Same colours and smooth side overlay as desktop, kept dark enough under the text (BugHerd #57, #59). */
-    .page-hero__shade { background-image: linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.7) 55%, rgba(0,0,0,0.45) 100%) !important; }
+    /* Phone and tablet: dark at the bottom, light at the top (BugHerd #77-#83). The stops are tied
+       to the width, like the padding above the text, so the shade is dark from the title down
+       however long the description is. */
+    .page-hero__shade { background-image: linear-gradient(180deg, rgba(0,0,0,0.05) 0, rgba(0,0,0,0.3) calc(100vw * 0.42), rgba(0,0,0,0.72) calc(100vw * 0.66), rgba(0,0,0,0.9) 100%) !important; }
+    /* A photo with a subject: put that point of the photo in the middle of the screen. */
+    .page-hero--focus .page-hero__bg { left: 50%; width: auto; max-width: none; transform: translateX(calc(var(--hero-focus) * -100%)); }
     .page-hero__content { position: relative; left: auto; top: auto; width: 100%; }
     .page-hero__title { font-size: 32px; line-height: 36px; }
   }

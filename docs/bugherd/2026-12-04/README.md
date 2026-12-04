@@ -8,3 +8,14 @@
 ## Verification
 
 - `npx vitest run`, `npx playwright test`; screenshots of the section at 1920 and 375 px.
+
+## Second round, 4 December
+
+| Task | Page | Feedback | Change |
+|---|---|---|---|
+| #75 | `/gallery` | Gallery not appearing on phone | The reveal needed 15% of the grid on screen, impossible for a 4695 px grid on a 667 px screen. It now also reveals once 15% of the screen is covered. |
+| #76 | phone menu | Missing dropdown icon | Chevrons on Products and Resources; they flip when open. |
+| #77-#80, #82, #83 | Gallery, Articles, News, Career, Products, About | Overlay bottom (dark) to top (light) on mobile | Applied below 1024 px to every inner-page banner, including Services and Terms. Reverses the side overlay from #57/#59 on phone and tablet. |
+| #81 | `/contact-us` | Same overlay; centre the girl | Photo centred on her below 1024 px. |
+
+Verification: `tests/e2e/mobile-feedback.spec.ts`, full test run, screenshots at 375 and 768 px.

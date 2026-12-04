@@ -43,13 +43,16 @@ export function initReveal(root: ParentNode = document): void {
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
-        if (e.isIntersecting) {
+        // 15% of the element, or 15% of the screen for blocks much taller than the screen: a
+        // single-column gallery is so tall that 15% of it never fits on a phone (BugHerd #75).
+        const enough = e.intersectionRatio >= 0.15 || e.intersectionRect.height >= window.innerHeight * 0.15;
+        if (e.isIntersecting && enough) {
           reveal(e.target as HTMLElement);
           io.unobserve(e.target);
         }
       }
     },
-    { threshold: 0.15, rootMargin: '0px 0px -5% 0px' },
+    { threshold: Array.from({ length: 16 }, (_, i) => i / 100), rootMargin: '0px 0px -5% 0px' },
   );
   els.filter((el) => !el.hasAttribute('data-reveal-scrub')).forEach((el) => io.observe(el));
 

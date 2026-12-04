@@ -59,13 +59,13 @@ const logo = '/images/shared/logo-today-ingredients.png';
   <div class="mobile-menu" id="mobile-menu" hidden>
     <a href={routes.about}>About Us</a>
     <details>
-      <summary>Products</summary>
+      <summary>Products <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
       <a href={routes.products}>All Products</a>
       {products.map((p) => <a href={routes.product(p.slug)}>{p.name}</a>)}
     </details>
     <a href={routes.oem}>OEM Breadcrumbs Solution</a>
     <details>
-      <summary>Resources</summary>
+      <summary>Resources <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
       {resources.map((r) => <a href={r.href}>{r.label}</a>)}
     </details>
     <a href={routes.contact}>Contact Us</a>
@@ -264,5 +264,10 @@ const logo = '/images/shared/logo-today-ingredients.png';
       cursor: pointer;
     }
     .mobile-menu details a { padding-left: 16px; color: var(--color-title-light); }
+    /* Dropdown icon on the menu groups (BugHerd #76); it flips while the group is open. */
+    .mobile-menu summary { display: flex; align-items: center; justify-content: space-between; list-style: none; }
+    .mobile-menu summary::-webkit-details-marker { display: none; }
+    .mobile-menu summary i { color: var(--color-orange-normal); font-size: 18px; line-height: 23px; transition: transform 0.3s ease; }
+    .mobile-menu details[open] summary i { transform: rotate(180deg); }
   }
 </style>
