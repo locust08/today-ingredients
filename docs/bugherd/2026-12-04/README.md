@@ -19,3 +19,7 @@
 | #81 | `/contact-us` | Same overlay; centre the girl | Photo centred on her below 1024 px. |
 
 Verification: `tests/e2e/mobile-feedback.spec.ts`, full test run, screenshots at 375 and 768 px.
+
+## Clarification on #5 (4 December)
+
+The animation wanted is the one in the About section of the Chemlab homepage: photos drift against the cursor, the front one further (14 px and 30 px). It replaces the water ripple on the Home About photos and, for #7 (same wording), on the About milestone photos. Mouse only; off under reduced motion. Verified by `tests/e2e/parallax.spec.ts`.

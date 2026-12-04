@@ -128,3 +128,4 @@ These were not built and not swept for annotations:
 | Phone/tablet banner: yellow title, bottom-up shade (4259:1396). | White title with a side overlay, as on desktop. | BugHerd #57, #59 |
 | OEM phone banner holds all text (4259:1455). | Photo banner holds title and lead; description sits below. | BugHerd #65 |
 | Phone/tablet banners: side overlay as on desktop (BugHerd #57, #59). | Overlay dark at the bottom, light at the top, on every inner-page banner below 1024px. Contact banner centred on the person. | BugHerd #77-83 (4 Dec) |
+| Cursor water ripple on the Home About and Milestones photos (3 Dec). | Photos drift against the cursor, front one further, as in the Chemlab homepage About section. | Clarification of BugHerd #5 (and #7, same wording) |

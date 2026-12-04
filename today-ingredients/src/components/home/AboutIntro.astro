@@ -9,7 +9,7 @@ import Badge from '../Badge.astro';
 import Button from '../Button.astro';
 import { routes } from '../../data/nav';
 ---
-<section class="about-intro bg-noise-light">
+<section class="about-intro bg-noise-light" data-parallax>
   <div class="about-intro__bg bg-noise-light" aria-hidden="true" {...fig('4035:1786')}></div>
   <div class="about-intro__header" data-reveal="stagger" data-reveal-from="left" {...fig('4007:492')}>
     <Badge tone="yellow">Our Heritage</Badge>
@@ -17,12 +17,12 @@ import { routes } from '../../data/nav';
   </div>
 
   <div class="about-intro__photo about-intro__photo--1" data-reveal="left">
-    <div class="about-intro__photo-inner" data-ripple>
+    <div class="about-intro__photo-inner" data-depth="14">
       <img src="/images/home/about-photo-1.png" alt="Golden breaded corn dogs on skewers" loading="lazy" />
     </div>
   </div>
   <div class="about-intro__photo about-intro__photo--2" data-reveal="left" data-reveal-delay="200">
-    <div class="about-intro__photo-inner" data-ripple>
+    <div class="about-intro__photo-inner" data-depth="30">
       <img src="/images/home/about-photo-2.png" alt="Chef preparing a breadcrumb coating station" loading="lazy" />
     </div>
   </div>

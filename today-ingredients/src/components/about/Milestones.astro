@@ -13,7 +13,7 @@ const rows = [
   { id: '4014:938', year: 'Today', title: 'Industry Leader', text: "Recognised as Malaysia's trusted breadcrumbs specialist with over 40 years of aggregate family and industrial expertise." },
 ];
 ---
-<section class="ms" {...fig('4014:884')}>
+<section class="ms" data-parallax {...fig('4014:884')}>
   <img class="ms__wave" src="/images/about/milestones-top-wave.svg" alt="" width="1920" height="100" />
 
   <div class="ms__side-track">
@@ -22,8 +22,8 @@ const rows = [
         <Badge tone="yellow-light">Chronology</Badge>
         <h2 class="ms__title" {...fig('4014:888')}>Our Milestones</h2>
       </div>
-      <div class="ms__photo ms__photo--1" data-reveal="left" data-reveal-delay="150"><div class="ms__photo-inner" data-ripple><img src="/images/about/milestones-photo-1.png" alt="Close-up of fine golden breadcrumbs" loading="lazy" /></div></div>
-      <div class="ms__photo ms__photo--2" data-reveal="left" data-reveal-delay="300"><div class="ms__photo-inner" data-ripple><img src="/images/about/milestones-photo-2.png" alt="Hand dipping a dumpling into breadcrumbs" loading="lazy" /></div></div>
+      <div class="ms__photo ms__photo--1" data-reveal="left" data-reveal-delay="150"><div class="ms__photo-inner" data-depth="14"><img src="/images/about/milestones-photo-1.png" alt="Close-up of fine golden breadcrumbs" loading="lazy" /></div></div>
+      <div class="ms__photo ms__photo--2" data-reveal="left" data-reveal-delay="300"><div class="ms__photo-inner" data-depth="30"><img src="/images/about/milestones-photo-2.png" alt="Hand dipping a dumpling into breadcrumbs" loading="lazy" /></div></div>
     </div>
   </div>
 
@@ -48,7 +48,7 @@ const rows = [
   /* Sticky side column: the track spans the section (minus 48px, as in Figma: 1373 of 1421). */
   .ms__side-track { position: absolute; left: 340px; top: 0; height: 1373px; pointer-events: none; }
   /* Sticks just below the sticky site header (133px). */
-  .ms__side { position: sticky; top: 133px; width: 504px; height: 842px; overflow: clip; pointer-events: auto; }
+  .ms__side { position: sticky; top: 133px; width: 504px; height: 842px; overflow: clip; overflow-clip-margin: 32px; pointer-events: auto; }
   .ms__head { position: absolute; left: 0; right: 0; top: 120px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
   .ms__title {
     align-self: stretch;
