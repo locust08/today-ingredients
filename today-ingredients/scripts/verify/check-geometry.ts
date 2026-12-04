@@ -42,7 +42,7 @@ export async function checkGeometry(page: Page, pageKey: string, opts: { toleran
     content:
       '[data-reveal],[data-reveal]>*,.is-scrub{opacity:1!important;transition:none!important}' +
       '[data-reveal=up],[data-reveal=left],[data-reveal=right],[data-reveal=stagger]>*,.is-scrub{transform:none!important}' +
-      '.fold__char,.site-header__logo img{animation:none!important}.tslide{transition:none!important;transform:none!important}',
+      '.fold__char,.foods__wheel,.foods__upright,.site-header__logo img{animation:none!important}.tslide{transition:none!important;transform:none!important}',
   });
   const actuals = await page.$$eval('[data-figma]', (els) =>
     els.map((el) => {

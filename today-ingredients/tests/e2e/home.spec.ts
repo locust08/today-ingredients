@@ -37,11 +37,20 @@ test('annotations applied', async ({ page }) => {
   await expect(page.locator('.hero__actions')).toHaveAttribute('data-reveal', 'stagger');
   await expect(page.locator('.about-intro__header')).toHaveAttribute('data-reveal', 'stagger');
   await expect(page.locator('.about-intro__photo')).toHaveCount(2);
-  // 4065:2055 food images: static (BugHerd #27). 4007:619 autoplay slider (BugHerd #31).
-  await expect(page.locator('.foods__item')).toHaveCount(6);
+  // 4065:2055 circular animation (BugHerd #74). 4007:619 autoplay slider (BugHerd #31).
+  await expect(page.locator('.foods__wheel')).toHaveCSS('animation-name', 'foods-wheel');
   await expect(page.locator('[data-slider] [data-slide]')).toHaveCount(3);
   await expect(page.locator('.testimonials__crumbs--right')).toHaveAttribute('data-reveal', 'right');
   await expect(page.locator('.testimonials__crumbs--left')).toHaveAttribute('data-reveal', 'left');
+});
+
+test('performance card plays a muted video behind its text (BugHerd #8, #28)', async ({ page }) => {
+  await page.goto('/');
+  const video = page.locator('.card--perf video');
+  await video.scrollIntoViewIfNeeded();
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.muted && v.loop)).toBe(true);
+  await expect(page.locator('.card--perf h3')).toBeVisible();
 });
 
 test('no annotation text or figma tags leak into html', async ({ page }) => {

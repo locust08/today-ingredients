@@ -117,10 +117,11 @@ test.describe('testimonials slider (BugHerd #31, Figma 4007:612)', () => {
   });
 });
 
-test('breadcrumb styles card: six static food images (BugHerd #27)', async ({ page }) => {
+test('breadcrumb styles wheel: foods ride a rotating hub (BugHerd #74)', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.foods__item')).toHaveCount(6);
-  expect(await page.locator('.foods').evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+  await expect(page.locator('.foods__item')).toHaveCount(12);
+  await expect(page.locator('.foods__wheel')).toHaveCSS('animation-name', 'foods-wheel');
+  await expect(page.locator('.foods__upright').first()).toHaveCSS('animation-direction', 'reverse');
 });
 
 test.describe('OEM', () => {

@@ -119,7 +119,8 @@ These were not built and not swept for annotations:
 | Before | Now | Reason |
 |---|---|---|
 | Testimonials marquee (client meeting). | One centred quote with avatar, arrows and autoplay (Figma 4007:612). One avatar photo reused. | BugHerd #31 |
-| Rotating food wheel (client meeting). | Static food images. | BugHerd #27 |
+| Static food images (BugHerd #27, 3 Dec). | Rotating food wheel again, as in the client meeting and annotation 4065:2055. | BugHerd #74 (4 Dec) |
+| Performance card: still photo with text baked in. | Muted looping video with HTML text. | BugHerd #8, #28 |
 | R&D steps position dots. | Removed; the row is still draggable. | BugHerd #47, matches Figma |
 | Home header solid after the hero. | Solid as soon as the page scrolls. | BugHerd #26 |
 | Menu hover: green underlined text (101:66). | Flip-text with a light-yellow colour change; no underline. Green is hard to read on the dark header. | BugHerd #21, #36-38; annotation 20 |
