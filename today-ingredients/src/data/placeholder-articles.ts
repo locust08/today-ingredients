@@ -23,7 +23,7 @@ export const placeholderArticles: PlaceholderArticle[] = [
     title: 'Choosing the Right Breadcrumb for Your Product',
     excerpt: 'Texture, colour and cooking method all shape which breadcrumb works best. A quick guide to matching crumb style to your application.',
     publishedAt: '2026-11-24T02:00:00.000Z',
-    image: '/images/gallery/photos/applications-golden-nuggets.jpg',
+    image: '/images/gallery/photos/applications-golden-nuggets.webp',
     imageAlt: 'Golden breaded nuggets in a wire basket',
     body: [
       'The right breadcrumb does more than add crunch. It shapes how a product looks on the shelf, how it holds up in the freezer and how it eats after frying, baking or air-frying. Start with the result you want, then work back to the crumb.',
@@ -41,7 +41,7 @@ export const placeholderArticles: PlaceholderArticle[] = [
     title: 'Panko vs Regular Breadcrumbs: What Is the Difference?',
     excerpt: 'Japanese-style panko and regular breadcrumbs behave very differently in the fryer. Here is how flake shape changes texture, oil pick-up and appearance.',
     publishedAt: '2026-11-17T02:00:00.000Z',
-    image: '/images/gallery/photos/products-white-panko.jpg',
+    image: '/images/gallery/photos/products-white-panko.webp',
     imageAlt: 'White panko breadcrumbs in a wooden spoon',
     body: [
       'Panko and regular breadcrumbs are both made from bread, but the way they are produced gives them a very different shape, and that shape changes everything about the final coating.',
@@ -58,7 +58,7 @@ export const placeholderArticles: PlaceholderArticle[] = [
     title: 'Getting a Consistent Coating on Automated Breading Lines',
     excerpt: 'On automated battering and breading lines, the breadcrumb has to work with the machinery as well as the product. What to check for even, repeatable coverage.',
     publishedAt: '2026-11-10T02:00:00.000Z',
-    image: '/images/gallery/photos/applications-coating-prawns.jpg',
+    image: '/images/gallery/photos/applications-coating-prawns.webp',
     imageAlt: 'Prawns being coated in breadcrumbs',
     body: [
       'For manufacturers using automated battering and breading lines, consistency is everything. A suitable breadcrumb must flow well through the machinery, coat each piece evenly and keep its quality after freezing, packing and cooking.',
@@ -75,7 +75,7 @@ export const placeholderArticles: PlaceholderArticle[] = [
     title: 'Breadcrumbs for Frozen Food: Keeping the Crunch',
     excerpt: 'Frozen coated products face moisture, handling and reheating. How breadcrumb choice helps them stay crisp from the freezer to the plate.',
     publishedAt: '2026-11-03T02:00:00.000Z',
-    image: '/images/gallery/photos/applications-crumbed-skewers.jpg',
+    image: '/images/gallery/photos/applications-crumbed-skewers.webp',
     imageAlt: 'Crumbed skewers fresh from the fryer',
     body: [
       'Frozen coated foods have a tough journey: par-frying, freezing, storage, transport and finally reheating in an oven, fryer or air fryer. The coating has to survive all of it and still deliver a crisp bite.',
@@ -92,7 +92,7 @@ export const placeholderArticles: PlaceholderArticle[] = [
     title: 'From Idea to Production: How Our R&D Process Works',
     excerpt: 'Developing a custom breadcrumb follows four clear steps, from the first consultation to regular commercial supply.',
     publishedAt: '2026-10-27T02:00:00.000Z',
-    image: '/images/gallery/photos/applications-chef-preparation.jpg',
+    image: '/images/gallery/photos/applications-chef-preparation.webp',
     imageAlt: 'Chef preparing a breading station',
     body: [
       'Our R&D process helps customers move from a product idea to practical production. It follows four steps, so both teams know what happens next.',
@@ -111,7 +111,7 @@ export const placeholderArticles: PlaceholderArticle[] = [
     title: 'What Halal and ISO 22000 Certification Mean for Buyers',
     excerpt: 'Certifications are a quick way to check a supplier. A short guide to what Halal and ISO 22000 cover when you source breadcrumbs.',
     publishedAt: '2026-10-20T02:00:00.000Z',
-    image: '/images/gallery/photos/operations-loading-shipment.jpg',
+    image: '/images/gallery/photos/operations-loading-shipment.webp',
     imageAlt: 'Team loading cartons for shipment',
     body: [
       'When you source an ingredient for your own products, your supplier’s standards become part of your product. Certifications give buyers a quick, independent check.',

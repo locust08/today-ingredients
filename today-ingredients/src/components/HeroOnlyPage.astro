@@ -20,10 +20,11 @@ interface Props {
   titleFigmaId: string;
   leadFigmaId: string;
   contentFigmaId: string;
+  noindex?: boolean;
 }
 const p = Astro.props;
 ---
-<BaseLayout title={p.pageTitle} headerVariant="dark">
+<BaseLayout title={p.pageTitle} headerVariant="dark" seo={{ noindex: p.noindex }}>
   <PageHero title={p.heading} image={p.image} figmaId={p.figmaId} waveSrc={p.wave} waveFill="noise-light" contentLeft={160} contentTop={p.contentTop} contentWidth={800} contentGap={30} titleFigmaId={p.titleFigmaId}>
     <p class="hero-lead" {...fig(p.leadFigmaId)}>{p.lead}</p>
   </PageHero>

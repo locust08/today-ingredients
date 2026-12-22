@@ -36,7 +36,7 @@ Reset the local database: stop the server, delete `.wrangler/state`, repeat the 
 
 ## Deploy (Cloudflare, account "Eason CF Main")
 
-- Worker `today-ingredients`: https://today-ingredients.easondev.workers.dev and https://todayingredients.sites.locus-t.com
+- Worker `today-ingredients`: https://todayingredients.sites.locus-t.com (the `workers.dev` address is off so there is no second indexable copy)
 - D1 `today-ingredients`, R2 `today-ingredients-media`, secret `EMDASH_ENCRYPTION_KEY` (same value as local `.dev.vars`; keep it in the password manager).
 - Custom domain, same setup as `chemlab.sites.locus-t.com`: a Cloudflare for SaaS custom hostname on the `digitalbee.ai` zone (TXT validation), plus DNS-only records in the `locus-t.com` zone (Shanjie's account): CNAME `todayingredients.sites` -> `fallback.digitalbee.ai` and the hostname's validation TXT records. Leave the TXT records in place for certificate renewal.
 

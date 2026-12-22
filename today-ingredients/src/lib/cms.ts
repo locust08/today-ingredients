@@ -9,6 +9,7 @@ import { getEmDashCollection } from 'emdash';
 import { products as defaultProducts, type Product, type SpecTab } from '../data/products';
 import { testimonials as defaultTestimonials, type Testimonial } from '../data/testimonials';
 import { guides as defaultGuides, type Guide } from '../data/oem-guides';
+import { cmsImage } from './seo';
 
 type Data = Record<string, any>;
 type Entry = { id: string; data: Data };
@@ -37,8 +38,12 @@ async function all(collection: string): Promise<Entry[]> {
 const orderOf = (d: Data) => Number(d.order) || 999;
 const byOrder = <T extends { data: Data }>(list: T[]) => [...list].sort((a, b) => orderOf(a.data) - orderOf(b.data));
 
-/** Plain URL for a CMS image value. */
-export function mediaSrc(value: MediaValue, locals?: unknown): string {
+/** URL for a CMS image value: resized WebP for uploads. */
+export function mediaSrc(value: MediaValue, locals?: unknown, width = 1600): string {
+  return cmsImage(originalSrc(value, locals), width);
+}
+
+function originalSrc(value: MediaValue, locals?: unknown): string {
   if (!value) return '';
   if (value.src) return value.src;
   if (value.provider === 'external' && value.url) return value.url;
@@ -95,6 +100,7 @@ function toProduct(e: Entry, locals: unknown): Product {
       figma: base?.home.figma ?? '',
     },
     order: orderOf(d),
+    updated: d.updatedAt ? new Date(d.updatedAt) : null,
     detail: {
       intro: intro.length ? intro : (base?.detail?.intro ?? [str(d.archive_text) ?? base?.archiveText ?? '']),
       mainImages: list(d.main_image, base?.detail?.mainImages ?? base?.archiveImages),
@@ -162,6 +168,10 @@ export type Post = {
   image: string;
   imageAlt: string;
   date: Date | null;
+  updated: Date | null;
+  /** CMS entry id, for the SEO panel values. */
+  id: string;
+  noindex: boolean;
   content: unknown[];
 };
 
@@ -181,6 +191,9 @@ export async function getPosts(kind: Post['kind'], locals?: unknown): Promise<Po
         image: mediaSrc(d.featured_image, locals),
         imageAlt: (d.featured_image as { alt?: string } | undefined)?.alt ?? '',
         date: date ? new Date(date) : null,
+        updated: d.updatedAt ? new Date(d.updatedAt) : null,
+        id: String(d.id ?? e.id),
+        noindex: d.seo?.noIndex === true,
         content: Array.isArray(d.content) ? d.content : [],
       };
     })

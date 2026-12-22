@@ -8,10 +8,11 @@ const posts = await getPosts('article', Astro.locals);
 const page = pageFromQuery(Astro.url.searchParams.get('page'));
 ---
 <HeroOnlyPage
+  noindex={posts.length === 0}
   pageTitle="Articles — Today Ingredients"
   heading="Articles"
   lead="Explore insights, tips and industry updates that support food manufacturers, Horeca operators and distributors."
-  image="/images/articles/hero-bg.png"
+  image="/images/articles/hero-bg.webp"
   wave="/images/articles/hero-bottom-wave.svg"
   figmaId="4263:2888"
   contentTop={360}

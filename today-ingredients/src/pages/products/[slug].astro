@@ -12,8 +12,12 @@ const products = await getProducts(Astro.locals);
 const product = products.find((p) => p.slug === Astro.params.slug);
 if (!product) return new Response(null, { status: 404, statusText: 'Not found' });
 const specs = product.detail?.specs ?? [];
+import { productJsonLd } from '../../lib/seo';
+import { siteOrigin } from '../../lib/site';
+import { routes } from '../../data/nav';
+const image = product.detail?.mainImages?.[0] ?? product.archiveImages[0];
 ---
-<BaseLayout title={`${product.name} — Today Ingredients`} description={product.tagline} headerVariant="dark" headerFigmaId="4015:1470" footerFigmaId="4015:1587">
+<BaseLayout title={`${product.name} — Today Ingredients`} description={product.tagline} headerVariant="dark" headerFigmaId="4015:1470" footerFigmaId="4015:1587" seo={{ image, jsonLd: [productJsonLd(siteOrigin(Astro.url), { name: product.name, description: product.tagline, path: routes.product(product.slug), image })] }}>
   <Showcase product={product} />
   {specs.length > 0 && <SpecsTabs specs={specs} />}
   <Related currentSlug={product.slug} products={products} />

@@ -9,7 +9,8 @@
 	"routes": [{ "pattern": "todayingredients.sites.locus-t.com/*", "zone_id": "505c3ab8007c8a0ef1c1b2b19df4a4f9" }],
 	// Canonical admin/passkey origin. Change to the production domain at launch (passkeys are bound to it).
 	"vars": { "EMDASH_SITE_URL": "https://todayingredients.sites.locus-t.com" },
-	"workers_dev": true,
+	// Off: the workers.dev address would be a second, indexable copy of the site (SEO standard 2.4).
+	"workers_dev": false,
 	"preview_urls": false,
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",

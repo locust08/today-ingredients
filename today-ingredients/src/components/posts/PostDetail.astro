@@ -19,7 +19,7 @@ const { post, related } = Astro.props;
 const section = postSections[post.kind];
 const wave = `${section.href.replace(/^\//, '/images/')}/hero-bottom-wave.svg`;
 ---
-<BaseLayout title={`${post.title} — Today Ingredients`} description={post.excerpt} headerVariant="dark">
+<BaseLayout title={`${post.title} — Today Ingredients`} description={post.excerpt} headerVariant="dark" seo={{ content: { collection: 'posts', id: post.id, slug: post.slug }, image: post.image || undefined, published: post.date }}>
   <div class="post-banner">
     <img src={section.hero} alt="" fetchpriority="high" />
     <WaveMask src={wave} height={100} fill="noise-light" class="post-banner__wave" />

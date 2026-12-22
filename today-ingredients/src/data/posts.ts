@@ -7,7 +7,7 @@ export const postSections: Record<PostKind, { label: string; href: string; pill:
     href: '/articles',
     pill: 'Article',
     heading: 'All Articles',
-    hero: '/images/articles/hero-bg.png',
+    hero: '/images/articles/hero-bg.webp',
     empty: 'New articles are coming soon.',
   },
   news: {
@@ -15,7 +15,7 @@ export const postSections: Record<PostKind, { label: string; href: string; pill:
     href: '/news-activity',
     pill: 'News',
     heading: 'All News & Activity',
-    hero: '/images/news-activity/hero-bg.png',
+    hero: '/images/news-activity/hero-bg.webp',
     empty: 'News and activities are coming soon.',
   },
 };

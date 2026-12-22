@@ -18,7 +18,7 @@ interface Props {
 const { figmaId, waveColor, id = 'enquiry' } = Astro.props;
 ---
 <section class="enquiry" id={id} {...fig(figmaId)}>
-  <img class="enquiry__bg" src="/images/home/enquiry-bg.png" alt="" loading="lazy" />
+  <img class="enquiry__bg" src="/images/home/enquiry-bg.webp" alt="" loading="lazy" />
   <div class="enquiry__overlay" aria-hidden="true"></div>
   <WaveMask src="/images/home/wave-enquiry-top.svg" height={100} fill={waveColor} class="enquiry__wave" />
   <div class="enquiry__content">

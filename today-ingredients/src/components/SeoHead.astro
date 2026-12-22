@@ -1,0 +1,43 @@
+---
+/**
+ * Head tags for every page (Compliance Standard 2.3, 2.5). EmDash renders the description,
+ * canonical, Open Graph, X card and, while the site is in staging, `noindex`; for CMS entries it
+ * also applies the SEO panel values. Organization / WebSite / Product JSON-LD is added here.
+ */
+import { EmDashHead } from 'emdash/ui';
+import { createPublicPageContext } from 'emdash/page';
+import { absoluteUrl, canonicalUrl, organizationJsonLd } from '../lib/seo';
+import { siteOrigin } from '../lib/site';
+
+export interface SeoProps {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+  /** CMS entry shown by this page, so its SEO panel values apply. */
+  content?: { collection: string; id: string; slug: string };
+  published?: Date | null;
+  jsonLd?: object[];
+}
+const { title, description, image, noindex, content, published, jsonLd = [] } = Astro.props as SeoProps;
+const site = siteOrigin(Astro.url);
+const canonical = canonicalUrl(site, Astro.url.pathname, Astro.url.search);
+const page = createPublicPageContext({
+  Astro,
+  kind: content ? 'content' : 'custom',
+  pageType: content?.collection === 'posts' ? 'article' : 'website',
+  title,
+  pageTitle: title,
+  description,
+  canonical,
+  image: absoluteUrl(site, image ?? '/images/shared/og-default.jpg'),
+  content,
+  siteName: 'Today Ingredients',
+  siteUrl: site,
+  seo: noindex ? { robots: 'noindex, follow' } : undefined,
+  articleMeta: published ? { publishedTime: published.toISOString() } : undefined,
+});
+const data = [organizationJsonLd(site), ...jsonLd];
+---
+<EmDashHead page={page} />
+{data.map((d) => <script is:inline type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
