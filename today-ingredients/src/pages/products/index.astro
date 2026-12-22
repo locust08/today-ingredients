@@ -1,5 +1,6 @@
 ---
 /** Products archive — Figma 4015:1286. */
+import { responsive } from '../../lib/images';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Button from '../../components/Button.astro';
@@ -31,7 +32,7 @@ const products = await getProducts(Astro.locals);
       {products.map((p) => (
         <li class="acard" {...fig(p.archiveFigma)}>
           <a class="acard__img img-zoom" href={routes.product(p.slug)} tabindex="-1" aria-hidden="true">
-            {p.archiveImages.map((src, i) => <img src={src} alt={i === 0 ? `${p.name}` : ''} loading="lazy" />)}
+            {p.archiveImages.map((src, i) => <img {...responsive(src, '(max-width: 1023px) 320px, 40vw')} alt={i === 0 ? `${p.name}` : ''} loading="lazy" />)}
           </a>
           <div class="acard__body">
             <h2 class="acard__name">{p.archiveName}</h2>

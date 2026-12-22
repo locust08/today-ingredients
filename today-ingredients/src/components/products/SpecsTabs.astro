@@ -4,6 +4,7 @@
  * with tab content from component 4159:1780 (4 variants). Rendered only when the
  * product has spec content.
  */
+import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import WaveMask from '../WaveMask.astro';
 import type { SpecTab } from '../../data/products';
@@ -26,7 +27,7 @@ const { specs } = Astro.props;
           <h3 class="specs__heading">{s.heading}</h3>
           <div class="specs__copy">{s.body.map((p) => <p>{p}</p>)}</div>
         </div>
-        <div class:list={['specs__img', s.imageFill && 'specs__img--fill']}><img src={s.image} alt="" loading="lazy" /></div>
+        <div class:list={['specs__img', s.imageFill && 'specs__img--fill']}><img {...responsive(s.image, '(max-width: 1023px) 320px, 40vw')} alt="" loading="lazy" /></div>
       </div>
     ))}
   </div>

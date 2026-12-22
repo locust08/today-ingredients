@@ -1,4 +1,5 @@
 ---
+import { responsive } from '../lib/images';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import WhoWeAre from '../components/about/WhoWeAre.astro';
@@ -18,7 +19,7 @@ import FooterCta from '../components/FooterCta.astro';
   <WhoWeAre />
   <!-- Brown sugar pile over the Who We Are / Vision boundary (Figma 4133:3030, x -115, y 1279). -->
   <div class="about-pile" aria-hidden="true">
-    <img src="/images/about/brown-sugar-pile.webp" alt="" loading="lazy" />
+    <img {...responsive('/images/about/brown-sugar-pile.webp', '(max-width: 1023px) 200px, 30vw')} alt="" loading="lazy" />
   </div>
   <VisionMission />
   <Milestones />

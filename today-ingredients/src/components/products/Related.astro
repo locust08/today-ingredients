@@ -1,5 +1,6 @@
 ---
 /** "Explore Other Coatings" — Figma 4015:1569 (1920 x 696, bg 717). Shows the 4 other products. */
+import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Button from '../Button.astro';
 import WaveMask from '../WaveMask.astro';
@@ -17,7 +18,7 @@ const others = products.filter((p) => p.slug !== currentSlug);
   <ul class="related__list" {...fig('4015:1571')}>
     {others.map((p) => (
       <li class="rcard">
-        <a class="rcard__img img-zoom" href={routes.product(p.slug)} tabindex="-1" aria-hidden="true"><img src={p.relatedImage} alt={p.name} loading="lazy" /></a>
+        <a class="rcard__img img-zoom" href={routes.product(p.slug)} tabindex="-1" aria-hidden="true"><img {...responsive(p.relatedImage, '(max-width: 1023px) 320px, 40vw')} alt={p.name} loading="lazy" /></a>
         <div class="rcard__body">
           <h3 class="rcard__name">{p.name}</h3>
           <Button href={routes.product(p.slug)} variant="underlined-yellow" icon="arrow-right" aria-label={`${p.name} product details`}>Product Details</Button>

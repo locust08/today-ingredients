@@ -3,6 +3,7 @@
  * "Who We Are" — Figma 4014:856 (1920 x 626, Noise green bg).
  * Annotation 4133:3033: rotated brown sugar pile "slide in from right as user scroll".
  */
+import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 ---
@@ -20,7 +21,7 @@ import Badge from '../Badge.astro';
   </div>
   <div class="who__pile" data-reveal="right" data-reveal-scrub aria-hidden="true">
     <div class="who__pile-rot">
-      <img src="/images/about/brown-sugar-pile.webp" alt="" loading="lazy" />
+      <img {...responsive('/images/about/brown-sugar-pile.webp', '(max-width: 1023px) 200px, 30vw')} alt="" loading="lazy" />
     </div>
   </div>
 </section>

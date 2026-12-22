@@ -3,6 +3,7 @@
  * Product detail top — Figma "Detail Showcase Grid" 4015:1491 (1920 x 884, noise light).
  * Annotation 4015:1525 ("Contact Us"): "Link button to contact form below".
  */
+import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Button from '../Button.astro';
 import BackLink from '../BackLink.astro';
@@ -19,14 +20,14 @@ const main = d?.mainImages ?? product.archiveImages;
 
   <div class="show__gallery" data-gallery {...fig('4015:1492')}>
     <div class="show__main" data-gallery-main {...fig('4015:1493')}>
-      {main.map((src, i) => <img src={src} alt={i === 0 ? product.name : ''} />)}
+      {main.map((src, i) => <img {...responsive(src, '(max-width: 1023px) 320px, 40vw')} alt={i === 0 ? product.name : ''} />)}
     </div>
     {d && d.thumbs.length > 0 && (
       <ul class="show__thumbs" {...fig('4015:1494')}>
         {d.thumbs.map((t, i) => (
           <li>
             <button type="button" class:list={['show__thumb', t.contain && 'show__thumb--contain']} data-gallery-thumb={JSON.stringify(t.images)} data-contain={t.contain ? '1' : undefined} aria-label={`Show image ${i + 1}: ${t.alt}`}>
-              {t.images.map((src) => <img src={src} alt="" loading="lazy" />)}
+              {t.images.map((src) => <img {...responsive(src, '160px')} alt="" loading="lazy" />)}
             </button>
           </li>
         ))}

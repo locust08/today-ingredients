@@ -8,6 +8,7 @@
  * BugHerd #27 made them static; BugHerd #74 asked for the circular animation back.
  * Card 4040:1838: video background (BugHerd #8, #28) with the card text in HTML over it.
  */
+import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 import WaveMask from '../WaveMask.astro';
@@ -40,7 +41,7 @@ const rem = (px: number) => `${px / 16}rem`;
 
   <div class="why__grid" data-reveal="stagger" data-reveal-from="right" data-reveal-step="120">
     <article class="card card--first" {...fig('4040:1812')}>
-      <div class="card--first__img img-zoom"><img src="/images/home/why-card-first-manufacturer.webp" alt="Hand holding a golden breaded nugget above a plate" loading="lazy" /></div>
+      <div class="card--first__img img-zoom"><img {...responsive('/images/home/why-card-first-manufacturer.webp', '(max-width: 1023px) 320px, 40vw')} alt="Hand holding a golden breaded nugget above a plate" loading="lazy" /></div>
       <div class="card__text" {...fig('4040:1818')}>
         <h3 class="card__title card__title--dark">Malaysia’s first breadcrumbs manufacturer</h3>
         <p class="card__body card__body--dark">We set the standard in 1989 and continue to lead the local market with proven expertise.</p>
@@ -55,8 +56,8 @@ const rem = (px: number) => `${px / 16}rem`;
               <div class="foods__upright">
                 <div class="foods__layer" style={`width:${rem(f.w)};height:${rem(f.h)};rotate:${f.rot}deg;${f.flip ? 'scale:1 -1;' : ''}`}>
                   {f.crop
-                    ? <img src={f.src} alt="" loading="lazy" style={`position:absolute;height:${f.crop.h}%;left:${f.crop.l}%;top:${f.crop.t}%;width:${f.crop.w}%;max-width:none`} />
-                    : <img src={f.src} alt="" loading="lazy" style="width:100%;height:100%" />}
+                    ? <img {...responsive(f.src, '(max-width: 1023px) 200px, 30vw')} alt="" loading="lazy" style={`position:absolute;height:${f.crop.h}%;left:${f.crop.l}%;top:${f.crop.t}%;width:${f.crop.w}%;max-width:none`} />
+                    : <img {...responsive(f.src, '(max-width: 1023px) 200px, 30vw')} alt="" loading="lazy" style="width:100%;height:100%" />}
                 </div>
               </div>
             </div>

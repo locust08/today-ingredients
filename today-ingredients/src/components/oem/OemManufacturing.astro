@@ -1,5 +1,6 @@
 ---
 /** "OEM Breadcrumb Manufacturing" — Figma 4030:1452 (1920 x 886, bg 921 tall, noise light). */
+import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 
@@ -30,7 +31,7 @@ const r = (px: number) => `${px / 16}rem`;
       <li class="suit">
         <div class="suit__box" data-reveal="up" data-reveal-delay={i * 150} style={`left:${r(c.left)};top:${r(c.top)};width:${r(c.bw)};height:${r(c.bh)}`}>
           <div class="suit__card img-zoom" style={`rotate:${c.rot}deg`}>
-            <img src={c.img} alt={c.alt} loading="lazy" />
+            <img {...responsive(c.img, '(max-width: 1023px) 320px, 40vw')} alt={c.alt} loading="lazy" />
           </div>
         </div>
         <div class="suit__label" style={`left:${r(c.lx)};top:${r(c.ly)};width:${r(c.lw)};height:${r(c.lh)}`}>

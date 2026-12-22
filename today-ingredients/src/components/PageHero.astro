@@ -5,6 +5,7 @@
  * Figma: About 4014:850, Articles 4263:2888, News & Activity 4263:2895,
  * Gallery 4263:2916, Career 4263:2902, Contact Us 4263:2909, Products 4015:1302.
  */
+import { responsive } from '../lib/images';
 import { fig } from '../lib/figma';
 import WaveMask from './WaveMask.astro';
 
@@ -31,7 +32,7 @@ const {
 const style = `--hero-top:${contentTop / 16}rem;--hero-left:${contentLeft / 16}rem;--hero-w:${contentWidth / 16}rem;--hero-gap:${contentGap / 16}rem;--hero-mpos:${mobilePosition}` + (mobileFocus === undefined ? '' : `;--hero-focus:${mobileFocus}`);
 ---
 <section class:list={['page-hero', mobileFocus !== undefined && 'page-hero--focus']} style={style} {...(figmaId ? fig(figmaId) : {})}>
-  <img class="page-hero__bg" src={image} alt="" fetchpriority="high" />
+  <img class="page-hero__bg" {...responsive(image, '(max-width: 1023px) 1000px, 100vw')} alt="" fetchpriority="high" />
   <div class="page-hero__shade" style={`background-image:${gradient}`} aria-hidden="true"></div>
   <div class="page-hero__content">
     <h1 class="page-hero__title" {...(titleFigmaId ? fig(titleFigmaId) : {})}>{title}</h1>

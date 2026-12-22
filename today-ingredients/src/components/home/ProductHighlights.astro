@@ -1,5 +1,6 @@
 ---
 /** "Engineered for Perfect Crunch" — Figma 4040:1842 (1920 x 1107). Horizontal product carousel. */
+import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 import Button from '../Button.astro';
@@ -32,7 +33,7 @@ const cards = (await getProducts(Astro.locals)).map((p) => ({
     {cards.map((c) => (
       <li class="pcard" data-carousel-item {...(c.id ? fig(c.id) : {})}>
         <a class="pcard__img" href={routes.product(c.slug)} tabindex="-1" aria-hidden="true" draggable="false">
-          {c.imgs.map((src, i) => <img src={src} alt={i === 0 ? c.alt : ''} loading="lazy" draggable="false" />)}
+          {c.imgs.map((src, i) => <img {...responsive(src, '(max-width: 1023px) 320px, 40vw')} alt={i === 0 ? c.alt : ''} loading="lazy" draggable="false" />)}
         </a>
         <div class="pcard__content">
           <h3 class="pcard__name">{c.name}</h3>

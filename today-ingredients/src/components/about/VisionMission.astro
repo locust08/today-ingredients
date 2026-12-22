@@ -6,6 +6,7 @@
  * (Figma 300, +25%); both cards grow so the pair stays balanced, and the section
  * keeps its 905px height by moving the content up 30px and tightening the head gap.
  */
+import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 import WaveMask from '../WaveMask.astro';
@@ -25,7 +26,7 @@ const cards = [
     <div class="vm__cards" data-reveal="stagger" data-reveal-step="200" {...fig('4014:871')}>
       {cards.map((c) => (
         <article class:list={['vm-card', c.fixed && 'vm-card--fixed']} {...fig(c.id)}>
-          <div class="vm-card__img"><img src={c.img} alt={c.alt} loading="lazy" /></div>
+          <div class="vm-card__img"><img {...responsive(c.img, '(max-width: 1023px) 320px, 40vw')} alt={c.alt} loading="lazy" /></div>
           <div class="vm-card__head">
             <span class="vm-card__icon" aria-hidden="true">
               <img src="/images/about/icon-circle-bg.svg" alt="" width="80" height="80" />

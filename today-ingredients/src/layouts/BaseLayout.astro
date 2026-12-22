@@ -3,6 +3,11 @@ import '../styles/fonts';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+// Fonts used above the fold are fetched before first paint, so text does not move when they arrive.
+import display900 from '@fontsource/big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2?url';
+import display700 from '@fontsource/big-shoulders-display/files/big-shoulders-display-latin-700-normal.woff2?url';
+import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import inter500 from '@fontsource/inter/files/inter-latin-500-normal.woff2?url';
 import SeoHead, { type SeoProps } from '../components/SeoHead.astro';
 
 interface Props {
@@ -29,6 +34,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="/images/shared/logo-today-ingredients.png" />
     <title>{title}</title>
+    {[display900, display700, inter400, inter500].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <SeoHead title={title} description={description} {...seo} />
     <script is:inline>
       (function () {

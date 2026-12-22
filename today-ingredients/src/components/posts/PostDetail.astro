@@ -5,6 +5,7 @@
  * (https://jitrapadu.sites.locus-t.com/blog/ posts): a photo banner, a Back link (BugHerd #19),
  * a centred 900px column (category, date, title, lead, photo, body), then related posts.
  */
+import { responsive } from '../../lib/images';
 import { PortableText } from 'emdash/ui';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EnquirySection from '../EnquirySection.astro';
@@ -21,7 +22,7 @@ const wave = `${section.href.replace(/^\//, '/images/')}/hero-bottom-wave.svg`;
 ---
 <BaseLayout title={`${post.title} — Today Ingredients`} description={post.excerpt} headerVariant="dark" seo={{ content: { collection: 'posts', id: post.id, slug: post.slug }, image: post.image || undefined, published: post.date }}>
   <div class="post-banner">
-    <img src={section.hero} alt="" fetchpriority="high" />
+    <img {...responsive(section.hero, '(max-width: 1023px) 1000px, 100vw')} alt="" fetchpriority="high" />
     <WaveMask src={wave} height={100} fill="noise-light" class="post-banner__wave" />
   </div>
 
@@ -37,7 +38,7 @@ const wave = `${section.href.replace(/^\//, '/images/')}/hero-bottom-wave.svg`;
         <h1 class="post__title">{post.title}</h1>
         {post.excerpt && <p class="post__lead">{post.excerpt}</p>}
       </header>
-      {post.image && <img class="post__img" src={post.image} alt={post.imageAlt} />}
+      {post.image && <img class="post__img" {...responsive(post.image, '(max-width: 1023px) 320px, 40vw')} alt={post.imageAlt} />}
       <div class="post__content"><PortableText value={post.content as never} /></div>
     </div>
   </article>

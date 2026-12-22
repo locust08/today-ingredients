@@ -1,5 +1,6 @@
 ---
 /** "Find the Right Breadcrumb for Your Product" — Figma footer-cta 4164:1967 (1920 x 600). */
+import { responsive } from '../lib/images';
 import { fig } from '../lib/figma';
 import Badge from './Badge.astro';
 import Button from './Button.astro';
@@ -9,7 +10,7 @@ interface Props { figmaId?: string }
 const { figmaId = '4164:1967' } = Astro.props;
 ---
 <section class="footer-cta" {...fig(figmaId)}>
-  <img class="footer-cta__bg" src="/images/shared/footer-cta-bg.webp" alt="" loading="lazy" />
+  <img class="footer-cta__bg" {...responsive('/images/shared/footer-cta-bg.webp', '(max-width: 1023px) 1000px, 100vw')} alt="" loading="lazy" />
   <img class="footer-cta__wave" src="/images/shared/wave-footer-cta-top.svg" alt="" width="1920" height="100" />
   <div class="footer-cta__content" data-reveal="stagger" {...fig('4164:1968')}>
     <div class="footer-cta__head" {...fig('4164:1969')}>

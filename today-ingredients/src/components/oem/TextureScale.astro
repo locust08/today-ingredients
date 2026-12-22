@@ -6,6 +6,7 @@
  * src/data/oem-guides.ts). Only "By Texture Scale" is designed; the other three tabs
  * reuse its panel layout with placeholder content until the client content is added.
  */
+import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import { getGuides } from '../../lib/cms';
 
@@ -37,7 +38,7 @@ const guides = await getGuides(Astro.locals);
       <div class="tex__cards" {...(i === 0 ? fig('4030:1511') : {})}>
         {g.cards.map((c) => (
           <article class="tex-card" {...(i === 0 && c.figma ? fig(c.figma) : {})}>
-            <div class="tex-card__img img-zoom"><img src={c.image} alt={c.alt} loading="lazy" /></div>
+            <div class="tex-card__img img-zoom"><img {...responsive(c.image, '(max-width: 1023px) 320px, 40vw')} alt={c.alt} loading="lazy" /></div>
             <div class="tex-card__text">
               <h4 class="tex-card__title">{c.title}</h4>
               <p class="tex-card__body">{c.text}</p>

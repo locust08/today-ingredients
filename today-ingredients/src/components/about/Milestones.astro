@@ -1,5 +1,6 @@
 ---
 /** "Our Milestones" — Figma 4014:884 (1920 x 1421). Left column is sticky ("side", 4119:2140). */
+import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 
@@ -22,8 +23,8 @@ const rows = [
         <Badge tone="yellow-light">Chronology</Badge>
         <h2 class="ms__title" {...fig('4014:888')}>Our Milestones</h2>
       </div>
-      <div class="ms__photo ms__photo--1" data-reveal="left" data-reveal-delay="150"><div class="ms__photo-inner" data-depth="14"><img src="/images/about/milestones-photo-1.webp" alt="Close-up of fine golden breadcrumbs" loading="lazy" /></div></div>
-      <div class="ms__photo ms__photo--2" data-reveal="left" data-reveal-delay="300"><div class="ms__photo-inner" data-depth="30"><img src="/images/about/milestones-photo-2.webp" alt="Hand dipping a dumpling into breadcrumbs" loading="lazy" /></div></div>
+      <div class="ms__photo ms__photo--1" data-reveal="left" data-reveal-delay="150"><div class="ms__photo-inner" data-depth="14"><img {...responsive('/images/about/milestones-photo-1.webp', '(max-width: 1023px) 320px, 40vw')} alt="Close-up of fine golden breadcrumbs" loading="lazy" /></div></div>
+      <div class="ms__photo ms__photo--2" data-reveal="left" data-reveal-delay="300"><div class="ms__photo-inner" data-depth="30"><img {...responsive('/images/about/milestones-photo-2.webp', '(max-width: 1023px) 320px, 40vw')} alt="Hand dipping a dumpling into breadcrumbs" loading="lazy" /></div></div>
     </div>
   </div>
 

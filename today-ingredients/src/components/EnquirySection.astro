@@ -5,6 +5,7 @@
  * OEM 4172:2677). 1920 x 1026, photo with 70% black overlay, top wave in the
  * colour of the section above.
  */
+import { responsive } from '../lib/images';
 import { fig } from '../lib/figma';
 import Badge from './Badge.astro';
 import EnquiryForm from './EnquiryForm.astro';
@@ -18,7 +19,7 @@ interface Props {
 const { figmaId, waveColor, id = 'enquiry' } = Astro.props;
 ---
 <section class="enquiry" id={id} {...fig(figmaId)}>
-  <img class="enquiry__bg" src="/images/home/enquiry-bg.webp" alt="" loading="lazy" />
+  <img class="enquiry__bg" {...responsive('/images/home/enquiry-bg.webp', '(max-width: 1023px) 1000px, 100vw')} alt="" loading="lazy" />
   <div class="enquiry__overlay" aria-hidden="true"></div>
   <WaveMask src="/images/home/wave-enquiry-top.svg" height={100} fill={waveColor} class="enquiry__wave" />
   <div class="enquiry__content">

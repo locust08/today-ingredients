@@ -4,6 +4,7 @@
  * Annotations: badge 4102:2061 "fade in slightly delayed"; H1 2019:746 fold-text
  * animation (reactbits); buttons 2019:749 "appear one by one".
  */
+import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 import Button from '../Button.astro';
@@ -11,7 +12,7 @@ import { routes } from '../../data/nav';
 import WaveMask from '../WaveMask.astro';
 ---
 <section class="hero" {...fig('2019:742')}>
-  <img class="hero__bg" src="/images/home/hero-bg.webp" alt="" fetchpriority="high" />
+  <img class="hero__bg" {...responsive('/images/home/hero-bg.webp', '(max-width: 1023px) 1000px, 100vw')} alt="" fetchpriority="high" />
   <!-- BugHerd #1: the hero background is a video in the prototype. The still image stays underneath
        as the loading state and the reduced-motion fallback. Source: client file, re-encoded to H.264 (no audio). -->
   <video class="hero__bg hero__video" data-src="/videos/hero.mp4" data-src-small="/videos/hero-small.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-hero-video></video>
@@ -45,10 +46,10 @@ import WaveMask from '../WaveMask.astro';
 
   <WaveMask src="/images/home/wave-hero-bottom.svg" height={184} top={766} fill="noise-light" class="hero__wave" />
   <div class="hero__pile" aria-hidden="true">
-    <img src="/images/home/hero-breadcrumb-pile.webp" alt="" />
+    <img {...responsive('/images/home/hero-breadcrumb-pile.webp', '(max-width: 1023px) 200px, 30vw')} alt="" />
   </div>
-  <img class="hero__object hero__object--1" src="/images/home/hero-food-object-1.webp" alt="" />
-  <img class="hero__object hero__object--2" src="/images/home/hero-food-object-2.webp" alt="" />
+  <img class="hero__object hero__object--1" {...responsive('/images/home/hero-food-object-1.webp', '(max-width: 1023px) 200px, 30vw')} alt="" />
+  <img class="hero__object hero__object--2" {...responsive('/images/home/hero-food-object-2.webp', '(max-width: 1023px) 200px, 30vw')} alt="" />
 </section>
 
 <style>

@@ -5,6 +5,7 @@
  * https://jitrapadu.sites.locus-t.com/blog/ — image on top (or left when featured),
  * category pill, date, title, excerpt and a "Read more" link.
  */
+import { responsive } from '../../lib/images';
 import type { Post } from '../../lib/cms';
 import { formatPostDate, postSections } from '../../data/posts';
 
@@ -17,7 +18,7 @@ const Heading = headingLevel;
 ---
 <article class:list={['post-card', featured && 'post-card--featured']}>
   <a class="post-card__img" href={href} tabindex="-1" aria-hidden="true">
-    <img src={image} alt="" loading="lazy" />
+    <img {...responsive(image, '(max-width: 1023px) 320px, 40vw')} alt="" loading="lazy" />
   </a>
   <div class="post-card__body">
     <span class="post-card__pill">{section.pill}</span>

@@ -1,10 +1,11 @@
 ---
 /** OEM hero — Figma 4030:1431 (1920 x 880). Text on the right over a right-to-left gradient. */
+import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import WaveMask from '../WaveMask.astro';
 ---
 <section class="oem-hero" {...fig('4030:1431')}>
-  <img class="oem-hero__bg" src="/images/oem/hero-bg.webp" alt="" fetchpriority="high" />
+  <img class="oem-hero__bg" {...responsive('/images/oem/hero-bg.webp', '(max-width: 1023px) 1000px, 100vw')} alt="" fetchpriority="high" />
   <div class="oem-hero__shade" aria-hidden="true"></div>
   <div class="oem-hero__content" data-reveal="stagger" data-reveal-from="right" data-reveal-step="200" {...fig('4030:1434')}>
     <div class="oem-hero__head" {...fig('4030:1435')}>
