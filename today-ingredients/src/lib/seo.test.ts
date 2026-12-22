@@ -48,7 +48,7 @@ describe('robotsTxt', () => {
 describe('structured data', () => {
   it('describes the organisation with verified facts only', () => {
     const [org, web] = organizationJsonLd(site)['@graph'];
-    expect(org).toMatchObject({ '@type': 'Organization', '@id': 'https://example.com/#organization', foundingDate: '1989', telephone: '+60332914843' });
+    expect(org).toMatchObject({ '@type': 'Organization', '@id': 'https://example.com/#organization', foundingDate: '1989', telephone: '+60332910386' });
     expect(org).not.toHaveProperty('sameAs');
     expect(web).toMatchObject({ '@type': 'WebSite', url: 'https://example.com/' });
   });
