@@ -3,17 +3,21 @@
  * which listed only CMS collections and gave articles the wrong URL.
  */
 import type { APIRoute } from 'astro';
-import { getPosts, getProducts } from '../lib/cms';
+import { getPageSeo, getPosts, getProducts } from '../lib/cms';
+import { pageByPath } from '../data/pages';
 import { postSections, type PostKind } from '../data/posts';
 import { sitemapXml } from '../lib/seo';
 import { siteOrigin } from '../lib/site';
 import { routes } from '../data/nav';
 
 export const GET: APIRoute = async ({ url, locals }) => {
-  const urls: { path: string; lastmod?: Date | null }[] = [
-    ...[routes.home, routes.about, routes.products, routes.oem, routes.services, routes.contact, routes.terms, '/gallery', '/career'].map((path) => ({ path })),
-    ...(await getProducts(locals)).map((p) => ({ path: routes.product(p.slug), lastmod: p.updated })),
-  ];
+  const urls: { path: string; lastmod?: Date | null }[] = [];
+  for (const path of [routes.home, routes.about, routes.products, routes.oem, routes.services, routes.contact, routes.terms, '/gallery', '/career']) {
+    const info = pageByPath(path);
+    if (info && (await getPageSeo(info.slug, locals))?.noindex) continue;
+    urls.push({ path });
+  }
+  urls.push(...(await getProducts(locals)).filter((p) => !p.seo?.noindex).map((p) => ({ path: routes.product(p.slug), lastmod: p.updated })));
   for (const kind of Object.keys(postSections) as PostKind[]) {
     const posts = (await getPosts(kind, locals)).filter((p) => !p.noindex);
     if (!posts.length) continue; // an empty listing is noindex

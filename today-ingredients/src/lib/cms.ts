@@ -101,6 +101,7 @@ function toProduct(e: Entry, locals: unknown): Product {
     },
     order: orderOf(d),
     updated: d.updatedAt ? new Date(d.updatedAt) : null,
+    seo: toSeo(d, locals),
     detail: {
       intro: intro.length ? intro : (base?.detail?.intro ?? [str(d.archive_text) ?? base?.archiveText ?? '']),
       mainImages: list(d.main_image, base?.detail?.mainImages ?? base?.archiveImages),
@@ -172,6 +173,7 @@ export type Post = {
   /** CMS entry id, for the SEO panel values. */
   id: string;
   noindex: boolean;
+  seo?: CmsSeo;
   content: unknown[];
 };
 
@@ -194,8 +196,29 @@ export async function getPosts(kind: Post['kind'], locals?: unknown): Promise<Po
         updated: d.updatedAt ? new Date(d.updatedAt) : null,
         id: String(d.id ?? e.id),
         noindex: d.seo?.noIndex === true,
+        seo: toSeo(d, locals),
         content: Array.isArray(d.content) ? d.content : [],
       };
     })
     .sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0));
+}
+
+export type CmsSeo = { title?: string; description?: string; image?: string; canonical?: string; noindex?: boolean };
+
+/** Values an editor set in an entry's SEO panel. */
+export function toSeo(data: Data, locals?: unknown): CmsSeo {
+  const seo = (data.seo ?? {}) as Data;
+  return {
+    title: str(seo.title),
+    description: str(seo.description),
+    image: mediaSrc(typeof seo.image === 'string' ? { id: seo.image } : seo.image, locals) || undefined,
+    canonical: str(seo.canonical),
+    noindex: seo.noIndex === true,
+  };
+}
+
+/** SEO panel of a fixed page ("pages" collection); undefined until the collection exists. */
+export async function getPageSeo(slug: string, locals?: unknown) {
+  const entry = (await all('pages')).find((e) => e.id === slug);
+  return entry && { id: String(entry.data.id ?? entry.id), ...toSeo(entry.data, locals) };
 }

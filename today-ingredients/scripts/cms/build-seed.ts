@@ -13,6 +13,7 @@ import { resolve } from 'node:path';
 import { products } from '../../src/data/products';
 import { testimonials } from '../../src/data/testimonials';
 import { guides } from '../../src/data/oem-guides';
+import { pages } from '../../src/data/pages';
 import { placeholderArticles } from '../../src/data/placeholder-articles';
 
 const root = resolve(import.meta.dirname, '../..');
@@ -85,6 +86,13 @@ const seed = {
       ],
     },
     {
+      slug: 'pages',
+      label: 'Pages',
+      labelSingular: 'Page',
+      supports: ['drafts', 'revisions', 'seo'],
+      fields: [{ slug: 'title', label: 'Page name', type: 'string', required: true }],
+    },
+    {
       slug: 'posts',
       label: 'Articles & News',
       labelSingular: 'Post',
@@ -120,6 +128,7 @@ const seed = {
     },
   ],
   content: {
+    pages: pages.map((p) => ({ id: `page-${p.slug}`, slug: p.slug, status: 'published', data: { title: p.name } })),
     products: products.map((p) => ({
       id: `product-${p.slug}`,
       slug: p.slug,

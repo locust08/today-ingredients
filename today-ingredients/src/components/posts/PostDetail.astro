@@ -17,10 +17,11 @@ import { formatPostDate, postSections } from '../../data/posts';
 
 interface Props { post: Post; related: Post[] }
 const { post, related } = Astro.props;
+const wasUpdated = Boolean(post.updated && post.date && formatPostDate(post.updated) !== formatPostDate(post.date) && post.updated > post.date);
 const section = postSections[post.kind];
 const wave = `${section.href.replace(/^\//, '/images/')}/hero-bottom-wave.svg`;
 ---
-<BaseLayout title={`${post.title} — Today Ingredients`} description={post.excerpt} headerVariant="dark" seo={{ content: { collection: 'posts', id: post.id, slug: post.slug }, image: post.image || undefined, published: post.date }}>
+<BaseLayout title={`${post.title} — Today Ingredients`} description={post.excerpt} headerVariant="dark" seo={{ content: { collection: 'posts', id: post.id, slug: post.slug }, image: post.image || undefined, published: post.date, modified: post.updated, pageTitle: post.title }} cms={post.seo}>
   <div class="post-banner">
     <img {...responsive(section.hero, '(max-width: 1023px) 1000px, 100vw')} alt="" fetchpriority="high" />
     <WaveMask src={wave} height={100} fill="noise-light" class="post-banner__wave" />
@@ -34,6 +35,7 @@ const wave = `${section.href.replace(/^\//, '/images/')}/hero-bottom-wave.svg`;
         <div class="post__meta">
           <span class="post__pill">{section.pill}</span>
           {post.date && <time class="post__date" datetime={post.date.toISOString()}>{formatPostDate(post.date)}</time>}
+          {wasUpdated && <span class="post__date">Updated <time datetime={post.updated!.toISOString()}>{formatPostDate(post.updated)}</time></span>}
         </div>
         <h1 class="post__title">{post.title}</h1>
         {post.excerpt && <p class="post__lead">{post.excerpt}</p>}

@@ -17,17 +17,22 @@ export interface SeoProps {
   /** CMS entry shown by this page, so its SEO panel values apply. */
   content?: { collection: string; id: string; slug: string };
   published?: Date | null;
+  modified?: Date | null;
+  /** Editor's canonical override (SEO panel). */
+  canonicalOverride?: string;
   jsonLd?: object[];
+  /** Headline without the site name. */
+  pageTitle?: string;
 }
-const { title, description, image, noindex, content, published, jsonLd = [] } = Astro.props as SeoProps;
+const { title, description, image, noindex, content, published, modified, canonicalOverride, pageTitle, jsonLd = [] } = Astro.props as SeoProps;
 const site = siteOrigin(Astro.url);
-const canonical = canonicalUrl(site, Astro.url.pathname, Astro.url.search);
+const canonical = canonicalOverride ? absoluteUrl(site, canonicalOverride) : canonicalUrl(site, Astro.url.pathname, Astro.url.search);
 const page = createPublicPageContext({
   Astro,
   kind: content ? 'content' : 'custom',
   pageType: content?.collection === 'posts' ? 'article' : 'website',
   title,
-  pageTitle: title,
+  pageTitle: pageTitle ?? title,
   description,
   canonical,
   image: absoluteUrl(site, image ?? '/images/shared/og-default.jpg'),
@@ -35,7 +40,7 @@ const page = createPublicPageContext({
   siteName: 'Today Ingredients',
   siteUrl: site,
   seo: noindex ? { robots: 'noindex, follow' } : undefined,
-  articleMeta: published ? { publishedTime: published.toISOString() } : undefined,
+  articleMeta: published ? { publishedTime: published.toISOString(), modifiedTime: modified?.toISOString() } : undefined,
 });
 const data = [organizationJsonLd(site), ...jsonLd];
 ---

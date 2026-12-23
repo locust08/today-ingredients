@@ -78,7 +78,7 @@ const rem = (px: number) => `${px / 16}rem`;
       <div class="card--cert__logos" {...fig('4062:1956')}>
         <div class="card--cert__row">
           <img class="cert" src="/images/home/why-cert-badge-1.png" alt="Halal certification logo" loading="lazy" />
-          <div class="cert cert--crop"><img src="/images/home/why-cert-badge-2.webp" alt="ISO 22000 certification logo" loading="lazy" /></div>
+          <div class="cert cert--crop"><img {...responsive('/images/home/why-cert-badge-2.webp', '100px')} alt="ISO 22000 certification logo" loading="lazy" /></div>
         </div>
       </div>
     </article>

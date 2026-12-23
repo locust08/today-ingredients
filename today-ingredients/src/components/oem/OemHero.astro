@@ -1,11 +1,16 @@
 ---
 /** OEM hero — Figma 4030:1431 (1920 x 880). Text on the right over a right-to-left gradient. */
+import Breadcrumbs from '../Breadcrumbs.astro';
 import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import WaveMask from '../WaveMask.astro';
 ---
 <section class="oem-hero" {...fig('4030:1431')}>
-  <img class="oem-hero__bg" {...responsive('/images/oem/hero-bg.webp', '(max-width: 1023px) 1000px, 100vw')} alt="" fetchpriority="high" />
+  <picture>
+    <source media="(max-width: 599.98px)" srcset="/images/oem/hero-bg-phone.webp" />
+    <img class="oem-hero__bg" {...responsive('/images/oem/hero-bg.webp', '(max-width: 1023px) 1000px, 100vw')} alt="" fetchpriority="high" />
+  </picture>
+  <Breadcrumbs class="oem-hero__crumbs" />
   <div class="oem-hero__shade" aria-hidden="true"></div>
   <div class="oem-hero__content" data-reveal="stagger" data-reveal-from="right" data-reveal-step="200" {...fig('4030:1434')}>
     <div class="oem-hero__head" {...fig('4030:1435')}>
@@ -24,6 +29,7 @@ import WaveMask from '../WaveMask.astro';
   .oem-hero { position: relative; height: 880px; overflow: hidden; }
   .oem-hero__bg, .oem-hero__shade { position: absolute; inset: 0; width: 100%; height: 100%; }
   .oem-hero__bg { object-fit: cover; }
+  .oem-hero :global(.oem-hero__crumbs) { position: absolute; left: 340px; top: 24px; z-index: 1; }
   .oem-hero__shade { background-image: linear-gradient(270deg, rgba(0,0,0,0.8) 50.325%, rgba(0,0,0,0.796) 51.33%, rgba(0,0,0,0.783) 52.26%, rgba(0,0,0,0.761) 53.127%, rgba(0,0,0,0.732) 53.942%, rgba(0,0,0,0.696) 54.717%, rgba(0,0,0,0.652) 55.463%, rgba(0,0,0,0.602) 56.191%, rgba(0,0,0,0.545) 56.914%, rgba(0,0,0,0.482) 57.643%, rgba(0,0,0,0.414) 58.389%, rgba(0,0,0,0.34) 59.164%, rgba(0,0,0,0.261) 59.979%, rgba(0,0,0,0.178) 60.845%, rgba(0,0,0,0.091) 61.776%, rgba(0,0,0,0) 62.781%); }
   .oem-hero :global(.oem-hero__wave) { top: auto; bottom: -1px; }
   .oem-hero__content { position: absolute; left: 970px; top: 100px; width: 610px; display: flex; flex-direction: column; gap: 32px; }
@@ -37,6 +43,7 @@ import WaveMask from '../WaveMask.astro';
     .oem-hero { height: auto; background: #feefcd url('/images/shared/noise-light.png') repeat; background-size: 160px 160px; }
     .oem-hero__bg, .oem-hero__shade { height: 360px; }
     .oem-hero__bg { object-position: 27% 100%; }
+    .oem-hero :global(.oem-hero__crumbs) { left: 20px; top: 12px; }
     .oem-hero__shade { background-image: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.82) 75%); }
     .oem-hero :global(.oem-hero__wave) { top: calc(360px - var(--wave-r) * 100vw * 31 / 600); bottom: auto; }
     .oem-hero__content { position: relative; left: auto; top: auto; width: 100%; gap: 0; }

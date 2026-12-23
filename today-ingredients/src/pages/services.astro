@@ -52,6 +52,7 @@ const steps = [
   image="/images/oem/hero-bg.webp"
   wave="/images/contact-us/hero-bottom-wave.svg"
 >
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': services.map((s) => ({ '@type': 'Service', name: s.title, description: s.text, provider: { '@type': 'Organization', name: 'Today Ingredients' } })) }).replace(/</g, '\u003c')} />
   <section class="svc bg-noise-light">
     <div class="svc__inner">
       <header class="svc__head" data-reveal="stagger">

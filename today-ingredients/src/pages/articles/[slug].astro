@@ -4,7 +4,7 @@ import { getPosts } from '../../lib/cms';
 
 const posts = await getPosts('article', Astro.locals);
 const post = posts.find((p) => p.slug === Astro.params.slug);
-if (!post) return new Response(null, { status: 404, statusText: 'Not found' });
+if (!post) return Astro.rewrite('/404');
 const related = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 ---
 <PostDetail post={post} related={related} />

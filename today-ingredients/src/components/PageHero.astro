@@ -5,7 +5,8 @@
  * Figma: About 4014:850, Articles 4263:2888, News & Activity 4263:2895,
  * Gallery 4263:2916, Career 4263:2902, Contact Us 4263:2909, Products 4015:1302.
  */
-import { responsive } from '../lib/images';
+import { phoneBanner, responsive } from '../lib/images';
+import Breadcrumbs from './Breadcrumbs.astro';
 import { fig } from '../lib/figma';
 import WaveMask from './WaveMask.astro';
 
@@ -32,8 +33,12 @@ const {
 const style = `--hero-top:${contentTop / 16}rem;--hero-left:${contentLeft / 16}rem;--hero-w:${contentWidth / 16}rem;--hero-gap:${contentGap / 16}rem;--hero-mpos:${mobilePosition}` + (mobileFocus === undefined ? '' : `;--hero-focus:${mobileFocus}`);
 ---
 <section class:list={['page-hero', mobileFocus !== undefined && 'page-hero--focus']} style={style} {...(figmaId ? fig(figmaId) : {})}>
-  <img class="page-hero__bg" {...responsive(image, '(max-width: 1023px) 1000px, 100vw')} alt="" fetchpriority="high" />
+  <picture>
+    {phoneBanner(image) && mobileFocus === undefined && <source media="(max-width: 599.98px)" srcset={phoneBanner(image)} />}
+    <img class="page-hero__bg" {...responsive(image, '(max-width: 1023px) 1000px, 100vw')} alt="" fetchpriority="high" />
+  </picture>
   <div class="page-hero__shade" style={`background-image:${gradient}`} aria-hidden="true"></div>
+  <Breadcrumbs class="page-hero__crumbs" />
   <div class="page-hero__content">
     <h1 class="page-hero__title" {...(titleFigmaId ? fig(titleFigmaId) : {})}>{title}</h1>
     <slot />
@@ -43,6 +48,7 @@ const style = `--hero-top:${contentTop / 16}rem;--hero-left:${contentLeft / 16}r
 
 <style>
   .page-hero { position: relative; height: 600px; overflow: hidden; }
+  .page-hero :global(.page-hero__crumbs) { position: absolute; left: var(--hero-left); top: 24px; z-index: 1; }
   .page-hero__bg, .page-hero__shade { position: absolute; inset: 0; width: 100%; height: 100%; }
   .page-hero__bg { object-fit: cover; }
   .page-hero :global(.page-hero__wave) { top: auto; bottom: -1px; }
@@ -73,6 +79,7 @@ const style = `--hero-top:${contentTop / 16}rem;--hero-left:${contentLeft / 16}r
     /* Phone and tablet: dark at the bottom, light at the top (BugHerd #77-#83). The stops are tied
        to the width, like the padding above the text, so the shade is dark from the title down
        however long the description is. */
+    .page-hero :global(.page-hero__crumbs) { left: 20px; right: 20px; top: 12px; }
     .page-hero__shade { background-image: linear-gradient(180deg, rgba(0,0,0,0.05) 0, rgba(0,0,0,0.3) calc(100vw * 0.42), rgba(0,0,0,0.72) calc(100vw * 0.66), rgba(0,0,0,0.9) 100%) !important; }
     /* A photo with a subject: put that point of the photo in the middle of the screen. */
     .page-hero--focus .page-hero__bg { left: 50%; width: auto; max-width: none; transform: translateX(calc(var(--hero-focus) * -100%)); }

@@ -3,6 +3,7 @@
  * Product detail top — Figma "Detail Showcase Grid" 4015:1491 (1920 x 884, noise light).
  * Annotation 4015:1525 ("Contact Us"): "Link button to contact form below".
  */
+import Breadcrumbs from '../Breadcrumbs.astro';
 import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Button from '../Button.astro';
@@ -17,6 +18,7 @@ const main = d?.mainImages ?? product.archiveImages;
 ---
 <section class="show bg-noise-light" {...fig('4015:1491')}>
   <BackLink href={routes.products} figma="4081:1659" class="show__back" />
+  <Breadcrumbs name={product.name} tone="dark" class="show__crumbs" />
 
   <div class="show__gallery" data-gallery {...fig('4015:1492')}>
     <div class="show__main" data-gallery-main {...fig('4015:1493')}>
@@ -77,6 +79,7 @@ const main = d?.mainImages ?? product.archiveImages;
 <style>
   .show { position: relative; height: 884px; }
   .show :global(.show__back) { position: absolute; left: 340px; top: 39px; }
+  .show :global(.show__crumbs) { position: absolute; left: 1000px; top: 41px; }
 
   .show__gallery { position: absolute; left: 340px; top: 80px; width: 580px; height: 724px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
   .show__main { position: relative; width: 100%; height: 600px; border-radius: 24px; overflow: hidden; flex-shrink: 0; }
@@ -100,6 +103,7 @@ const main = d?.mainImages ?? product.archiveImages;
     .show { height: auto; padding: 24px 20px 60px; display: flex; flex-direction: column; gap: 24px; }
     .show__gallery, .show__info { position: relative; left: auto; top: auto; width: 100%; height: auto; }
     .show :global(.show__back) { position: relative; left: auto; top: auto; align-self: flex-start; }
+    .show :global(.show__crumbs) { position: relative; left: auto; top: auto; margin-bottom: -12px; }
     .show__main { height: auto; aspect-ratio: 1; }
     /* Thumbnails share the row (BugHerd #17, #63: they collapsed to nothing). */
     .show__thumbs { gap: 12px; }

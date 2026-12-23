@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { responsive } from './images';
+import { phoneBanner, responsive } from './images';
 
 describe('responsive', () => {
   it('offers the smaller copies of a design image', () => {
     expect(responsive('/images/home/hero-bg.webp', '600px')).toEqual({
       src: '/images/home/hero-bg.webp',
+      width: 1920,
+      height: 950,
       srcset: '/images/home/hero-bg-640.webp 640w, /images/home/hero-bg-1200.webp 1200w, /images/home/hero-bg.webp 1920w',
       sizes: '600px',
     });
@@ -15,5 +17,12 @@ describe('responsive', () => {
   });
   it('leaves other images alone', () => {
     expect(responsive('/images/x.svg', '100vw')).toEqual({ src: '/images/x.svg' });
+  });
+});
+
+describe('phoneBanner', () => {
+  it('names the tall crop of a banner only', () => {
+    expect(phoneBanner('/images/home/hero-bg.webp')).toBe('/images/home/hero-bg-phone.webp');
+    expect(phoneBanner('/images/shared/enquiry-bg.webp')).toBeUndefined();
   });
 });

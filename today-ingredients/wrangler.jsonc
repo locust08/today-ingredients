@@ -8,6 +8,7 @@
 	// CNAME todayingredients.sites -> fallback.digitalbee.ai, plus the hostname's validation TXT records.
 	"routes": [{ "pattern": "todayingredients.sites.locus-t.com/*", "zone_id": "505c3ab8007c8a0ef1c1b2b19df4a4f9" }],
 	// Canonical admin/passkey origin. Change to the production domain at launch (passkeys are bound to it).
+	// Set GTM_ID (for example GTM-XXXXXXX) to load Google Tag Manager; without it no tracking is added.
 	"vars": { "EMDASH_SITE_URL": "https://todayingredients.sites.locus-t.com" },
 	// Off: the workers.dev address would be a second, indexable copy of the site (SEO standard 2.4).
 	"workers_dev": false,

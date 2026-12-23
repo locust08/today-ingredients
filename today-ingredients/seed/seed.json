@@ -165,6 +165,24 @@
 			]
 		},
 		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"supports": [
+				"drafts",
+				"revisions",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Page name",
+					"type": "string",
+					"required": true
+				}
+			]
+		},
+		{
 			"slug": "posts",
 			"label": "Articles & News",
 			"labelSingular": "Post",
@@ -269,6 +287,96 @@
 		}
 	],
 	"content": {
+		"pages": [
+			{
+				"id": "page-home",
+				"slug": "home",
+				"status": "published",
+				"data": {
+					"title": "Home"
+				}
+			},
+			{
+				"id": "page-about-us",
+				"slug": "about-us",
+				"status": "published",
+				"data": {
+					"title": "About Us"
+				}
+			},
+			{
+				"id": "page-products",
+				"slug": "products",
+				"status": "published",
+				"data": {
+					"title": "Products"
+				}
+			},
+			{
+				"id": "page-oem-breadcrumbs-solution",
+				"slug": "oem-breadcrumbs-solution",
+				"status": "published",
+				"data": {
+					"title": "OEM Breadcrumbs Solution"
+				}
+			},
+			{
+				"id": "page-services",
+				"slug": "services",
+				"status": "published",
+				"data": {
+					"title": "Services"
+				}
+			},
+			{
+				"id": "page-contact-us",
+				"slug": "contact-us",
+				"status": "published",
+				"data": {
+					"title": "Contact Us"
+				}
+			},
+			{
+				"id": "page-gallery",
+				"slug": "gallery",
+				"status": "published",
+				"data": {
+					"title": "Gallery"
+				}
+			},
+			{
+				"id": "page-career",
+				"slug": "career",
+				"status": "published",
+				"data": {
+					"title": "Career"
+				}
+			},
+			{
+				"id": "page-articles",
+				"slug": "articles",
+				"status": "published",
+				"data": {
+					"title": "Articles"
+				}
+			},
+			{
+				"id": "page-news-activity",
+				"slug": "news-activity",
+				"status": "published",
+				"data": {
+					"title": "News & Activity"
+				}
+			},
+			{
+				"id": "page-terms-and-conditions",
+				"slug": "terms-and-conditions",
+				"status": "published",
+				"data": {
+					"title": "Terms & Conditions"
+				}
+			}
+		],
 		"products": [
 			{
 				"id": "product-uk-breadcrumbs",

@@ -1,0 +1,25 @@
+---
+/** Missing page: real 404 status with the site navigation (Compliance Standard 2.1). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { routes } from '../data/nav';
+
+Astro.response.status = 404;
+---
+<BaseLayout title="Page Not Found — Today Ingredients" description="This page does not exist." headerVariant="dark" seo={{ noindex: true }}>
+  <section class="nf bg-noise-light">
+    <h1 class="nf__title">Page Not Found</h1>
+    <p>The page you are looking for has moved or does not exist.</p>
+    <div class="nf__links">
+      <Button href={routes.home} icon="arrow-right">Back to Home</Button>
+      <Button href={routes.products} variant="secondary" icon="arrow-right">View Products</Button>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 160px 20px; text-align: center; font-size: 18px; line-height: 29px; }
+  .nf__title { font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 72px; color: var(--color-title); }
+  .nf__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  @media (max-width: 1023.98px) { .nf { padding: 80px 20px; } .nf__title { font-size: 40px; line-height: 46px; } }
+</style>

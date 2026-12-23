@@ -21,6 +21,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img, svg { display: block; max-width: 100%; }
+/* Declared width/height reserve space; component rules still decide the displayed size. */
+img { height: auto; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 p, h1, h2, h3, h4, h5, h6, ul, ol, figure { margin: 0; padding: 0; }

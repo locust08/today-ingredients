@@ -1,4 +1,7 @@
 ---
+import { env } from 'cloudflare:workers';
+import { pageByPath, pages } from '../data/pages';
+import { getPageSeo, type CmsSeo } from '../lib/cms';
 import '../styles/fonts';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -17,16 +20,26 @@ interface Props {
   headerFigmaId?: string;
   footerFigmaId?: string;
   seo?: Omit<SeoProps, 'title' | 'description'>;
+  /** SEO panel of the CMS entry this page shows (products, posts). */
+  cms?: CmsSeo;
 }
 
 const {
-  title,
-  description = 'Today Ingredients Sdn Bhd — Malaysia’s first breadcrumbs manufacturer since 1989. Industrial, foodservice, OEM and Japanese-style panko breadcrumbs.',
+  title: pageTitle,
+  description: pageDescription,
   headerVariant,
   headerFigmaId,
   footerFigmaId,
   seo,
+  cms,
 } = Astro.props;
+// Editor's SEO panel first, then the page's own text, then the default for this address.
+const info = pageByPath(Astro.url.pathname);
+const fixed = info && (await getPageSeo(info.slug, Astro.locals));
+const panel = cms ?? fixed;
+const title = panel?.title ?? pageTitle;
+const description = panel?.description ?? pageDescription ?? info?.description ?? pages[0].description;
+const gtm = (env as { GTM_ID?: string }).GTM_ID;
 ---
 <html lang="en">
   <head>
@@ -35,7 +48,15 @@ const {
     <link rel="icon" type="image/png" href="/images/shared/logo-today-ingredients.png" />
     <title>{title}</title>
     {[display900, display700, inter400, inter500].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
-    <SeoHead title={title} description={description} {...seo} />
+    <SeoHead
+      title={title}
+      description={description}
+      {...seo}
+      image={panel?.image ?? seo?.image}
+      noindex={panel?.noindex || seo?.noindex}
+      canonicalOverride={panel?.canonical}
+    />
+    {gtm && <script is:inline define:vars={{ gtm }}>{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':Date.now(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtm);`}</script>}
     <script is:inline>
       (function () {
         var r = document.documentElement;

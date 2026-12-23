@@ -20,6 +20,7 @@ export type SpecTab = {
 
 export type Product = {
   updated?: Date | null;
+  seo?: import('../lib/cms').CmsSeo;
   slug: string;
   name: string;            // nav / footer / related name
   archiveName: string;     // name on the products archive card

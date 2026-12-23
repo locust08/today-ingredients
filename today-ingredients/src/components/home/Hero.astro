@@ -12,7 +12,10 @@ import { routes } from '../../data/nav';
 import WaveMask from '../WaveMask.astro';
 ---
 <section class="hero" {...fig('2019:742')}>
-  <img class="hero__bg" {...responsive('/images/home/hero-bg.webp', '(max-width: 1023px) 1000px, 100vw')} alt="" fetchpriority="high" />
+  <picture>
+    <source media="(max-width: 599.98px)" srcset="/images/home/hero-bg-phone.webp" />
+    <img class="hero__bg" {...responsive('/images/home/hero-bg.webp', '(max-width: 1023px) 1000px, 100vw')} alt="" fetchpriority="high" />
+  </picture>
   <!-- BugHerd #1: the hero background is a video in the prototype. The still image stays underneath
        as the loading state and the reduced-motion fallback. Source: client file, re-encoded to H.264 (no audio). -->
   <video class="hero__bg hero__video" data-src="/videos/hero.mp4" data-src-small="/videos/hero-small.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-hero-video></video>
