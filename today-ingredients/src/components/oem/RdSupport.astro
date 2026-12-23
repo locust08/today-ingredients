@@ -9,20 +9,23 @@
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 import WaveMask from '../WaveMask.astro';
+import { getPageContent } from '../../lib/page-content';
 
 const steps = [
-  { id: '4030:1477', n: '01', title: 'Consultation', icon: '/images/oem/rd-icon-consultation.png', text: 'We begin by understanding your food product, target market, coating process, preferred texture, colour profile, cooking method and volume requirement.', pad: 30 },
-  { id: '4030:1484', n: '02', title: 'Sample Formulation', icon: '/images/oem/rd-icon-sample-formulation.png', text: 'Based on your requirements, we recommend a suitable breadcrumb type or discuss a custom formulation for testing.', pad: 32 },
-  { id: '4030:1491', n: '03', title: 'Pilot Testing', icon: '/images/oem/rd-icon-pilot-testing.png', text: 'Your team can test the breadcrumb in your production environment, including battering, breading, freezing, frying, baking, air-frying or reheating.', pad: 32 },
-  { id: '4030:1498', n: '04', title: 'Commercial Scaling', icon: '/images/oem/rd-icon-commercial-scaling.png', text: 'Once the product meets your requirements, we support regular supply for commercial production with a focus on consistency and stable quality.', pad: 32 },
+  { id: '4030:1477', n: '01', icon: '/images/oem/rd-icon-consultation.png', pad: 30 },
+  { id: '4030:1484', n: '02', icon: '/images/oem/rd-icon-sample-formulation.png', pad: 32 },
+  { id: '4030:1491', n: '03', icon: '/images/oem/rd-icon-pilot-testing.png', pad: 32 },
+  { id: '4030:1498', n: '04', icon: '/images/oem/rd-icon-commercial-scaling.png', pad: 32 },
 ];
+
+const { t, img } = await getPageContent('oem-breadcrumbs-solution', Astro.locals);
 ---
 <section class="rd" id="rd" {...fig('4030:1469')}>
   <WaveMask src="/images/oem/rd-top-wave.svg" height={100} fill="noise-light" />
   <div class="rd__head" data-reveal="stagger" {...fig('4030:1470')}>
-    <Badge tone="green">From Application Brief to Commercial Production</Badge>
-    <h2 class="rd__title" {...fig('4030:1473')}>R&amp;D and Product Development Support</h2>
-    <p class="rd__text" {...fig('4089:1957')}>Our R&amp;D process helps customers move from product idea to practical production. We work with your team to understand the final product, cooking method, coating expectations, and production requirements before recommending or developing a suitable breadcrumb.</p>
+    <Badge tone="green">{t('rd.badge')}</Badge>
+    <h2 class="rd__title" {...fig('4030:1473')}>{t('rd.title')}</h2>
+    <p class="rd__text" {...fig('4089:1957')}>{t('rd.text')}</p>
   </div>
   <ol class="rd__steps" tabindex="0" aria-label="R&D process steps" data-rd-track data-reveal="right" {...fig('4030:1476')}>
     {steps.map((s, i) => (
@@ -36,8 +39,8 @@ const steps = [
             </span>
           </div>
           <div class="rd-card__text">
-            <h3 class="rd-card__title">{s.title}</h3>
-            <p class="rd-card__body">{s.text}</p>
+            <h3 class="rd-card__title">{t(`rd.step${i + 1}.title`)}</h3>
+            <p class="rd-card__body">{t(`rd.step${i + 1}.text`)}</p>
           </div>
         </li>
         <li class:list={['rd-arrow', i === steps.length - 1 && 'rd-arrow--ghost']} aria-hidden="true"><img src="/images/oem/rd-arrow.png" alt="" /></li>

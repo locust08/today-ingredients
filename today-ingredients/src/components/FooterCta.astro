@@ -5,19 +5,22 @@ import { fig } from '../lib/figma';
 import Badge from './Badge.astro';
 import Button from './Button.astro';
 import { routes } from '../data/nav';
+import { getPageContent } from '../lib/page-content';
 
 interface Props { figmaId?: string }
 const { figmaId = '4164:1967' } = Astro.props;
+
+const { t, img } = await getPageContent('shared', Astro.locals);
 ---
 <section class="footer-cta" {...fig(figmaId)}>
-  <img class="footer-cta__bg" {...responsive('/images/shared/footer-cta-bg.webp', '(max-width: 1023px) 1000px, 100vw')} alt="" loading="lazy" />
+  <img class="footer-cta__bg" {...responsive(img('cta.image').src, '(max-width: 1023px) 1000px, 100vw')} alt="" loading="lazy" />
   <img class="footer-cta__wave" src="/images/shared/wave-footer-cta-top.svg" alt="" width="1920" height="100" />
   <div class="footer-cta__content" data-reveal="stagger" {...fig('4164:1968')}>
     <div class="footer-cta__head" {...fig('4164:1969')}>
-      <Badge tone="yellow-light" size="h6" figma="4164:1970">Explore Our Range</Badge>
-      <h2 class="footer-cta__title" {...fig('4164:1972')}>Find the Right Breadcrumb<br />for Your Product</h2>
+      <Badge tone="yellow-light" size="h6" figma="4164:1970">{t('cta.badge')}</Badge>
+      <h2 class="footer-cta__title" {...fig('4164:1972')}>{t('cta.title').split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</h2>
     </div>
-    <Button href={routes.products} icon="arrow-right" figma="4164:1974">View Our Products</Button>
+    <Button href={routes.products} icon="arrow-right" figma="4164:1974">{t('cta.button')}</Button>
   </div>
 </section>
 

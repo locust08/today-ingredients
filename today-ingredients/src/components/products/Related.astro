@@ -1,5 +1,5 @@
 ---
-/** "Explore Other Coatings" — Figma 4015:1569 (1920 x 696, bg 717). Shows the 4 other products. */
+/** "Explore Other Coatings" — Figma 4015:1569 (1920 x 696, bg 717). Shows up to 4 products (editor's picks, else the first 4). */
 import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Button from '../Button.astro';
@@ -7,9 +7,8 @@ import WaveMask from '../WaveMask.astro';
 import type { Product } from '../../data/products';
 import { routes } from '../../data/nav';
 
-interface Props { currentSlug: string; products: Product[] }
-const { currentSlug, products } = Astro.props;
-const others = products.filter((p) => p.slug !== currentSlug);
+interface Props { products: Product[] }
+const { products: others } = Astro.props;
 ---
 <section class="related" {...fig('4015:1569')}>
   <div class="related__bg" aria-hidden="true"></div>

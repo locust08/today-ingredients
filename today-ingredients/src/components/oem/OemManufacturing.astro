@@ -3,39 +3,41 @@
 import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
+import { getPageContent } from '../../lib/page-content';
 
 // "Our Breadcrumbs Are Suitable For" cards: box = rotated bounds; label box + rotation from Figma.
 const cards = [
-  { left: 166, top: 589, bw: 392.424, bh: 412.703, rot: -10, img: '/images/oem/suitable-food-manufacturers.webp', alt: 'Breaded chicken nuggets', label: 'Food manufacturers & frozen food producers', lx: 382.46, ly: 866.64, lw: 252.972, lh: 98.04, tw: 247 },
-  { left: 591, top: 567, bw: 347.36, bh: 371.472, rot: -2, img: '/images/oem/suitable-central-kitchens.webp', alt: 'Chef dredging food in breadcrumbs', label: 'Central kitchens & private-label brands', lx: 769.44, ly: 842.16, lw: 259.797, lh: 64.97, tw: 258 },
-  { left: 981, top: 567, bw: 347.36, bh: 371.472, rot: 2, img: '/images/oem/suitable-seafood-meat-poultry.webp', alt: 'Breaded dumplings on a tray', label: 'Seafood processors, meat & poultry processors', lx: 1149.48, ly: 842.34, lw: 248.804, lh: 64.586, tw: 247 },
-  { left: 1357, top: 589, bw: 392.424, bh: 412.703, rot: 10, img: '/images/oem/suitable-importers-distributors.webp', alt: 'Distributor stacking food cartons', label: 'Importers, distributors & export-focused food companies', lx: 1531.09, ly: 866.31, lw: 252.972, lh: 98.04, tw: 247 },
+  { left: 166, top: 589, bw: 392.424, bh: 412.703, rot: -10, lx: 382.46, ly: 866.64, lw: 252.972, lh: 98.04, tw: 247 },
+  { left: 591, top: 567, bw: 347.36, bh: 371.472, rot: -2, lx: 769.44, ly: 842.16, lw: 259.797, lh: 64.97, tw: 258 },
+  { left: 981, top: 567, bw: 347.36, bh: 371.472, rot: 2, lx: 1149.48, ly: 842.34, lw: 248.804, lh: 64.586, tw: 247 },
+  { left: 1357, top: 589, bw: 392.424, bh: 412.703, rot: 10, lx: 1531.09, ly: 866.31, lw: 252.972, lh: 98.04, tw: 247 },
 ];
 const r = (px: number) => `${px / 16}rem`;
+
+const { t, img, paragraphs } = await getPageContent('oem-breadcrumbs-solution', Astro.locals);
 ---
 <section class="manu" {...fig('4030:1452')}>
   <div class="manu__bg bg-noise-light" aria-hidden="true"></div>
   <div class="manu__top" data-reveal="stagger" {...fig('4089:1889')}>
     <div class="manu__head" {...fig('4030:1454')}>
-      <Badge tone="yellow">Breadcrumbs Made for Your Product and Process</Badge>
-      <h2 class="manu__title" {...fig('4030:1457')}>OEM Breadcrumb Manufacturing</h2>
+      <Badge tone="yellow">{t('manufacturing.badge')}</Badge>
+      <h2 class="manu__title" {...fig('4030:1457')}>{t('manufacturing.title')}</h2>
     </div>
     <div class="manu__text" {...fig('4030:1461')}>
-      <p>Our OEM service is designed for food businesses that require specific breadcrumb performance. We can support requirements related to crumb size, flake shape, colour, crispiness, coating coverage, cooking method and production scale.</p>
-      <p>For manufacturers using automated battering and breading lines, consistency is especially important. A suitable breadcrumb must work with the machinery, coat the product evenly and maintain quality after freezing, packing and cooking.</p>
+      {paragraphs('manufacturing.body').map((p) => <p>{p}</p>)}
     </div>
   </div>
-  <h3 class="manu__suitable" data-reveal="fade" {...fig('4089:1944')}>Our Breadcrumbs Are Suitable for:</h3>
+  <h3 class="manu__suitable" data-reveal="fade" {...fig('4089:1944')}>{t('suitable.title')}</h3>
   <ul class="manu__cards">
     {cards.map((c, i) => (
       <li class="suit">
         <div class="suit__box" data-reveal="up" data-reveal-delay={i * 150} style={`left:${r(c.left)};top:${r(c.top)};width:${r(c.bw)};height:${r(c.bh)}`}>
           <div class="suit__card img-zoom" style={`rotate:${c.rot}deg`}>
-            <img {...responsive(c.img, '(max-width: 1023px) 320px, 40vw')} alt={c.alt} loading="lazy" />
+            <img {...responsive(img(`suitable${i + 1}.photo`).src, '(max-width: 1023px) 320px, 40vw')} alt={img(`suitable${i + 1}.photo`).alt} loading="lazy" />
           </div>
         </div>
         <div class="suit__label" style={`left:${r(c.lx)};top:${r(c.ly)};width:${r(c.lw)};height:${r(c.lh)}`}>
-          <p data-reveal="up" data-reveal-delay={i * 150} style={`rotate:${c.rot}deg;width:${r(c.tw)}`}>{c.label}</p>
+          <p data-reveal="up" data-reveal-delay={i * 150} style={`rotate:${c.rot}deg;width:${r(c.tw)}`}>{t(`suitable${i + 1}.label`)}</p>
         </div>
       </li>
     ))}

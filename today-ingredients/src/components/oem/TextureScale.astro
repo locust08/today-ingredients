@@ -9,12 +9,15 @@
 import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import { getGuides } from '../../lib/cms';
+import { getPageContent } from '../../lib/page-content';
 
 const guides = await getGuides(Astro.locals);
+
+const { t } = await getPageContent('oem-breadcrumbs-solution', Astro.locals);
 ---
 <section class="tex bg-noise-green" data-tabs {...fig('4030:1505')}>
   <img class="tex__wave" src="/images/oem/texture-top-wave.svg" alt="" width="1920" height="100" />
-  <h2 class="tex__title" {...fig('4089:1956')}>Find the Right Breadcrumb for Your Application</h2>
+  <h2 class="tex__title" {...fig('4089:1956')}>{t('texture.title')}</h2>
   <div class="tex__tabs-scroll">
     <div class="tex__tabs" role="tablist" aria-label="Choose breadcrumbs by" {...fig('4089:1955')}>
       {guides.map((g, i) => (

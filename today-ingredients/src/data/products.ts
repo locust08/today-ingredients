@@ -19,6 +19,7 @@ export type SpecTab = {
 };
 
 export type Product = {
+  id?: string;
   updated?: Date | null;
   seo?: import('../lib/cms').CmsSeo;
   slug: string;

@@ -6,17 +6,25 @@
  * section heading, story count, a wide featured post, a two-column card grid and numbered pages.
  * Here the sidebar switches between the two post sections (each has its own page).
  */
-import type { Post } from '../../lib/cms';
+import type { Category, Post } from '../../lib/cms';
 import { paginate } from '../../lib/paginate';
 import { POSTS_PER_PAGE, postSections, postsAreExamples, type PostKind } from '../../data/posts';
 import PostCard from './PostCard.astro';
 
-interface Props { posts: Post[]; kind: PostKind; page: number }
-const { posts, kind, page } = Astro.props;
+interface Props { posts: Post[]; kind: PostKind; page: number; categories?: Category[]; category?: Category }
+const { posts: allPosts, kind, page, categories = [], category } = Astro.props;
+const posts = category ? allPosts.filter((p) => p.categories.includes(category.slug)) : allPosts;
+// Only categories that have posts in this section are offered.
+const used = categories.filter((c) => allPosts.some((p) => p.categories.includes(c.slug)));
 const section = postSections[kind];
 const result = paginate(posts, page, POSTS_PER_PAGE);
 const [featured, ...rest] = result.items;
-const pageHref = (n: number) => (n === 1 ? section.href : `${section.href}?page=${n}`);
+const pageHref = (n: number) => {
+  const q = new URLSearchParams();
+  if (category) q.set('category', category.slug);
+  if (n > 1) q.set('page', String(n));
+  return `${section.href}${q.size ? `?${q}` : ''}`;
+};
 ---
 <section class="parchive bg-noise-light" id="posts">
   <div class="parchive__inner">
@@ -29,11 +37,21 @@ const pageHref = (n: number) => (n === 1 ? section.href : `${section.href}?page=
           </li>
         ))}
       </ul>
+      {used.length > 0 && (
+        <>
+          <h2 class="parchive__side-title">Categories</h2>
+          <ul class="parchive__filters">
+            <li><a href={section.href} aria-current={category ? undefined : 'true'}>All</a></li>
+            {used.map((c) => <li><a href={`${section.href}?category=${c.slug}`} aria-current={c.slug === category?.slug ? 'true' : undefined}>{c.label}</a></li>)}
+          </ul>
+        </>
+      )}
     </aside>
 
     <div class="parchive__main">
       <header class="parchive__head" data-reveal="stagger">
-        <h2 class="parchive__title">{section.heading}</h2>
+        <h2 class="parchive__title">{category?.label ?? section.heading}</h2>
+        {category?.description && <p class="parchive__about">{category.description}</p>}
         <p class="parchive__count">{result.total} {result.total === 1 ? 'story' : 'stories'}</p>
         {postsAreExamples[kind] && result.total > 0 && <p class="parchive__note">These articles are examples for review. Real articles will replace them.</p>}
       </header>
@@ -91,13 +109,14 @@ const pageHref = (n: number) => (n === 1 ? section.href : `${section.href}?page=
     transition: background-color 0.2s ease, color 0.2s ease;
   }
   .parchive__filters a:hover { background: var(--color-green-light); }
-  .parchive__filters a[aria-current='page'] { background: var(--color-primary-green); color: #fff; }
+  .parchive__filters a[aria-current] { background: var(--color-primary-green); color: #fff; }
   .parchive__filters a:focus-visible { outline: 2px solid var(--color-green-dark-active); outline-offset: 2px; }
 
   .parchive__main { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
   .parchive__head { display: flex; flex-direction: column; gap: 8px; }
   .parchive__title { font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 70px; letter-spacing: -0.5px; color: var(--color-title); }
   .parchive__note { font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
+  .parchive__about { font-size: 18px; line-height: 29px; color: var(--color-body); }
   .parchive__count { font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
   .parchive__empty { padding: 40px 0; font-size: 18px; line-height: 29px; color: var(--color-body); }
   .parchive__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }

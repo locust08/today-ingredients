@@ -4,11 +4,9 @@
  * form on the right with the same fields.
  *
  * PLACEHOLDER: the client has not supplied any openings. These four roles are examples written
- * for review only; replace them with the client's real openings before launch. While
- * `jobsAreExamples` is true the page shows a note saying so.
+ * for review only; replace them with the client's real openings before launch. They are
+ * copied into the CMS as example entries, and the page says so while any example is shown.
  */
-export const jobsAreExamples = true;
-
 export type Job = { title: string; type: string; location: string; responsibilities: string[]; requirements: string[] };
 
 export const jobs: Job[] = [

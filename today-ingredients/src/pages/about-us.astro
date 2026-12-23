@@ -7,11 +7,14 @@ import VisionMission from '../components/about/VisionMission.astro';
 import Milestones from '../components/about/Milestones.astro';
 import Recognition from '../components/about/Recognition.astro';
 import FooterCta from '../components/FooterCta.astro';
+import { getPageContent } from '../lib/page-content';
+
+const { t, img } = await getPageContent('about-us', Astro.locals);
 ---
 <BaseLayout title="About Us — Today Ingredients" headerVariant="dark" headerFigmaId="4014:835" footerFigmaId="4014:969">
   <PageHero
-    title="About Today Ingredients"
-    image="/images/about/hero-bg.webp"
+    title={t('hero.title')}
+    image={img('hero.image').src}
     figmaId="4014:850"
     waveSrc="/images/about/hero-bottom-wave.svg"
     waveFill="noise-green"

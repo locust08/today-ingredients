@@ -3,31 +3,33 @@
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 import WaveMask from '../WaveMask.astro';
+import { getPageContent } from '../../lib/page-content';
 
-const rows = [
-  ['4030:1595', 'Dense coating coverage', 'Fine to medium breadcrumbs', 'Nuggets, patties, meat binding'],
-  ['4030:1599', 'Firm coating structure', 'UK or harder breadcrumbs', 'Frozen food, poultry, meat products'],
-  ['4030:1603', 'Balanced crisp texture', 'Medium hard breadcrumbs', 'Fast food, Western food, marine products'],
-  ['4030:1607', 'Japanese-style coating', 'Japanese medium breadcrumbs', 'Seafood, fast food, central kitchens'],
-  ['4030:1611', 'Premium flaky crunch', 'Japanese style breadcrumbs', 'Katsu, seafood, hotel and restaurant menus'],
-  ['4030:1615', 'Strong colour impact', 'Golden or orange breadcrumbs', 'Frozen processed foods'],
-  ['4030:1619', 'Natural cooked finish', 'White or pale breadcrumbs', 'Seafood, Japanese-style applications'],
-];
+const { t } = await getPageContent('oem-breadcrumbs-solution', Astro.locals);
+const columns = [t('compare.column1'), t('compare.column2'), t('compare.column3')];
+const rows = ['4030:1595', '4030:1599', '4030:1603', '4030:1607', '4030:1611', '4030:1615', '4030:1619'].map((id, i) => [
+  id,
+  t(`compare.row${i + 1}.need`),
+  t(`compare.row${i + 1}.direction`),
+  t(`compare.row${i + 1}.use`),
+]);
+
+
 ---
 <section class="cmp bg-noise-light" {...fig('4030:1584')}>
   <WaveMask src="/images/oem/comparison-top-wave.svg" height={100} fill="noise-green" flip />
   <div class="cmp__head" data-reveal="stagger" {...fig('4030:1585')}>
-    <Badge tone="yellow">Referrence Table</Badge>
-    <h2 class="cmp__title" {...fig('4030:1588')}>OEM Breadcrumb Comparison Guide</h2>
+    <Badge tone="yellow">{t('compare.badge')}</Badge>
+    <h2 class="cmp__title" {...fig('4030:1588')}>{t('compare.title')}</h2>
   </div>
   <div class="cmp__table-wrap" data-reveal="right" {...fig('4030:1590')}>
     <table class="cmp__table">
       <thead>
-        <tr {...fig('4030:1591')}><th scope="col">Requirement</th><th scope="col">Recommended Direction</th><th scope="col">Best For</th></tr>
+        <tr {...fig('4030:1591')}>{columns.map((c) => <th scope="col">{c}</th>)}</tr>
       </thead>
       <tbody>
         {rows.map(([id, a, b, c]) => (
-          <tr {...fig(id)}><th scope="row" data-label="Requirement">{a}</th><td data-label="Recommended Direction">{b}</td><td data-label="Best For">{c}</td></tr>
+          <tr {...fig(id)}><th scope="row" data-label={columns[0]}>{a}</th><td data-label={columns[1]}>{b}</td><td data-label={columns[2]}>{c}</td></tr>
         ))}
       </tbody>
     </table>

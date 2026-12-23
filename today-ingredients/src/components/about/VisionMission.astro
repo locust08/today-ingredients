@@ -10,23 +10,27 @@ import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 import WaveMask from '../WaveMask.astro';
+import { getPageContent } from '../../lib/page-content';
 
+const { t, img } = await getPageContent('about-us', Astro.locals);
 const cards = [
-  { id: '4014:872', titleId: '4014:876', title: 'Our Vision', img: '/images/about/vision-card.webp', alt: 'Assorted breaded fried foods on a wooden board', icon: '/images/about/vision-icon-mask.png', text: 'To supply the highest quality products to consumers at the most reasonable price and to be the leading brand in the breadcrumbs industry in Malaysia.', fixed: false },
-  { id: '4014:878', titleId: '4014:882', title: 'our Mission', img: '/images/about/mission-card.webp', alt: 'Bowl of fine breadcrumbs beside sliced bread', icon: '/images/about/mission-icon-mask.png', text: 'To produce safe, consistent and reliable breadcrumbs that meet industry standards and customer needs.', fixed: true },
+  { id: '4014:872', titleId: '4014:876', title: t('vision.title'), photo: img('vision.photo'), icon: '/images/about/vision-icon-mask.png', text: t('vision.text'), fixed: false },
+  { id: '4014:878', titleId: '4014:882', title: t('mission.title'), photo: img('mission.photo'), icon: '/images/about/mission-icon-mask.png', text: t('mission.text'), fixed: true },
 ];
+
+
 ---
 <section class="vm" {...fig('4014:866')}>
   <WaveMask src="/images/about/vision-top-wave.svg" height={100} fill="noise-green" />
   <div class="vm__inner" {...fig('4081:1708')}>
     <div class="vm__head" data-reveal="stagger" {...fig('4014:867')}>
-      <Badge tone="green">Corporate Values</Badge>
-      <h2 class="vm__title" {...fig('4014:870')}>Vision and Mission</h2>
+      <Badge tone="green">{t('values.badge')}</Badge>
+      <h2 class="vm__title" {...fig('4014:870')}>{t('values.title')}</h2>
     </div>
     <div class="vm__cards" data-reveal="stagger" data-reveal-step="200" {...fig('4014:871')}>
       {cards.map((c) => (
         <article class:list={['vm-card', c.fixed && 'vm-card--fixed']} {...fig(c.id)}>
-          <div class="vm-card__img"><img {...responsive(c.img, '(max-width: 1023px) 320px, 40vw')} alt={c.alt} loading="lazy" /></div>
+          <div class="vm-card__img"><img {...responsive(c.photo.src, '(max-width: 1023px) 320px, 40vw')} alt={c.photo.alt} loading="lazy" /></div>
           <div class="vm-card__head">
             <span class="vm-card__icon" aria-hidden="true">
               <img src="/images/about/icon-circle-bg.svg" alt="" width="80" height="80" />

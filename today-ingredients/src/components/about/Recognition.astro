@@ -5,17 +5,21 @@
  */
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
+import { getPageContent } from '../../lib/page-content';
 
+const { t } = await getPageContent('about-us', Astro.locals);
 const cards = [
-  { id: '4014:953', title: 'Halal Certified', sub: 'BY JAKIM MALAYSIA', text: 'Ensures our products meet strict dietary and manufacturing standards required by Muslim consumers globally.', logo: '/images/about/halal-logo.png', alt: 'JAKIM Halal logo', crop: false },
-  { id: '4014:961', title: 'ISO 22000 Certified', sub: 'FOOD SAFETY MANAGEMENT', text: 'Guarantees that our food safety management systems meet demanding international specifications and preventative auditing.', logo: '/images/about/iso-22000-logo.webp', alt: 'ISO 22000 logo', crop: true },
+  { id: '4014:953', title: t('certificate1.title'), sub: t('certificate1.subtitle'), text: t('certificate1.text'), logo: '/images/about/halal-logo.png', alt: 'JAKIM Halal logo', crop: false },
+  { id: '4014:961', title: t('certificate2.title'), sub: t('certificate2.subtitle'), text: t('certificate2.text'), logo: '/images/about/iso-22000-logo.webp', alt: 'ISO 22000 logo', crop: true },
 ];
+
+
 ---
 <section class="rec" {...fig('4014:946')}>
   <img class="rec__wave" src="/images/about/recognition-top-wave.svg" alt="" width="1920" height="100" />
   <div class="rec__head" data-reveal="stagger" data-reveal-from="left" {...fig('4014:947')}>
-    <Badge tone="green">Compliance &amp; Trust</Badge>
-    <h2 class="rec__title" {...fig('4014:950')}>Recognition and Certifications</h2>
+    <Badge tone="green">{t('recognition.badge')}</Badge>
+    <h2 class="rec__title" {...fig('4014:950')}>{t('recognition.title')}</h2>
   </div>
   <div class="rec__cards" data-reveal="stagger" data-reveal-step="200" {...fig('4014:952')}>
     {cards.map((c) => (

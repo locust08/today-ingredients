@@ -11,17 +11,20 @@ import EnquiryForm from '../components/EnquiryForm.astro';
 import Badge from '../components/Badge.astro';
 import { fig } from '../lib/figma';
 import { company } from '../data/company';
+import { getPageContent } from '../lib/page-content';
+
+const { t, img } = await getPageContent('contact-us', Astro.locals);
 ---
 <BaseLayout title="Contact Us — Today Ingredients" headerVariant="dark">
-  <PageHero title="Get in Touch" image="/images/contact-us/hero-bg.webp" figmaId="4263:2909" waveSrc="/images/contact-us/hero-bottom-wave.svg" waveFill="noise-light" contentTop={360} titleFigmaId="4263:2913" mobileFocus={0.7}>
-    <p class="contact-lead" {...fig('4263:2914')}>We are here to support your product enquiries, OEM requirements and export needs. Reach out to our team for quotations, samples or technical information.</p>
+  <PageHero title={t('hero.title')} image={img('hero.image').src} figmaId="4263:2909" waveSrc="/images/contact-us/hero-bottom-wave.svg" waveFill="noise-light" contentTop={360} titleFigmaId="4263:2913" mobileFocus={0.7}>
+    <p class="contact-lead" {...fig('4263:2914')}>{t('hero.lead')}</p>
   </PageHero>
 
   <section class="contact bg-noise-light" id="enquiry">
     <div class="contact__inner">
       <div class="contact__details" data-reveal="stagger" data-reveal-from="left">
-        <Badge tone="yellow">Contact Us</Badge>
-        <h2 class="contact__title">Discuss Your Recipe Specs With Our Food Techs</h2>
+        <Badge tone="yellow">{t('details.badge')}</Badge>
+        <h2 class="contact__title">{t('details.title')}</h2>
         <div class="contact__company">
           <h3 class="contact__name">{company.name}</h3>
           <p class="contact__reg">{company.registration}</p>

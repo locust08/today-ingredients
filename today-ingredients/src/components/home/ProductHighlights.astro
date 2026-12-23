@@ -8,20 +8,23 @@ import ArrowButton from '../ArrowButton.astro';
 import WaveMask from '../WaveMask.astro';
 import { routes } from '../../data/nav';
 import { getProducts } from '../../lib/cms';
+import { getPageContent } from '../../lib/page-content';
 
 // Products from the EmDash "products" collection (defaults: src/data/products.ts).
 const cards = (await getProducts(Astro.locals)).map((p) => ({
   id: p.home.figma, slug: p.slug, name: p.name, text: p.tagline, imgs: p.home.images, alt: p.home.alt,
 }));
+
+const { t } = await getPageContent('home', Astro.locals);
 ---
 <section class="highlights bg-noise-light" data-carousel {...fig('4040:1842')}>
   <WaveMask src="/images/home/wave-products-top.svg" height={100} fill="noise-green" flip />
 
   <div class="highlights__top" {...fig('4119:1710')}>
     <div class="highlights__header" data-reveal="stagger" data-reveal-from="right" {...fig('4040:1897')}>
-      <Badge tone="yellow">Product Highlights</Badge>
-      <h2 class="highlights__title" {...fig('4040:1900')}>Engineered for Perfect Crunch</h2>
-      <p class="highlights__intro" {...fig('4040:1902')}>Explore our core breadcrumb styles designed for food manufacturers, Horeca operators and distributors.</p>
+      <Badge tone="yellow">{t('products.badge')}</Badge>
+      <h2 class="highlights__title" {...fig('4040:1900')}>{t('products.title')}</h2>
+      <p class="highlights__intro" {...fig('4040:1902')}>{t('products.intro')}</p>
     </div>
     <div class="highlights__arrows" data-reveal="fade" data-reveal-delay="300" {...fig('4068:2240')}>
       <ArrowButton direction="left" label="Previous products" data-carousel-prev />

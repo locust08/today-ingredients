@@ -10,15 +10,18 @@ import Badge from '../Badge.astro';
 import Button from '../Button.astro';
 import { routes } from '../../data/nav';
 import WaveMask from '../WaveMask.astro';
+import { getPageContent } from '../../lib/page-content';
+
+const { t, img } = await getPageContent('home', Astro.locals);
 ---
 <section class="hero" {...fig('2019:742')}>
   <picture>
-    <source media="(max-width: 599.98px)" srcset="/images/home/hero-bg-phone.webp" />
-    <img class="hero__bg" {...responsive('/images/home/hero-bg.webp', '(max-width: 1023px) 1000px, 100vw')} alt="" fetchpriority="high" />
+    {!img('hero.image').replaced && <source media="(max-width: 599.98px)" srcset="/images/home/hero-bg-phone.webp" />}
+    <img class="hero__bg" {...responsive(img('hero.image').src, '(max-width: 1023px) 1000px, 100vw')} alt="" fetchpriority="high" />
   </picture>
   <!-- BugHerd #1: the hero background is a video in the prototype. The still image stays underneath
        as the loading state and the reduced-motion fallback. Source: client file, re-encoded to H.264 (no audio). -->
-  <video class="hero__bg hero__video" data-src="/videos/hero.mp4" data-src-small="/videos/hero-small.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-hero-video></video>
+  {!img('hero.image').replaced && <video class="hero__bg hero__video" data-src="/videos/hero.mp4" data-src-small="/videos/hero-small.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-hero-video></video>}
   <script>
     // The video starts after the page has loaded, so it does not delay the first view: the still
     // image is what counts for loading speed. Phones get a smaller file.
@@ -38,12 +41,12 @@ import WaveMask from '../WaveMask.astro';
 
   <div class="hero__content" {...fig('2019:743')}>
     <div class="hero__head" {...fig('2019:744')}>
-      <Badge tone="green" figma="4102:2061" data-reveal="fade" data-reveal-delay="600">Trusted Breadcrumb Specialist</Badge>
-      <h1 class="hero__title" data-fold-text data-fold-delay="150" data-fold-step="28" {...fig('2019:746')}>Malaysia’s First Breadcrumbs Manufacturer Since 1989</h1>
+      <Badge tone="green" figma="4102:2061" data-reveal="fade" data-reveal-delay="600">{t('hero.badge')}</Badge>
+      <h1 class="hero__title" data-fold-text data-fold-delay="150" data-fold-step="28" {...fig('2019:746')}>{t('hero.title')}</h1>
     </div>
     <div class="hero__actions" data-reveal="stagger" data-reveal-delay="1500" data-reveal-step="300" {...fig('2019:749')}>
-      <Button href={routes.products} variant="primary" icon="arrow-right" figma="2043:285">View Products</Button>
-      <Button href={routes.oem} variant="secondary" icon="arrow-right" figma="2043:282">OEM Service</Button>
+      <Button href={routes.products} variant="primary" icon="arrow-right" figma="2043:285">{t('hero.button1')}</Button>
+      <Button href={routes.oem} variant="secondary" icon="arrow-right" figma="2043:282">{t('hero.button2')}</Button>
     </div>
   </div>
 

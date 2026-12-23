@@ -2,17 +2,22 @@
 import HeroOnlyPage from '../../components/HeroOnlyPage.astro';
 import PostArchive from '../../components/posts/PostArchive.astro';
 import { pageFromQuery } from '../../lib/paginate';
-import { getPosts } from '../../lib/cms';
+import { getCategories, getPosts } from '../../lib/cms';
+import { getPageContent } from '../../lib/page-content';
 
 const posts = await getPosts('news', Astro.locals);
+const categories = await getCategories('category');
+const category = categories.find((c) => c.slug === Astro.url.searchParams.get('category'));
 const page = pageFromQuery(Astro.url.searchParams.get('page'));
+
+const { t, img } = await getPageContent('news-activity', Astro.locals);
 ---
 <HeroOnlyPage
   noindex={posts.length === 0}
   pageTitle="News & Activity — Today Ingredients"
-  heading="News and Activities"
-  lead="See what is happening at Today Ingredients, from company updates to events and internal activities."
-  image="/images/news-activity/hero-bg.webp"
+  heading={t('hero.title')}
+  lead={t('hero.lead')}
+  image={img('hero.image').src}
   wave="/images/news-activity/hero-bottom-wave.svg"
   figmaId="4263:2895"
   contentTop={360}
@@ -20,5 +25,5 @@ const page = pageFromQuery(Astro.url.searchParams.get('page'));
   leadFigmaId="4263:2900"
   contentFigmaId="4263:2896"
 >
-  <PostArchive posts={posts} kind="news" page={page} />
+  <PostArchive posts={posts} kind="news" page={page} categories={categories} category={category} />
 </HeroOnlyPage>

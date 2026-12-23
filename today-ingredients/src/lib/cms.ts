@@ -5,11 +5,14 @@
  * field falls back to the design value. That keeps the Figma-matched layered images until an
  * editor uploads a replacement, and keeps the site working on an empty database.
  */
-import { getEmDashCollection } from 'emdash';
+import { getEmDashCollection, getEmDashReferences, getEntryTerms, getTaxonomyTerms } from 'emdash';
+import { jobs as defaultJobs, type Job } from '../data/careers';
+import { galleryCategories, galleryImage, galleryPhotos } from '../data/gallery';
 import { products as defaultProducts, type Product, type SpecTab } from '../data/products';
 import { testimonials as defaultTestimonials, type Testimonial } from '../data/testimonials';
 import { guides as defaultGuides, type Guide } from '../data/oem-guides';
 import { cmsImage } from './seo';
+import { pickRelated } from './related';
 
 type Data = Record<string, any>;
 type Entry = { id: string; data: Data };
@@ -86,6 +89,7 @@ function toProduct(e: Entry, locals: unknown): Product {
   const intro = paras(d.intro);
 
   return {
+    id: String(d.id ?? e.id),
     slug: e.id,
     name,
     archiveName: str(d.archive_name) ?? (base && base.name === name ? base.archiveName : name),
@@ -174,13 +178,14 @@ export type Post = {
   id: string;
   noindex: boolean;
   seo?: CmsSeo;
+  categories: string[];
   content: unknown[];
 };
 
 /** Published posts of one section, newest first. */
 export async function getPosts(kind: Post['kind'], locals?: unknown): Promise<Post[]> {
   const entries = await all('posts');
-  return entries
+  const posts = entries
     .filter((e) => e.data.kind === kind)
     .map((e) => {
       const d = e.data;
@@ -197,10 +202,13 @@ export async function getPosts(kind: Post['kind'], locals?: unknown): Promise<Po
         id: String(d.id ?? e.id),
         noindex: d.seo?.noIndex === true,
         seo: toSeo(d, locals),
+        categories: [],
         content: Array.isArray(d.content) ? d.content : [],
       };
     })
     .sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0));
+  await Promise.all(posts.map(async (p) => { p.categories = await getEntryCategories('posts', p.id, 'category'); }));
+  return posts;
 }
 
 export type CmsSeo = { title?: string; description?: string; image?: string; canonical?: string; noindex?: boolean };
@@ -217,8 +225,93 @@ export function toSeo(data: Data, locals?: unknown): CmsSeo {
   };
 }
 
+/** The "pages" collection, read once per request (several sections of a page need it). */
+const pageEntries = new WeakMap<object, Promise<Entry[]>>();
+function fixedPage(slug: string, locals: unknown) {
+  const key = locals && typeof locals === 'object' ? locals : undefined;
+  let list = key && pageEntries.get(key);
+  if (!list) {
+    list = all('pages');
+    if (key) pageEntries.set(key, list);
+  }
+  return list.then((entries) => entries.find((e) => e.id === slug));
+}
+
+/** CMS data of a fixed page; undefined until the collection and entry exist. */
+export async function getPageData(slug: string, locals?: unknown) {
+  return (await fixedPage(slug, locals))?.data;
+}
+
 /** SEO panel of a fixed page ("pages" collection); undefined until the collection exists. */
 export async function getPageSeo(slug: string, locals?: unknown) {
-  const entry = (await all('pages')).find((e) => e.id === slug);
+  const entry = await fixedPage(slug, locals);
   return entry && { id: String(entry.data.id ?? entry.id), ...toSeo(entry.data, locals) };
+}
+
+export type Category = { slug: string; label: string; description: string };
+
+/** Categories editors manage (name and short description). Empty when the taxonomy does not exist yet. */
+export async function getCategories(taxonomy: 'category' | 'gallery_category'): Promise<Category[]> {
+  try {
+    const terms = await getTaxonomyTerms(taxonomy);
+    return terms.map((t) => ({ slug: t.slug, label: t.label, description: t.description ?? '' }));
+  } catch {
+    return [];
+  }
+}
+
+/** Category slugs assigned to one entry. */
+export async function getEntryCategories(collection: string, id: string, taxonomy: string): Promise<string[]> {
+  try {
+    return (await getEntryTerms(collection, id, taxonomy)).map((t) => t.slug);
+  } catch {
+    return [];
+  }
+}
+
+/** The four "Explore Other Coatings" products: the editor's picks, else the first four by order. */
+export async function getRelatedProducts(product: Product, all: Product[]): Promise<Product[]> {
+  let picked: Product[] = [];
+  try {
+    const res = product.id ? await getEmDashReferences('products', product.id, 'related') : { entries: [] };
+    picked = res.entries.map((e: { id: string }) => all.find((p) => p.slug === e.id)).filter(Boolean) as Product[];
+  } catch {
+    // The field does not exist yet.
+  }
+  return pickRelated(product.slug, all, picked);
+}
+
+/** Job openings in CMS order; the built-in examples when the CMS has none. */
+export async function getJobs(): Promise<(Job & { example: boolean })[]> {
+  const entries = byOrder(await all('careers'));
+  if (!entries.length) return defaultJobs.map((j) => ({ ...j, example: true }));
+  const lines = (v: unknown) => (typeof v === 'string' ? v.split('\n').map((l) => l.trim()).filter(Boolean) : []);
+  return entries.map((e) => ({
+    title: str(e.data.title) ?? e.id,
+    type: str(e.data.job_type) ?? '',
+    location: str(e.data.location) ?? '',
+    responsibilities: lines(e.data.responsibilities),
+    requirements: lines(e.data.requirements),
+    example: e.data.example === true,
+  }));
+}
+
+export type GalleryItem = { src: string; thumb: string; alt: string; categories: string[] };
+
+/** Gallery photos and their categories; the built-in set until the CMS has photos. */
+export async function getGallery(locals?: unknown): Promise<{ photos: GalleryItem[]; categories: Category[] }> {
+  const entries = byOrder(await all('gallery'));
+  if (!entries.length) {
+    return {
+      photos: galleryPhotos.map((p) => ({ src: galleryImage(p), thumb: galleryImage(p, true), alt: p.alt, categories: [p.category] })),
+      categories: galleryCategories.map((c) => ({ slug: c.id, label: c.label, description: '' })),
+    };
+  }
+  const photos = await Promise.all(entries.map(async (e) => ({
+    src: mediaSrc(e.data.image, locals),
+    thumb: mediaSrc(e.data.image, locals, 640),
+    alt: str(e.data.title) ?? '',
+    categories: await getEntryCategories('gallery', String(e.data.id ?? e.id), 'gallery_category'),
+  })));
+  return { photos: photos.filter((p) => p.src), categories: await getCategories('gallery_category') };
 }

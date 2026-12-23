@@ -3,16 +3,18 @@
 import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
+import { getPageContent } from '../../lib/page-content';
 
-const rows = [
-  { id: '4014:890', year: '1989', title: 'Company Founded', text: 'Founded as the first breadcrumbs manufacturer in Malaysia.', tight: true },
-  { id: '4014:898', year: '1990s', title: 'Capacity Expansion', text: 'Expanded production capacity substantially to serve the rapidly growing domestic Horeca and OEM food manufacturing sectors.' },
-  { id: '4014:906', year: '2000s', title: 'Launch of Tastie', text: 'Introduced our signature Tastie-branded breadcrumbs to capture both local retail demand and strategic export markets.' },
-  { id: '4014:914', year: '2010s', title: 'Full Range Portfolio', text: 'Launched a complete range of breadcrumbs including UK style fine, harder crumbs, medium hard blends, and authentic Japanese panko.' },
-  { id: '4014:922', year: 'ISO 22000', title: 'Food Safety System', text: 'Achieved international food safety management certification to strengthen our global quality assurance and factory standardization.' },
-  { id: '4014:930', year: 'Halal JAKIM', title: 'JAKIM Certified', text: 'Obtained official Halal Certification from JAKIM, ensuring all products and processes meet the highest requirements of global Muslim markets.' },
-  { id: '4014:938', year: 'Today', title: 'Industry Leader', text: "Recognised as Malaysia's trusted breadcrumbs specialist with over 40 years of aggregate family and industrial expertise." },
-];
+const { t, img } = await getPageContent('about-us', Astro.locals);
+const rows = ['4014:890', '4014:898', '4014:906', '4014:914', '4014:922', '4014:930', '4014:938'].map((id, i) => ({
+  id,
+  year: t(`milestone${i + 1}.year`),
+  title: t(`milestone${i + 1}.title`),
+  text: t(`milestone${i + 1}.text`),
+  tight: i === 0,
+}));
+
+
 ---
 <section class="ms" data-parallax {...fig('4014:884')}>
   <img class="ms__wave" src="/images/about/milestones-top-wave.svg" alt="" width="1920" height="100" />
@@ -20,11 +22,11 @@ const rows = [
   <div class="ms__side-track">
     <div class="ms__side" {...fig('4119:2140')}>
       <div class="ms__head" data-reveal="stagger" data-reveal-from="left" {...fig('4014:885')}>
-        <Badge tone="yellow-light">Chronology</Badge>
-        <h2 class="ms__title" {...fig('4014:888')}>Our Milestones</h2>
+        <Badge tone="yellow-light">{t('milestones.badge')}</Badge>
+        <h2 class="ms__title" {...fig('4014:888')}>{t('milestones.title')}</h2>
       </div>
-      <div class="ms__photo ms__photo--1" data-reveal="left" data-reveal-delay="150"><div class="ms__photo-inner" data-depth="14"><img {...responsive('/images/about/milestones-photo-1.webp', '(max-width: 1023px) 320px, 40vw')} alt="Close-up of fine golden breadcrumbs" loading="lazy" /></div></div>
-      <div class="ms__photo ms__photo--2" data-reveal="left" data-reveal-delay="300"><div class="ms__photo-inner" data-depth="30"><img {...responsive('/images/about/milestones-photo-2.webp', '(max-width: 1023px) 320px, 40vw')} alt="Hand dipping a dumpling into breadcrumbs" loading="lazy" /></div></div>
+      <div class="ms__photo ms__photo--1" data-reveal="left" data-reveal-delay="150"><div class="ms__photo-inner" data-depth="14"><img {...responsive(img('milestones.photo1').src, '(max-width: 1023px) 320px, 40vw')} alt={img('milestones.photo1').alt} loading="lazy" /></div></div>
+      <div class="ms__photo ms__photo--2" data-reveal="left" data-reveal-delay="300"><div class="ms__photo-inner" data-depth="30"><img {...responsive(img('milestones.photo2').src, '(max-width: 1023px) 320px, 40vw')} alt={img('milestones.photo2').alt} loading="lazy" /></div></div>
     </div>
   </div>
 

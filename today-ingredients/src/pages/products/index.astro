@@ -8,13 +8,16 @@ import EnquirySection from '../../components/EnquirySection.astro';
 import { fig } from '../../lib/figma';
 import { getProducts } from '../../lib/cms';
 import { routes } from '../../data/nav';
+import { getPageContent } from '../../lib/page-content';
 
 const products = await getProducts(Astro.locals);
+
+const { t, img } = await getPageContent('products', Astro.locals);
 ---
 <BaseLayout title="Our Breadcrumbs Range — Today Ingredients" headerVariant="dark" headerFigmaId="4015:1287" footerFigmaId="4015:1414">
   <PageHero
-    title="Explore Our Breadcrumbs Range"
-    image="/images/products/archive-hero-bg.webp"
+    title={t('hero.title')}
+    image={img('hero.image').src}
     figmaId="4015:1302"
     waveSrc="/images/products/archive-hero-bottom-wave.svg"
     waveFill="noise-light"
@@ -24,7 +27,7 @@ const products = await getProducts(Astro.locals);
     contentGap={30}
     titleFigmaId="4015:1304"
   >
-    <p class="archive-lead" {...fig('4015:1305')}>We produce a complete range of breadcrumbs for Horeca, OEM manufacturers, food processors and distributors. Each style is crafted for consistent coating performance, stable colour, reliable texture and smooth production handling. Whether you need UK style crumbs for frozen processing lines or long Japanese panko for crisp frying results, we offer solutions that fit different menus and manufacturing needs</p>
+    <p class="archive-lead" {...fig('4015:1305')}>{t('hero.lead')}</p>
   </PageHero>
 
   <section class="archive bg-noise-light" {...fig('4015:1315')}>

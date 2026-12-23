@@ -7,13 +7,18 @@
  */
 import HeroOnlyPage from '../components/HeroOnlyPage.astro';
 import Badge from '../components/Badge.astro';
-import { jobs, jobsAreExamples } from '../data/careers';
+
+const jobs = await getJobs();
+import { getJobs } from '../lib/cms';
+import { getPageContent } from '../lib/page-content';
+
+const { t, img } = await getPageContent('career', Astro.locals);
 ---
 <HeroOnlyPage
   pageTitle="Career — Today Ingredients"
-  heading="Career"
-  lead="Join a growing company with a strong foundation in Malaysia’s food industry. We welcome individuals who want to build their career in a stable, supportive and forward moving environment."
-  image="/images/career/hero-bg.webp"
+  heading={t('hero.title')}
+  lead={t('hero.lead')}
+  image={img('hero.image').src}
   wave="/images/career/hero-bottom-wave.svg"
   figmaId="4263:2902"
   contentTop={331}
@@ -25,16 +30,17 @@ import { jobs, jobsAreExamples } from '../data/careers';
     <div class="careers__inner">
       <div class="careers__jobs">
         <div class="careers__head" data-reveal="stagger">
-          <Badge tone="green" size="h6">Open Positions</Badge>
-          <h2 class="careers__title">Find Your Role At Today Ingredients</h2>
-          {jobsAreExamples && <p class="careers__note">The positions below are examples for review. Current openings will be listed here.</p>}
+          <Badge tone="green" size="h6">{t('jobs.badge')}</Badge>
+          <h2 class="careers__title">{t('jobs.title')}</h2>
+          {jobs.some((j) => j.example) && <p class="careers__note">The positions below are examples for review. Current openings will be listed here.</p>}
         </div>
+        {jobs.length === 0 && <p>There are no open positions right now.</p>}
         <div class="jobs" data-reveal="stagger">
           {jobs.map((job, i) => (
             <details class="job" name="positions" open={i === 0}>
               <summary>
                 <span class="job__title">{job.title}</span>
-                <span class="job__meta">{job.type} · {job.location}</span>
+                <span class="job__meta">{[job.type, job.location].filter(Boolean).join(' · ')}</span>
                 <i class="fa-solid fa-chevron-down job__caret" aria-hidden="true"></i>
               </summary>
               <div class="job__body">

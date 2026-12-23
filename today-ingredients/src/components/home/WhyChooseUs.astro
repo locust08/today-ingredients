@@ -12,6 +12,7 @@ import { responsive } from '../../lib/images';
 import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 import WaveMask from '../WaveMask.astro';
+import { getPageContent } from '../../lib/page-content';
 
 // Food objects in the green card (4065:2055), from Figma.
 // box = rotated bounding box; inner = unrotated layer size; transform from Figma.
@@ -29,22 +30,24 @@ const SLOTS = 12;
 const RADIUS = 260;
 const seats = Array.from({ length: SLOTS }, (_, i) => ({ ...foods[i % foods.length], angle: (360 / SLOTS) * i }));
 const rem = (px: number) => `${px / 16}rem`;
+
+const { t, img } = await getPageContent('home', Astro.locals);
 ---
 <section class="why bg-noise-green" {...fig('4007:512')}>
   <WaveMask src="/images/home/wave-why-top.svg" height={100} fill="noise-light" />
 
   <div class="why__header" data-reveal="stagger" {...fig('4007:513')}>
-    <Badge tone="yellow-light">Market Leaders</Badge>
-    <h2 class="why__title" {...fig('4007:516')}>Why Food Processors Choose Today Ingredients</h2>
-    <p class="why__intro" {...fig('4007:517')}>Since establishing Malaysia's pioneering crumb line, we've remained the trusted partner for regional fast-food chains, frozen food factories, and major retail packaging houses.</p>
+    <Badge tone="yellow-light">{t('why.badge')}</Badge>
+    <h2 class="why__title" {...fig('4007:516')}>{t('why.title')}</h2>
+    <p class="why__intro" {...fig('4007:517')}>{t('why.intro')}</p>
   </div>
 
   <div class="why__grid" data-reveal="stagger" data-reveal-from="right" data-reveal-step="120">
     <article class="card card--first" {...fig('4040:1812')}>
-      <div class="card--first__img img-zoom"><img {...responsive('/images/home/why-card-first-manufacturer.webp', '(max-width: 1023px) 320px, 40vw')} alt="Hand holding a golden breaded nugget above a plate" loading="lazy" /></div>
+      <div class="card--first__img img-zoom"><img {...responsive(img('why.photo').src, '(max-width: 1023px) 320px, 40vw')} alt={img('why.photo').alt} loading="lazy" /></div>
       <div class="card__text" {...fig('4040:1818')}>
-        <h3 class="card__title card__title--dark">Malaysia’s first breadcrumbs manufacturer</h3>
-        <p class="card__body card__body--dark">We set the standard in 1989 and continue to lead the local market with proven expertise.</p>
+        <h3 class="card__title card__title--dark">{t('why.card1.title')}</h3>
+        <p class="card__body card__body--dark">{t('why.card1.text')}</p>
       </div>
     </article>
 
@@ -65,15 +68,15 @@ const rem = (px: number) => `${px / 16}rem`;
         </div>
       </div>
       <div class="card__text" {...fig('4040:1827')}>
-        <h3 class="card__title">Full range of breadcrumb styles</h3>
-        <p class="card__body">From UK style to Japanese panko, we produce every texture your products and menus need.</p>
+        <h3 class="card__title">{t('why.card2.title')}</h3>
+        <p class="card__body">{t('why.card2.text')}</p>
       </div>
     </article>
 
     <article class="card card--cert" {...fig('4040:1830')}>
       <div class="card--cert__text" {...fig('4040:1831')}>
-        <h3 class="card__title card__title--dark">Halal and ISO certified quality</h3>
-        <p class="card__body card__body--dark">Our processes follow strict food safety and quality requirements that give buyers peace of mind.</p>
+        <h3 class="card__title card__title--dark">{t('why.card3.title')}</h3>
+        <p class="card__body card__body--dark">{t('why.card3.text')}</p>
       </div>
       <div class="card--cert__logos" {...fig('4062:1956')}>
         <div class="card--cert__row">
@@ -86,8 +89,8 @@ const rem = (px: number) => `${px / 16}rem`;
     <article class="card card--export" {...fig('4040:1834')}>
       <div class="card--export__icon"><img src="/images/home/why-export-icon.png" alt="" loading="lazy" /></div>
       <div class="card__text card__text--flush" {...fig('4040:1835')}>
-        <h3 class="card__title card__title--dark">Trusted by local and export partners</h3>
-        <p class="card__body card__body--dark">Recognised for dependable supply and long-term product quality across the region.</p>
+        <h3 class="card__title card__title--dark">{t('why.card4.title')}</h3>
+        <p class="card__body card__body--dark">{t('why.card4.text')}</p>
       </div>
     </article>
 
@@ -95,8 +98,8 @@ const rem = (px: number) => `${px / 16}rem`;
       <!-- BugHerd #8, #28: video background (client file). The first frame is the poster and the reduced-motion still. -->
       <video class="card--perf__video" src="/videos/performance.mp4" poster="/images/home/why-card-performance-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-card-video></video>
       <div class="card--perf__text">
-        <h3 class="card__title">Consistent performance in production</h3>
-        <p class="card__body">Stable texture, colour and coating results that support high volume manufacturing.</p>
+        <h3 class="card__title">{t('why.card5.title')}</h3>
+        <p class="card__body">{t('why.card5.text')}</p>
       </div>
     </article>
   </div>

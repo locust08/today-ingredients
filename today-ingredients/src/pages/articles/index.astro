@@ -2,17 +2,22 @@
 import HeroOnlyPage from '../../components/HeroOnlyPage.astro';
 import PostArchive from '../../components/posts/PostArchive.astro';
 import { pageFromQuery } from '../../lib/paginate';
-import { getPosts } from '../../lib/cms';
+import { getCategories, getPosts } from '../../lib/cms';
+import { getPageContent } from '../../lib/page-content';
 
 const posts = await getPosts('article', Astro.locals);
+const categories = await getCategories('category');
+const category = categories.find((c) => c.slug === Astro.url.searchParams.get('category'));
 const page = pageFromQuery(Astro.url.searchParams.get('page'));
+
+const { t, img } = await getPageContent('articles', Astro.locals);
 ---
 <HeroOnlyPage
   noindex={posts.length === 0}
   pageTitle="Articles — Today Ingredients"
-  heading="Articles"
-  lead="Explore insights, tips and industry updates that support food manufacturers, Horeca operators and distributors."
-  image="/images/articles/hero-bg.webp"
+  heading={t('hero.title')}
+  lead={t('hero.lead')}
+  image={img('hero.image').src}
   wave="/images/articles/hero-bottom-wave.svg"
   figmaId="4263:2888"
   contentTop={360}
@@ -20,5 +25,5 @@ const page = pageFromQuery(Astro.url.searchParams.get('page'));
   leadFigmaId="4263:2893"
   contentFigmaId="4263:2889"
 >
-  <PostArchive posts={posts} kind="article" page={page} />
+  <PostArchive posts={posts} kind="article" page={page} categories={categories} category={category} />
 </HeroOnlyPage>

@@ -9,28 +9,31 @@ import { fig } from '../../lib/figma';
 import Badge from '../Badge.astro';
 import Button from '../Button.astro';
 import { routes } from '../../data/nav';
+import { getPageContent } from '../../lib/page-content';
+
+const { t, img, paragraphs } = await getPageContent('home', Astro.locals);
 ---
 <section class="about-intro bg-noise-light" data-parallax>
   <div class="about-intro__bg bg-noise-light" aria-hidden="true" {...fig('4035:1786')}></div>
   <div class="about-intro__header" data-reveal="stagger" data-reveal-from="left" {...fig('4007:492')}>
-    <Badge tone="yellow">Our Heritage</Badge>
-    <h2 class="about-intro__title" {...fig('4007:495')}>Industrial, foodservice, OEM and Japanese-style panko breadcrumbs made for consistent coating, crunch and colour.</h2>
+    <Badge tone="yellow">{t('heritage.badge')}</Badge>
+    <h2 class="about-intro__title" {...fig('4007:495')}>{t('heritage.title')}</h2>
   </div>
 
   <div class="about-intro__photo about-intro__photo--1" data-reveal="left">
     <div class="about-intro__photo-inner" data-depth="14">
-      <img {...responsive('/images/home/about-photo-1.webp', '(max-width: 1023px) 320px, 40vw')} alt="Golden breaded corn dogs on skewers" loading="lazy" />
+      <img {...responsive(img('heritage.photo1').src, '(max-width: 1023px) 320px, 40vw')} alt={img('heritage.photo1').alt} loading="lazy" />
     </div>
   </div>
   <div class="about-intro__photo about-intro__photo--2" data-reveal="left" data-reveal-delay="200">
     <div class="about-intro__photo-inner" data-depth="30">
-      <img {...responsive('/images/home/about-photo-2.webp', '(max-width: 1023px) 320px, 40vw')} alt="Chef preparing a breadcrumb coating station" loading="lazy" />
+      <img {...responsive(img('heritage.photo2').src, '(max-width: 1023px) 320px, 40vw')} alt={img('heritage.photo2').alt} loading="lazy" />
     </div>
   </div>
 
   <div class="about-intro__body" data-reveal="stagger" data-reveal-from="right" {...fig('4035:1790')}>
-    <p {...fig('4007:496')}>Today Ingredients is Malaysia’s first breadcrumbs manufacturer, producing Halal certified UK style crumbs, harder crumbs, medium crumbs and Japanese panko for the food industry. We support Horeca operators, OEM food manufacturers, processors, importers and distributors who need reliable, consistent coating performance. Our products are designed to meet the demands of both large production lines and fast-moving kitchens. With more than forty years of experience, we continue to supply quality you can trust.</p>
-    <div><Button href={routes.about} variant="brand" icon="arrow-right" figma="4035:1787">Learn About Us</Button></div>
+    {paragraphs('heritage.body').map((p, i) => <p {...(i === 0 ? fig('4007:496') : {})}>{p}</p>)}
+    <div><Button href={routes.about} variant="brand" icon="arrow-right" figma="4035:1787">{t('heritage.button')}</Button></div>
   </div>
 </section>
 

@@ -14,9 +14,11 @@ import Badge from '../Badge.astro';
 import WaveMask from '../WaveMask.astro';
 import ArrowButton from '../ArrowButton.astro';
 import { getTestimonials } from '../../lib/cms';
+import { getPageContent } from '../../lib/page-content';
 
 const testimonials = await getTestimonials();
 
+const { t: text } = await getPageContent('home', Astro.locals);
 ---
 <section class="testimonials" {...fig('4007:612')}>
   <WaveMask src="/images/home/wave-testimonials-top.svg" height={100} fill="noise-light" flip />
@@ -29,8 +31,8 @@ const testimonials = await getTestimonials();
   </div>
 
   <div class="testimonials__header" data-reveal="stagger" {...fig('4007:613')}>
-    <Badge tone="green">Industry Voices</Badge>
-    <h2 class="testimonials__title" id="testimonials-title" {...fig('4007:616')}>What Our Partners Say</h2>
+    <Badge tone="green">{text('testimonials.badge')}</Badge>
+    <h2 class="testimonials__title" id="testimonials-title" {...fig('4007:616')}>{text('testimonials.title')}</h2>
   </div>
 
   <div class="tslider" data-slider data-reveal="up" role="region" aria-roledescription="carousel" aria-labelledby="testimonials-title">

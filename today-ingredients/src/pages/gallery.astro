@@ -5,13 +5,18 @@
  * photos listed in src/data/gallery.ts.
  */
 import HeroOnlyPage from '../components/HeroOnlyPage.astro';
-import { galleryCategories, galleryImage, galleryPhotos } from '../data/gallery';
+import { getGallery } from '../lib/cms';
+import { getPageContent } from '../lib/page-content';
+
+const { photos, categories } = await getGallery(Astro.locals);
+
+const { t, img } = await getPageContent('gallery', Astro.locals);
 ---
 <HeroOnlyPage
   pageTitle="Gallery — Today Ingredients"
-  heading="Gallery"
-  lead="View photos of our products, facilities and past activities."
-  image="/images/gallery/hero-bg.webp"
+  heading={t('hero.title')}
+  lead={t('hero.lead')}
+  image={img('hero.image').src}
   wave="/images/gallery/hero-bottom-wave.svg"
   figmaId="4263:2916"
   contentTop={389}
@@ -23,17 +28,18 @@ import { galleryCategories, galleryImage, galleryPhotos } from '../data/gallery'
     <div class="gallery__inner">
       <div class="gallery__filters" role="group" aria-label="Filter photos">
         <button type="button" class="gallery__filter" data-filter="all" aria-pressed="true">All</button>
-        {galleryCategories.map((c) => (
-          <button type="button" class="gallery__filter" data-filter={c.id} aria-pressed="false">{c.label}</button>
+        {categories.map((c) => (
+          <button type="button" class="gallery__filter" data-filter={c.slug} data-description={c.description} aria-pressed="false">{c.label}</button>
         ))}
       </div>
-      <p class="gallery__count" aria-live="polite" data-count>{galleryPhotos.length} photos</p>
+      <p class="gallery__about" data-about hidden></p>
+      <p class="gallery__count" aria-live="polite" data-count>{photos.length} photos</p>
 
       <ul class="gallery__grid" data-reveal="stagger">
-        {galleryPhotos.map((p, i) => (
-          <li class="gallery__item" data-category={p.category}>
+        {photos.map((p, i) => (
+          <li class="gallery__item" data-category={p.categories.join(' ')}>
             <button type="button" class="gallery__open" data-index={i} aria-label={`View larger: ${p.alt}`}>
-              <img src={galleryImage(p, true)} alt={p.alt} loading="lazy" width="800" height="533" />
+              <img src={p.thumb} alt={p.alt} loading="lazy" width="800" height="533" />
               <span class="gallery__zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
             </button>
           </li>
@@ -50,7 +56,7 @@ import { galleryCategories, galleryImage, galleryPhotos } from '../data/gallery'
       <button type="button" class="lightbox__btn lightbox__prev" data-lightbox-prev aria-label="Previous photo"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
       <button type="button" class="lightbox__btn lightbox__next" data-lightbox-next aria-label="Next photo"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
     </dialog>
-    <script is:inline type="application/json" id="gallery-data" set:html={JSON.stringify(galleryPhotos.map((p) => ({ src: galleryImage(p), alt: p.alt })))}></script>
+    <script is:inline type="application/json" id="gallery-data" set:html={JSON.stringify(photos.map((p) => ({ src: p.src, alt: p.alt }))).replace(/</g, '\\u003c')}></script>
   </section>
 </HeroOnlyPage>
 
@@ -72,10 +78,13 @@ import { galleryCategories, galleryImage, galleryPhotos } from '../data/gallery'
         root.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         let shown = 0;
         items.forEach((li) => {
-          const on = f === 'all' || li.dataset.category === f;
+          const on = f === 'all' || (li.dataset.category ?? '').split(' ').includes(f!);
           li.hidden = !on;
           if (on) shown++;
         });
+        const about = root.querySelector<HTMLElement>('[data-about]')!;
+        about.textContent = btn.dataset.description ?? '';
+        about.hidden = !about.textContent;
         count.textContent = `${shown} photo${shown === 1 ? '' : 's'}`;
       });
     });
@@ -127,6 +136,7 @@ import { galleryCategories, galleryImage, galleryPhotos } from '../data/gallery'
   .gallery__filter:hover { background: var(--color-green-light); }
   .gallery__filter[aria-pressed='true'] { background: var(--color-primary-green); color: #fff; box-shadow: none; }
   .gallery__filter:focus-visible { outline: 2px solid var(--color-green-dark-active); outline-offset: 2px; }
+  .gallery__about { font-size: 16px; line-height: 26px; color: var(--color-body); }
   .gallery__count { font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
 
   .gallery__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }

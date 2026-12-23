@@ -5,7 +5,7 @@ import Showcase from '../../components/products/Showcase.astro';
 import SpecsTabs from '../../components/products/SpecsTabs.astro';
 import Related from '../../components/products/Related.astro';
 import EnquirySection from '../../components/EnquirySection.astro';
-import { getProducts } from '../../lib/cms';
+import { getProducts, getRelatedProducts} from '../../lib/cms';
 
 // Server-rendered from the EmDash "products" collection.
 const products = await getProducts(Astro.locals);
@@ -16,10 +16,11 @@ import { productJsonLd } from '../../lib/seo';
 import { siteOrigin } from '../../lib/site';
 import { routes } from '../../data/nav';
 const image = product.detail?.mainImages?.[0] ?? product.archiveImages[0];
+const related = await getRelatedProducts(product, await getProducts(Astro.locals));
 ---
 <BaseLayout title={`${product.name} — Today Ingredients`} description={product.tagline} headerVariant="dark" headerFigmaId="4015:1470" footerFigmaId="4015:1587" cms={product.seo} seo={{ image, jsonLd: [productJsonLd(siteOrigin(Astro.url), { name: product.name, description: product.tagline, path: routes.product(product.slug), image })] }}>
   <Showcase product={product} />
   {specs.length > 0 && <SpecsTabs specs={specs} />}
-  <Related currentSlug={product.slug} products={products} />
+  <Related products={related} />
   <EnquirySection figmaId="4172:2691" waveColor="#F2A901" />
 </BaseLayout>
