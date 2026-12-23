@@ -34,11 +34,11 @@ test('dropdown opens on focus/enter and closes on escape', async ({ page }) => {
   const menu = page.locator('#nav-products');
   await expect(menu).toBeVisible();
   await expect(menu.getByRole('link')).toHaveText([
-    'UK Breadcrumbs',
-    'Harder Breadcrumbs',
-    'Medium Hard Breadcrumbs',
-    'Japanese Medium Breadcrumbs',
     'Japanese Style Breadcrumbs',
+    'Japanese Medium Breadcrumbs',
+    'Medium Hard Breadcrumbs',
+    'Harder Breadcrumbs',
+    'UK Breadcrumbs',
   ]);
   await page.keyboard.press('Escape');
   await expect(menu).toBeHidden();

@@ -11,6 +11,8 @@ import { routes } from '../../data/nav';
 import { getPageContent } from '../../lib/page-content';
 
 const products = await getProducts(Astro.locals);
+// Design node ids belong to the card positions, not to the products.
+const cardNodes = ['4015:1317', '4015:1328', '4015:1339', '4015:1350', '4015:1361'];
 
 const { t, img } = await getPageContent('products', Astro.locals);
 ---
@@ -32,8 +34,8 @@ const { t, img } = await getPageContent('products', Astro.locals);
 
   <section class="archive bg-noise-light" {...fig('4015:1315')}>
     <ul class="archive__grid" {...fig('4015:1316')}>
-      {products.map((p) => (
-        <li class="acard" {...fig(p.archiveFigma)}>
+      {products.map((p, i) => (
+        <li class="acard" {...fig(cardNodes[i] ?? p.archiveFigma)}>
           <a class="acard__img img-zoom" href={routes.product(p.slug)} tabindex="-1" aria-hidden="true">
             {p.archiveImages.map((src, i) => <img {...responsive(src, '(max-width: 1023px) 320px, 40vw')} alt={i === 0 ? `${p.name}` : ''} loading="lazy" />)}
           </a>

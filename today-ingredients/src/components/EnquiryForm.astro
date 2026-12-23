@@ -10,9 +10,7 @@ import { products } from '../data/nav';
 const businessTypes = ['Food Manufacturer / Processor', 'Central Kitchen', 'HORECA / Foodservice', 'Importer / Distributor', 'Private Label / OEM Brand', 'Other'];
 const countries = ['Malaysia', 'Singapore', 'Brunei', 'Indonesia', 'Thailand', 'Philippines', 'Vietnam', 'Hong Kong', 'Australia', 'United Arab Emirates', 'Saudi Arabia', 'Maldives', 'Other'];
 const enquiryTypes = ['Product Enquiry', 'Export / Distribution', 'OEM / Custom Formulation', 'General Enquiry'];
-// Order as laid out in the Figma 2-column grid (row by row).
-const productOrder = ['uk-breadcrumbs', 'japanese-medium-breadcrumbs', 'harder-breadcrumbs', 'japanese-style-breadcrumbs', 'medium-hard-breadcrumbs'];
-const productList = productOrder.map((slug) => products.find((p) => p.slug === slug)!);
+const productList = products; // same order as everywhere else (BugHerd #86)
 const uid = 'enq';
 ---
 <!-- method="post": without JS a native submit must not put personal data in the URL -->

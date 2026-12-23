@@ -22,12 +22,12 @@ test('detail geometry gate', async ({ page }) => {
 test('archive lists 5 cards in order', async ({ page }) => {
   await page.goto('/products');
   await expect(page.locator('.acard__name')).toHaveText([
-    'UK Breadcrumbs', 'Harder Breadcrumbs', 'Medium Hard Breadcrumbs', 'Japanese Medium Breadcrumbs', 'Japanese Style Breadcrumbs (Panko)',
+    'Japanese Style Breadcrumbs (Panko)', 'Japanese Medium Breadcrumbs', 'Medium Hard Breadcrumbs', 'Harder Breadcrumbs', 'UK Breadcrumbs',
   ]);
   const hrefs = await page.locator('.acard__body a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   expect(hrefs).toEqual([
-    '/products/uk-breadcrumbs', '/products/harder-breadcrumbs', '/products/medium-hard-breadcrumbs',
-    '/products/japanese-medium-breadcrumbs', '/products/japanese-style-breadcrumbs',
+    '/products/japanese-style-breadcrumbs', '/products/japanese-medium-breadcrumbs', '/products/medium-hard-breadcrumbs',
+    '/products/harder-breadcrumbs', '/products/uk-breadcrumbs',
   ]);
 });
 

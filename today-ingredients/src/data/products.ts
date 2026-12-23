@@ -40,7 +40,7 @@ export type Product = {
   };
 };
 
-export const products: Product[] = [
+const list: Product[] = [
   {
     slug: 'uk-breadcrumbs',
     name: 'UK Breadcrumbs',
@@ -51,7 +51,7 @@ export const products: Product[] = [
     relatedImage: '/images/product-detail/related-uk-breadcrumbs.webp',
     archiveFigma: '4015:1317',
     home: { images: ['/images/home/product-uk-breadcrumbs.webp'], alt: 'Breaded chicken cutlet with salad', figma: '4119:2894' },
-    order: 1,
+    order: 5,
     detail: {
       // Copy: client copywriting doc ("CC - Today Ingredients Sdn Bhd"). Photos: Drive "PRODUCT PHOTO".
       intro: ["UK breadcrumbs are designed for applications that require a firm, grainy and durable coating. Their harder texture makes them suitable for frozen food products that go through coating, freezing, packing, transport and final cooking before reaching the end customer.", "This breadcrumb style is especially useful for food manufacturers that need stable coating coverage and a more compact bite. It supports commercial production where consistency matters across every batch."],
@@ -79,7 +79,7 @@ export const products: Product[] = [
     relatedImage: '/images/product-detail/related-harder-breadcrumbs.webp',
     archiveFigma: '4015:1328',
     home: { images: ['/images/home/product-harder-breadcrumbs.webp'], alt: 'Crumbed fish fillets with ketchup', figma: '4119:2895' },
-    order: 2,
+    order: 4,
     detail: {
       // Copy: client copywriting doc ("CC - Today Ingredients Sdn Bhd"). Photos: Drive "PRODUCT PHOTO".
       intro: ["Harder breadcrumbs are made for food products that require a strong coating texture, while still being slightly softer than UK breadcrumbs. They are commonly used for frozen food, poultry and meat products where coating performance and bite are both important.", "This category is suitable for manufacturers that want a durable breadcrumb coating without the extra hardness of UK breadcrumbs."],
@@ -135,7 +135,7 @@ export const products: Product[] = [
     relatedImage: '/images/home/product-japanese-medium-breadcrumbs.webp', // no related card in Figma for this product
     archiveFigma: '4015:1350',
     home: { images: ['/images/home/product-japanese-medium-breadcrumbs.webp'], alt: 'Breaded prawns with Japanese medium crumbs', figma: '4119:2897' },
-    order: 4,
+    order: 2,
     detail: {
       intro: [
         'Japanese medium breadcrumbs are designed for applications that need a lighter, more textured coating than standard industrial crumbs, but with a more controlled shape than long Japanese-style panko. They are slightly slim in shape and have a less hard texture.',
@@ -203,7 +203,7 @@ export const products: Product[] = [
     relatedImage: '/images/product-detail/related-japanese-style-breadcrumbs.webp',
     archiveFigma: '4015:1361',
     home: { images: ['/images/home/product-japanese-style-breadcrumbs.webp'], alt: 'Panko-coated ebi fry', figma: '4119:2898' },
-    order: 5,
+    order: 1,
     detail: {
       // Copy: client copywriting doc ("CC - Today Ingredients Sdn Bhd"). Photos: Drive "PRODUCT PHOTO".
       intro: ["Japanese style breadcrumbs, also commonly known as panko-style breadcrumbs, are slim and long in shape with a slightly softer texture. They are suitable for marine products and other applications that need a lighter, crispier and more attractive coating.", "This breadcrumb style is ideal for businesses that want a premium fried-food appearance with a more open, flaky texture."],
@@ -223,5 +223,8 @@ export const products: Product[] = [
     },
   },
 ];
+
+/** In display order (BugHerd #86: Japanese Style first, UK last). */
+export const products: Product[] = [...list].sort((a, b) => a.order - b.order);
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);

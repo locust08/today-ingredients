@@ -16,7 +16,7 @@ test('related products show at most four, or the ones picked', async ({ page, ba
     await req(c, 'PUT', `/content/products/${uk.id}`, { references: { related: ids }, overrideLock: true });
     await c.publish('products', uk.id, { overrideLock: true });
   };
-  const extra = await c.create('products', { slug: 'zz-extra-product', data: { title: 'ZZ Extra Product', order: 99 } });
+  const extra = await c.create('products', { slug: `zz-extra-${Date.now()}`, data: { title: 'ZZ Extra Product', order: 99 } });
   try {
     await c.publish('products', extra.id);
     await page.goto('/products/uk-breadcrumbs');
@@ -50,7 +50,7 @@ test('an editor category appears on the articles page and filters it', async ({ 
 
 test('a new job opening shows on the career page', async ({ page, baseURL }) => {
   const c = client(baseURL!);
-  const job = await c.create('careers', { slug: 'zz-test-job', data: { title: 'ZZ Test Job', job_type: 'Part time', responsibilities: 'First duty\nSecond duty', order: 99 } });
+  const job = await c.create('careers', { slug: `zz-job-${Date.now()}`, data: { title: 'ZZ Test Job', job_type: 'Part time', responsibilities: 'First duty\nSecond duty', order: 99 } });
   try {
     await c.publish('careers', job.id);
     await page.goto('/career');

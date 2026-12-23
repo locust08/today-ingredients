@@ -166,6 +166,14 @@
   ],
   "phone": true
  },
+ "/images/home/hero-breadcrumb-pile-colour.webp": {
+  "w": 1920,
+  "h": 1183,
+  "copies": [
+   640,
+   1200
+  ]
+ },
  "/images/home/hero-breadcrumb-pile.webp": {
   "w": 1920,
   "h": 1183,

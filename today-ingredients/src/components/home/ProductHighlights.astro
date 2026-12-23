@@ -11,8 +11,10 @@ import { getProducts } from '../../lib/cms';
 import { getPageContent } from '../../lib/page-content';
 
 // Products from the EmDash "products" collection (defaults: src/data/products.ts).
-const cards = (await getProducts(Astro.locals)).map((p) => ({
-  id: p.home.figma, slug: p.slug, name: p.name, text: p.tagline, imgs: p.home.images, alt: p.home.alt,
+// Design node ids belong to the card positions, not to the products.
+const cardNodes = ['4119:2894', '4119:2895', '4119:2896', '4119:2897', '4119:2898'];
+const cards = (await getProducts(Astro.locals)).map((p, i) => ({
+  id: cardNodes[i], slug: p.slug, name: p.name, text: p.tagline, imgs: p.home.images, alt: p.home.alt,
 }));
 
 const { t } = await getPageContent('home', Astro.locals);
