@@ -11,7 +11,7 @@ export const guides: Guide[] = [
   {
     slug: 'texture-scale', order: 1, tab: 'By Texture Scale', panelTitle: 'Choose by Texture Scale:', figma: '4089:1945', width: 161,
     cards: [
-      { figma: '4030:1512', title: 'Fine to Medium Breadcrumbs', image: '/images/oem/texture-fine-medium-breadcrumbs.webp', alt: 'Bowl of fine golden breadcrumbs', text: 'Fine to medium breadcrumbs are suitable for dense and uniform coverage. They are often used for binding, coating patties, nuggets, processed meat products and foods that need a tight crust. These crumbs are useful when the final product requires full surface coverage and a compact coating rather than a flaky appearance.' },
+      { figma: '4030:1512', title: 'Fine to Medium Breadcrumbs', image: '/images/photos/crumbs-golden.webp', alt: 'Spoon of fine golden breadcrumbs', text: 'Fine to medium breadcrumbs are suitable for dense and uniform coverage. They are often used for binding, coating patties, nuggets, processed meat products and foods that need a tight crust. These crumbs are useful when the final product requires full surface coverage and a compact coating rather than a flaky appearance.' },
       { figma: '4030:1519', title: 'Coarse Japanese-Style Breadcrumbs (Panko)', image: '/images/oem/texture-coarse-panko.webp', alt: 'Bowl of coarse Japanese panko flakes', text: 'Coarse Japanese-style breadcrumbs create a lighter, airier and more textured coating. Their longer, jagged and needle-like shape helps create a crispier surface and a more premium visual finish. This style is suitable for seafood, katsu-style products, fast food, hotel menus, central kitchens and premium frozen food products.' },
     ],
   },

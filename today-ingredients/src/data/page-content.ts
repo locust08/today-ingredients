@@ -98,7 +98,7 @@ export const pageContent: Record<string, PageContent> = {
       image('vision.photo', 'Vision: photo', '/images/about/vision-card.webp', 'Assorted breaded fried foods on a wooden board'),
       image('mission.photo', 'Mission: photo', '/images/about/mission-card.webp', 'Bowl of fine breadcrumbs beside sliced bread'),
       image('milestones.photo1', 'Milestones: first photo', '/images/about/milestones-photo-1.webp', 'Close-up of fine golden breadcrumbs'),
-      image('milestones.photo2', 'Milestones: second photo', '/images/about/milestones-photo-2.webp', 'Hand dipping a dumpling into breadcrumbs'),
+      image('milestones.photo2', 'Milestones: second photo', '/images/about/milestones-photo-prawns.webp', 'Prawns being coated in breadcrumbs'),
     ],
   },
 
